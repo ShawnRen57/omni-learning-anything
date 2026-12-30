@@ -19,6 +19,25 @@ def compact(text):
     return re.sub(r'\s+', '', text)
 
 
+def check_lesson(data, content, course, key):
+    """Check the published demo lessons, without imposing their headings on other courses."""
+    exercise, bridge, answer = data['sections'][-3:]
+    assert exercise['title'].startswith('三分钟练习') and answer['title'] == '作答后再核对'
+    assert '短测' in bridge['body'] and '下次从这里继续' in bridge['body']
+    assert data['sections'][2]['title'] in bridge['body']
+    cursor = 0
+    for section in (exercise, bridge, answer):
+        body = compact(section['body'])
+        position = content.find(body, cursor)
+        assert body and position >= 0, (course.name, key, section['title'])
+        cursor = position + len(body)
+    sources = data['sources']
+    assert sources[0]['note'].startswith('首选阅读。')
+    assert len({item['url'] for item in sources}) == len(sources) == 5
+    for item in sources:
+        assert compact(item['note']) in content, (course.name, key, item['id'])
+
+
 def inspect(course, key):
     manifest = core.reviewed(course, key)
     data = core.read(course / ('plan.json' if key == 'plan' else f'data/{key}.json'))
@@ -45,6 +64,8 @@ def inspect(course, key):
         content = compact(''.join(page.get_textpage().get_text_range() for page in rendered))
     for text in (data['title'], figure['reading']['question'], figure['reading']['observation'], '扩展学习'):
         assert compact(text) in content, (course.name, key, text)
+    if key != 'plan':
+        check_lesson(data, content, course, key)
     return report['pages'], figure_hash
 
 
@@ -57,6 +78,10 @@ def main():
         assert config['sample_mode'] and config['visual_guides'] and state['schedule'] is None
         assert len(core.read(plan)['days']) == 30 and set(state['lessons']) == {'1', '2', '3'}
         core.check_approval(course, state)
+        readings = [core.read(course / 'data' / f'Day{day:02d}.json')['sources'] for day in range(1, 4)]
+        assert len({frozenset(item['url'] for item in day) for day in readings}) == 3, course.name
+        notes = [compact(item['note'].removeprefix('首选阅读。')) for day in readings for item in day]
+        assert all(notes) and len(set(notes)) == len(notes), course.name
         for key in ('plan', 'Day01', 'Day02', 'Day03'):
             count, figure_hash = inspect(course, key)
             pages += count

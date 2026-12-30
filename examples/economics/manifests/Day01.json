@@ -7,23 +7,23 @@
   },
   "key": "Day01",
   "pdf": "pdf/经济学_每日学习_Day01_稀缺与机会成本.pdf",
-  "created_at": "2026-11-25",
+  "created_at": "2026-12-30",
   "files": {
-    "data/Day01.json": "dcc812517742616816061ce778d59f921dcccea797bd1f3d52d6a9a185758efc",
+    "data/Day01.json": "9db974486acc94f28f0c5b3ba02441c25f13a3730a0819cbff8831fb0dd8a480",
     "plan.json": "90a2175b37a6f768396d6865cf7fa256f4a2cf4ab1bebde390a7a7de914a3885",
     "config.json": "ba03bf612c7c5e07d54e10d5151be46705a616359e14494b699a8a783c57c833",
-    "pdf/经济学_每日学习_Day01_稀缺与机会成本.pdf": "ac403ffb8d5728ccd65dc26c327deae20816ab75fbe020ba28996627e3a461ca",
-    "sources/经济学_每日学习_Day01_稀缺与机会成本.tex": "380bd3d4903ee61f366ff577ebc2cd280fef593924432f47f9741c8be09e5b3f",
-    "sources/经济学_每日学习_Day01_稀缺与机会成本.md": "74a9d897422365411011aaa05339a3ce7f732585248ac1b2d9b54666f6fa6a57",
+    "pdf/经济学_每日学习_Day01_稀缺与机会成本.pdf": "7e2c911ad63e4f4f878cba4a8fbf3fe86f74656fd332d8eed45b099d1cf65916",
+    "sources/经济学_每日学习_Day01_稀缺与机会成本.tex": "cf771d52f2a5c43c09bc2e19ab60f3ce67e46eb3f1a9f1ba55d3c6cb09acd7ee",
+    "sources/经济学_每日学习_Day01_稀缺与机会成本.md": "363e5116b5aff9042d9d3a713daa632d67e682aea73bacafff5103cff41d3fec",
     "assets/figure-0e525a31fd7c.png": "0e525a31fd7cd1c4372748a953e2ca1d2ff0e3f3737a0d92d9e70dcb9945c0bc",
-    "previews/Day01-01.png": "255cec4db32bcbd93b549bb4a24702567b97665b7914863c0f75a7262b9d40bd",
-    "previews/Day01-02.png": "958411e730eb85fe3d6a0dda1edc78bd63eb1fd940afd083d9db34265811758b"
+    "previews/Day01-01.png": "fd6a08c7f0d9b3ce904122ebb6d3bef988dfd42802d900d7a2d4bfd1a68813fa",
+    "previews/Day01-02.png": "24f4119f0c572006e08942c5bc603779a25dee13af0d623d0d68ccc0affd31c4"
   },
   "previews": [
     "previews/Day01-01.png",
     "previews/Day01-02.png"
   ],
-  "reviewed_at": "2026-11-25",
+  "reviewed_at": "2026-12-30",
   "report": {
     "pages": 2,
     "links": 5,
@@ -34,5 +34,5 @@
     "figure": "assets/figure-0e525a31fd7c.png"
   },
   "layout_warnings": 0,
-  "review_note": "公开演示样例：已检查逐页预览、标注图与正文指引、页码、链接和嵌入字体。"
+  "review_note": "公开演示。已检查各页、字体、链接、独立练习与核对区。图示核对要点：三个方案占用同一时段；在未选方案中，运动排第二，优先于电影。机会成本取运动带来的价值。"
 }

@@ -1,6 +1,6 @@
 interface:
   display_name: "Omni Learning Anything"
-  short_description: "Study courses, books and languages with diagrams and practice"
-  default_prompt: "Use $omni-learning-anything to help me start a learning course on a topic I choose."
+  short_description: "Start a course or pick up where you left off"
+  default_prompt: "Use $omni-learning-anything to help me start a course or continue my current lesson."
 policy:
   allow_implicit_invocation: true

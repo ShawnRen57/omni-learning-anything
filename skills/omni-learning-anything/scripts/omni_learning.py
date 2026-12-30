@@ -25,6 +25,8 @@ def main():
     p=sub.add_parser('setup-check'); p.add_argument('--platform',required=True); p.add_argument('--mode'); p.add_argument('--material-format')
     p=sub.add_parser('figure-build'); p.add_argument('--input',type=Path,required=True); p.add_argument('--font',type=Path)
     p=sub.add_parser('brief-check'); p.add_argument('--input',type=Path,required=True)
+    p = sub.add_parser('lesson-check', help='Inspect a lesson draft before rendering')
+    p.add_argument('--input', type=Path, required=True)
     p=sub.add_parser('onboarding-record'); p.add_argument('--event',required=True); p.add_argument('--id',dest='event_id',required=True); p.add_argument('--stage'); p.add_argument('--user-actions',type=int); p.add_argument('--usage',type=Path)
     sub.add_parser('onboarding-status')
     p=sub.add_parser('init'); p.add_argument('--config',type=Path,required=True); p.add_argument('--plan',type=Path,required=True)
@@ -104,6 +106,9 @@ def main():
         elif args.command=='brief-check':
             from omni_intake import validate_brief
             result=validate_brief(c.read(args.input))
+        elif args.command == 'lesson-check':
+            from omni_lesson_check import check
+            result = check(root, args.input)
         elif args.command=='onboarding-record':
             from omni_onboarding import record
             result=record(root,args.event,args.event_id,stage=args.stage,user_actions=args.user_actions,usage=c.read(args.usage) if args.usage else None)

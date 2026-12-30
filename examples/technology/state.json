@@ -4,18 +4,18 @@
   "approved_plan": "9b7f5612c15b6b2588eb91e8a18665ac54a7118ef5c6ca81e8b09c4443d93abc",
   "lessons": {
     "1": {
-      "delivered_at": "2026-11-25",
-      "manifest_hash": "a79f7e41e36f05a0b292c8e9d6893eb557fb9d2d27ab415f6f070cab9736b751",
+      "delivered_at": "2026-12-30",
+      "manifest_hash": "37806082d560c9b926a95a02e9ae180a4966d6f97cb24493ba54338547c1153c",
       "pdf": "pdf/科技通识_每日学习_Day01_从手机看技术系统.pdf"
     },
     "2": {
-      "delivered_at": "2026-11-25",
-      "manifest_hash": "8f8c487e823d791b037390066b0c63d2d264f4822f6b00189590cb3eea1ee49b",
+      "delivered_at": "2026-12-30",
+      "manifest_hash": "ddb2b8150f1d2d830a373e68c3dcd17bfea15d452dbe606bf32428bde9825660",
       "pdf": "pdf/科技通识_每日学习_Day02_科学证据与工程取舍.pdf"
     },
     "3": {
-      "delivered_at": "2026-11-25",
-      "manifest_hash": "855f409579ff0faf20d1406106893a3d041f903fac00ef9bc27ef54ae660db1e",
+      "delivered_at": "2026-12-30",
+      "manifest_hash": "699a4834f7b311d1cc912ed6f62ba8ef3f084cbf2859dbf2779fd45a716fe9ec",
       "pdf": "pdf/科技通识_每日学习_Day03_能量转换与效率.pdf"
     }
   },

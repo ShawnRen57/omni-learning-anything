@@ -21,32 +21,36 @@
       "body": "假设讲座门票免费，往返交通20元，交通和听讲合计3小时。最好的替代是完成一项你原本安排好的练习。决策时既看直接支出，也看放弃练习的价值；如果参加讲座可带来你更需要的知识或交流，仍可能值得。\n\n注意不要重复计算：如果你已用一种方式衡量那3小时带来的全部替代收益，就不要又把同一收益换个名称再加一次。也不要声称“任何休息都损失了工资”，除非那段时间确实有可替代的有偿工作。预算约束把可选范围画出来，偏好才决定你在范围内如何选。[S2]"
     },
     {
-      "title": "三分钟练习与自查",
-      "body": "写下明天的一项选择，列三个真实可行的方案，选出最好的两个。用一句话说明：选第一项意味着放弃第二项的什么价值？\n\n参考：“我选择晚上练习钢琴，放弃的是最想参加的朋友聚餐带来的交流机会。”自查三点：资源是否明确？替代方案是否可行？有没有把所有放弃项累加？不需要为陪伴或兴趣强行报价。若方案可以错开进行，机会成本会改变，需重新界定时间条件。"
+      "title": "三分钟练习 · 最后一张免费票",
+      "body": "今晚演讲、球赛和阅读只能选一项。你最想听演讲，其次看球，最后读书。演讲免费且无交通成本。听演讲的机会成本是什么？如果球赛取消，答案怎样变？"
     },
     {
       "title": "复盘与明日连接",
-      "body": "稀缺使选择不可避免，机会成本让取舍可见。把自己的选择说清楚以后，还需要理解许多人如何一起协调：明天从面包市场出发，学习价格、需求和供给。社会也面临资源配置问题，生产可能性边界提供了一种简化观察工具，可留到选读再看。[S3]"
+      "body": "稀缺使选择不可避免，机会成本让取舍可见。把自己的选择说清楚以后，还需要理解许多人如何一起协调：明天从面包市场出发，学习价格、需求和供给。社会也面临资源配置问题，生产可能性边界提供了一种简化观察工具，可留到选读再看。[S3]\n\n想换题练习，可回到对话说“用第 1 课的知识给我一道短测”。中途停下也可以说“我读到第 1 课的《机会成本不是所有放弃项之和》，下次从这里继续”。"
+    },
+    {
+      "title": "作答后再核对",
+      "body": "有球赛时，放弃的是看球带来的价值。球赛取消后，可行的最佳替代变为读书。不能把看球和读书的价值相加，因为原本也无法同时完成两件事。"
     }
   ],
   "sources": [
-    {
-      "id": "S1",
-      "title": "What Is Economics, and Why Is It Important?",
-      "url": "https://openstax.org/books/principles-economics-3e/pages/1-1-what-is-economics-and-why-is-it-important",
-      "publisher": "OpenStax",
-      "published_at": "未标注",
-      "checked_at": "2026-11-25",
-      "note": "从稀缺与分工建立课程起点；文中旧统计不作为现状。"
-    },
     {
       "id": "S2",
       "title": "Budget Constraint and Individual Choices",
       "url": "https://openstax.org/books/principles-economics-3e/pages/2-1-how-individuals-make-choices-based-on-their-budget-constraint",
       "publisher": "OpenStax",
       "published_at": "未标注",
-      "checked_at": "2026-11-25",
-      "note": "重点读机会成本、预算约束与边际分析。"
+      "checked_at": "2026-12-30",
+      "note": "首选阅读。直读“机会成本”一节，把例子中的金钱约束换成今晚的一小时。"
+    },
+    {
+      "id": "S1",
+      "title": "What Is Economics, and Why Is It Important?",
+      "url": "https://openstax.org/books/principles-economics-3e/pages/1-1-what-is-economics-and-why-is-it-important",
+      "publisher": "OpenStax",
+      "published_at": "未标注",
+      "checked_at": "2026-12-30",
+      "note": "从稀缺问题一节找一种时间以外的有限资源。"
     },
     {
       "id": "S3",
@@ -54,26 +58,26 @@
       "url": "https://openstax.org/books/principles-economics-3e/pages/2-2-the-production-possibilities-frontier-and-social-choices",
       "publisher": "OpenStax",
       "published_at": "未标注",
-      "checked_at": "2026-11-25",
-      "note": "把个人选择扩展为社会资源配置，观察模型假设。"
+      "checked_at": "2026-12-30",
+      "note": "沿生产可能性边界移动一步，指出增加一种产出要放弃什么。"
     },
     {
-      "id": "S4",
-      "title": "Demand, Supply, and Equilibrium",
-      "url": "https://openstax.org/books/principles-economics-3e/pages/3-1-demand-supply-and-equilibrium-in-markets-for-goods-and-services",
+      "id": "S7",
+      "title": "Chapter 2 · Key Terms",
+      "url": "https://openstax.org/books/principles-economics-3e/pages/2-key-terms",
       "publisher": "OpenStax",
       "published_at": "未标注",
-      "checked_at": "2026-11-25",
-      "note": "对照需求、供给和均衡的图形定义。"
+      "checked_at": "2026-12-30",
+      "note": "对照机会成本和预算约束两个词条，分别用球赛例子解释。"
     },
     {
-      "id": "S5",
-      "title": "Shifts in Demand and Supply",
-      "url": "https://openstax.org/books/principles-economics-3e/pages/3-2-shifts-in-demand-and-supply-for-goods-and-services",
+      "id": "S9",
+      "title": "Confronting Objections to the Economic Approach",
+      "url": "https://openstax.org/books/principles-economics-3e/pages/2-3-confronting-objections-to-the-economic-approach",
       "publisher": "OpenStax",
       "published_at": "未标注",
-      "checked_at": "2026-11-25",
-      "note": "区分价格变化引起的沿曲线移动与其他条件变化引起的曲线移动。"
+      "checked_at": "2026-12-30",
+      "note": "看第一项质疑，想想没有列算式时人仍可能怎样权衡。"
     }
   ],
   "figure": {

@@ -18,7 +18,7 @@
 
 {\LARGE\bfseries\color{ink} 工具权限与用户确认}\par
 
-2026-11-25 | Day03/30 | 阅读 8 分钟 + 练习 3 分钟\par\vspace{6pt}
+2026-12-30 | Day03/30 | 阅读 8 分钟 + 练习 3 分钟\par\vspace{6pt}
 
 \Needspace{5\baselineskip}\section*{今日导航}
 
@@ -26,9 +26,9 @@
 
 \Needspace{5\baselineskip}\section*{会调用不等于被允许调用}
 
-工具告诉系统怎样读取或改变外部状态；权限限定它可以访问的范围；本次授权说明用户具体要求做什么。拥有付款工具，不代表用户每次咨询都授权付款。一个工具描述再清楚，也不能替代产品侧的访问控制。
+工具告诉系统能读取或改变什么。权限限定访问范围。用户授权则说明这一次具体要做什么。助手有付款工具，能访问账户，也得确认用户同意支付哪一笔钱。
 
-MCP 的指定版本规范讨论工具与资源的连接及安全原则；协议能帮助标准化连接，却不会自动保证业务动作正确。[S4] 这里引用的是明确版本的原则，不把它称为当前所有平台的统一实现。
+MCP 规范讨论了工具连接与用户同意。[S4] 即便连接成功，产品仍要自行检查访问权限和这次操作的授权。
 
 分别追踪两条赭色箭头，找出需要用户再授权和需要系统查单的位置。
 
@@ -40,39 +40,41 @@ MCP 的指定版本规范讨论工具与资源的连接及安全原则；协议�
 
 \Needspace{5\baselineskip}\section*{把读、准备与提交分开}
 
-查询候选通常读取信息；生成订单草稿准备改变状态；支付或发送会对外产生结果。这些动作的后果不同，适合不同的确认强度。工具设计资料强调明确的用途和返回信息，本课把它落实为用户可理解的动作边界。[S2]
+查询候选通常只读。生成草稿会改变状态。付款或发信还会影响外部世界。设计工具时要考虑返回什么，方便用户核实动作与后果。[S2]
 
-图中「核对对象、金额、条件」位于候选与提交订单之间。确认应让用户看见具体对象、金额、时间、重要条件和即将发生的动作，而不是只问“是否继续”。如果确认后价格变化或对象更换，原确认不再完整覆盖新动作，应重新取得针对变化内容的同意。
-
-可撤销不等于没有成本。取消订单可能产生费用，邮件撤回可能失败。设计权限时，应依据真实后果与用户意图，而不是仅依据界面是否有一个撤销按钮。
+看图中提交订单前的确认框。用户要能看到对象、金额、时间、重要条件和将要发生的动作。如果确认后价格变了，应重新征求同意。
 
 \Needspace{5\baselineskip}\section*{教学案例：避免重复购买}
 
-假设提交订单后网络超时，界面没有收到成功消息。此时不能直接推断购买失败并再提交一次。先查询订单状态，再决定恢复动作；若无法确认，向用户说明不确定性。这里讨论的是一般设计原则，不是具体支付接口实现。
+提交订单后网络超时，用户没看到成功提示。此时直接重试可能重复购买。先按订单标识查状态，再决定是否恢复操作。查不到就保留记录，请用户核实。
 
-用户看到的状态应区分“草稿已准备”“等待确认”“提交中”“结果未知”和“已确认完成”。这能让失败恢复有依据。最终验收既检查票是否符合要求，也检查是否在授权范围内、是否发生重复提交。评估框架要包含异常轨迹，而不能只测一路顺利的样例。[S3]
+评估时检查最终结果和执行过程。[S3] 如果最终订到一张票，却发生过重复扣款，结果和过程应分开记录。
 
-\Needspace{5\baselineskip}\section*{三分钟练习与面试自查}
+\Needspace{5\baselineskip}\section*{三分钟练习 · 调价与超时}
 
-写一条具体的购买前确认文案，包含对象、总金额、日期与关键条件。再写网络超时后的第一步。
-
-参考文案：“将购买10月12日某航班的指定席位，总额为已展示的金额；请核对旅客、时间和退改规则后确认付款。”真实产品必须填入实际核验值，不能保留“某航班”等占位。超时后先查订单状态。追问：用户先前确认过另一个价格怎么办？应说明变化，不能把旧确认挪用到新价格。
+用户同意以 860 元购买周五的车票，提交前价格升到 920 元。写一句新的确认请求。若用户接受新价，提交后却超时，应先做什么？
 
 \Needspace{5\baselineskip}\section*{复盘与明日连接}
 
 可靠的 Agent 产品把能做、允许做和这次要做区分开。确认不是打断用户的固定仪式，而是让有后果的具体动作可审阅。明天把今天的状态区分展开，学习长任务如何保存进度并在失败后恢复。
 
+想换题练习，可回到对话说“用第 3 课的知识给我一道短测”。中途停下也可以说“我读到第 3 课的《把读、准备与提交分开》，下次从这里继续”。
+
+\Needspace{5\baselineskip}\section*{作答后再核对}
+
+可以问“周五这班车票总价已从 860 元变为 920 元，其他条件相同，是否按新价购买？”若提交超时，先查本次订单状态。没有确认失败前再次购买，可能造成重复订单。
+
 \Needspace{6\baselineskip}\section*{扩展学习（选读）}\small 以下为选读，不计入每日必做时间。\begin{enumerate}[leftmargin=1.6em]
 
-\item [S1] \href{https://www.anthropic.com/engineering/building-effective-agents}{Building effective agents} — 读工作流与 Agent 的区分；用作架构框架，不把旧工具清单当最新。\par Anthropic | 发布: 2024-12-19 | 核验: 2026-11-25
+\item [S8] \href{https://modelcontextprotocol.io/specification/2025-06-18/server/tools}{Tools · User Interaction Model} — 首选阅读。读用户交互模型，给购票流程标出提交前的人工确认点。\par MCP project | 发布: 2025-06-18（指定版本） | 核验: 2026-12-30
 
-\item [S2] \href{https://www.anthropic.com/engineering/writing-tools-for-agents}{Writing effective tools for agents} — 关注工具边界、返回结果和评价方法如何影响可用性。\par Anthropic | 发布: 2025-09-11 | 核验: 2026-11-25
+\item [S4] \href{https://modelcontextprotocol.io/specification/2025-06-18}{Model Context Protocol specification} — 对照安全与信任原则，区分读取数据和批准执行操作。\par MCP project | 发布: 2025-06-18（指定版本） | 核验: 2026-12-30
 
-\item [S3] \href{https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents}{Demystifying evals for AI agents} — 理解结果评价与执行轨迹；为后续验收指标课程准备。\par Anthropic | 发布: 2026-01-09 | 核验: 2026-11-25
+\item [S2] \href{https://www.anthropic.com/engineering/writing-tools-for-agents}{Writing effective tools for agents} — 看工具返回信息的设计，列出超时后查订单需要的标识。\par Anthropic | 发布: 2025-09-11 | 核验: 2026-12-30
 
-\item [S4] \href{https://modelcontextprotocol.io/specification/2025-06-18}{Model Context Protocol specification} — 阅读指定版本的用途和安全原则；不称其为最新版本。\par MCP project | 发布: 2025-06-18（指定版本） | 核验: 2026-11-25
+\item [S3] \href{https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents}{Demystifying evals for AI agents} — 对照执行轨迹和结果，解释订单成功为何仍要检查重复提交。\par Anthropic | 发布: 2026-01-09 | 核验: 2026-12-30
 
-\item [S5] \href{https://adk.dev/agents/}{Agents in ADK} — 比较 LLM Agent、工作流 Agent 与自定义 Agent 的分类。\par Google ADK | 发布: 未标注 | 核验: 2026-11-25
+\item [S1] \href{https://www.anthropic.com/engineering/building-effective-agents}{Building effective agents} — 回到智能体的停止条件，为无法确认订单状态的情况写一条退出规则。\par Anthropic | 发布: 2024-12-19 | 核验: 2026-12-30
 
 \end{enumerate}
 

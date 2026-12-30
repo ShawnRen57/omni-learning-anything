@@ -7,23 +7,23 @@
   },
   "key": "Day03",
   "pdf": "pdf/明朝历史_每日学习_Day03_永乐宫城与皇权表达.pdf",
-  "created_at": "2026-11-25",
+  "created_at": "2026-12-30",
   "files": {
-    "data/Day03.json": "e2e85dcfd25984f80f07385e47b238f09a5c9b4b7ef387aa16bc75e552afb712",
+    "data/Day03.json": "f3937d6d502fb6a920d159193e57e1c6f732b69f0c0669f10001746c7268e5e1",
     "plan.json": "ac897c3792c0117329a3a44fc1ce59d29f0c64b360a236ff632785cf1ce6539f",
     "config.json": "94d949fc15b21abb479548cbe9e8a410a8390e385a127f75eef235c901e1dbe7",
-    "pdf/明朝历史_每日学习_Day03_永乐宫城与皇权表达.pdf": "ce1f7abeee4b241748040438bca7978d04594f0cbea051e30eb5a86088cacabc",
-    "sources/明朝历史_每日学习_Day03_永乐宫城与皇权表达.tex": "e03e9e2bb17f29ffc1fd8fa05b7d39bc6d834e6927f2d32fca6de07f001849c0",
-    "sources/明朝历史_每日学习_Day03_永乐宫城与皇权表达.md": "7da1d02f567bc58f441cbf0dd03bcda6440a7da5eacf18bf4b2274760e7e3406",
+    "pdf/明朝历史_每日学习_Day03_永乐宫城与皇权表达.pdf": "2b7cb3eeedff2fbff3b4bff57abbf0f2b756577c621d70ea419a1e404b8499be",
+    "sources/明朝历史_每日学习_Day03_永乐宫城与皇权表达.tex": "b7b7b7d333ad5ab8db9a0341f327b3a151ae9c9b17c9377bc809d035052e2ddc",
+    "sources/明朝历史_每日学习_Day03_永乐宫城与皇权表达.md": "1509047ff36d86fd95aeb72896c519b9c6225dee13520743ee0da496ceadaf92",
     "assets/figure-efce6a7899e8.png": "efce6a7899e8a57a81912633d89fa0f71d39538fafde94bf04da64df27db44ee",
-    "previews/Day03-01.png": "d60be38f483a1c39ab2eed41af8ce01ea3a039d7ce3e8cea3be3c6c18d26866f",
-    "previews/Day03-02.png": "2ba10f6277dc60ac4db3b0c99cced8538cb841dec76902dd03e982721f7b9331"
+    "previews/Day03-01.png": "76ca135e97ba83842c31da8b19b2eb1dbc2ee39acdececd85f36f351a6e34ad8",
+    "previews/Day03-02.png": "b24110c525d57f67c3f06fd802bb008519233d79d2418b2798eccfaa67f3d94c"
   },
   "previews": [
     "previews/Day03-01.png",
     "previews/Day03-02.png"
   ],
-  "reviewed_at": "2026-11-25",
+  "reviewed_at": "2026-12-30",
   "report": {
     "pages": 2,
     "links": 5,
@@ -34,5 +34,5 @@
     "figure": "assets/figure-efce6a7899e8.png"
   },
   "layout_warnings": 0,
-  "review_note": "公开演示样例：已检查逐页预览、标注图与正文指引、页码、链接和嵌入字体。"
+  "review_note": "公开演示。已检查各页、字体、链接、独立练习与核对区。图示核对要点：南侧先到橙色外朝，继续向北才到青色内廷。左右建筑块的成对排列提示对称关系，实际政务怎样运行还要查文书。"
 }

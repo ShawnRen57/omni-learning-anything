@@ -21,23 +21,27 @@
       "body": "剧场、竞技场和浴场服务不同活动。大都会关于剧场的讨论还指出，座席分配与社会等级有关，通道组织可以帮助人群到达指定区域。[S2] 这说明建筑是社会制度的物质安排之一；容量大、公众聚集，并不自动等于人人拥有同样的位置或权利。\n\n教学比较：现代体育场也需要疏散、分区、视线和服务空间。这个类比帮助提出问题，却不能把现代票务制度直接投射到古代。若要比较，先分别查清两者使用规则，再讨论共同的空间难题。罗马城市的多个时期叠加也提醒我们，现存遗址不是历史某一天冻结的完整照片。[S4]"
     },
     {
-      "title": "三分钟练习与自查",
-      "body": "给一幅拱廊照片写三条观察：它覆盖什么空间？人可能怎样穿行？你还缺哪项证据，才能确认用途？不要仅凭外观判断建筑年代。\n\n参考：“连续拱洞形成有节奏的开口；通道可能沿建筑边缘展开；需要原址说明或平面确认它是交通、商业还是其他用途。”自查：是否把结构可能性当成已经证明的功能？有没有观察两侧支撑？你的描述是否把人和建筑联系起来？"
+      "title": "三分钟练习 · 从拱门到通道",
+      "body": "一张正面照片只拍到石拱，也有人据此判断它是古代剧场的观众通道。请分别写出照片能支持的一项观察，以及确认这个用途还需补看的两条线索。"
     },
     {
       "title": "复盘与明日连接",
-      "body": "拱券的价值不只在形状，而在它与覆盖、通行及社会组织的关系。今天把材料和结构放回公共生活，完成从希腊形式到罗马空间的第一步比较。明天学习巴西利卡与早期基督教建筑，关注旧空间类型如何进入新的用途。"
+      "body": "拱券的价值不只在形状，而在它与覆盖、通行及社会组织的关系。今天把材料和结构放回公共生活，完成从希腊形式到罗马空间的第一步比较。明天学习巴西利卡与早期基督教建筑，关注旧空间类型如何进入新的用途。\n\n想换题练习，可回到对话说“用第 3 课的知识给我一道短测”。中途停下也可以说“我读到第 3 课的《结构与路线一起工作》，下次从这里继续”。"
+    },
+    {
+      "title": "作答后再核对",
+      "body": "可看见弯曲的开口和两侧支撑。用平面图查通道是否通向看台，再查遗址记录中的用途与年代。拱门外形本身无法告诉我们当年谁从这里通行。"
     }
   ],
   "sources": [
     {
-      "id": "S1",
-      "title": "Architecture in Ancient Greece",
-      "url": "https://www.metmuseum.org/essays/architecture-in-ancient-greece",
-      "publisher": "The Metropolitan Museum of Art",
-      "published_at": "2003-10-01",
-      "checked_at": "2026-11-25",
-      "note": "观察柱式如何连接立柱与建筑其他部分，而非只认柱头。"
+      "id": "S6",
+      "title": "The Arch Never Sleeps",
+      "url": "https://www.open.edu/openlearn/science-maths-technology/mathematics-statistics/the-arch-never-sleeps",
+      "publisher": "The Open University",
+      "published_at": "未标注",
+      "checked_at": "2026-12-30",
+      "note": "首选阅读。选看第 4、5 段关于拱和压力线的模型，追踪拱脚处的传力方向。"
     },
     {
       "id": "S2",
@@ -45,17 +49,8 @@
       "url": "https://www.metmuseum.org/essays/theater-and-amphitheater-in-the-roman-world",
       "publisher": "The Metropolitan Museum of Art",
       "published_at": "2006-10-01",
-      "checked_at": "2026-11-25",
-      "note": "了解拱券、看台、通道与社会秩序之间的关系。"
-    },
-    {
-      "id": "S3",
-      "title": "Acropolis, Athens",
-      "url": "https://whc.unesco.org/en/list/404/",
-      "publisher": "UNESCO",
-      "published_at": "未标注",
-      "checked_at": "2026-11-25",
-      "note": "结合雅典卫城原址资料，区分单栋建筑与建筑群。"
+      "checked_at": "2026-12-30",
+      "note": "找出看台通道和座席等级的关系，核对图中行走箭头能说明什么。"
     },
     {
       "id": "S4",
@@ -63,8 +58,17 @@
       "url": "https://whc.unesco.org/en/list/91/",
       "publisher": "UNESCO",
       "published_at": "未标注",
-      "checked_at": "2026-11-25",
-      "note": "观察城市历史叠加；不要把罗马城市归为单一风格。"
+      "checked_at": "2026-12-30",
+      "note": "在罗马遗产说明中定位公共建筑，比较两种城市活动。"
+    },
+    {
+      "id": "S1",
+      "title": "Architecture in Ancient Greece",
+      "url": "https://www.metmuseum.org/essays/architecture-in-ancient-greece",
+      "publisher": "The Metropolitan Museum of Art",
+      "published_at": "2003-10-01",
+      "checked_at": "2026-12-30",
+      "note": "回看希腊的梁柱组合，把支承位置与拱脚比较。"
     },
     {
       "id": "S5",
@@ -72,17 +76,8 @@
       "url": "https://whc.unesco.org/en/list/81/",
       "publisher": "UNESCO",
       "published_at": "未标注",
-      "checked_at": "2026-11-25",
-      "note": "为后续哥特建筑预习，关注结构、空间与彩色玻璃。"
-    },
-    {
-      "id": "S6",
-      "title": "The Arch Never Sleeps",
-      "url": "https://www.open.edu/openlearn/science-maths-technology/mathematics-statistics/the-arch-never-sleeps",
-      "publisher": "The Open University",
-      "published_at": "未标注",
-      "checked_at": "2026-11-25",
-      "note": "参看第 4–5 节拱及其压力线模型；本图箭头只表达方向，不是计算得到的压力线。"
+      "checked_at": "2026-12-30",
+      "note": "对照沙特尔教堂的结构说明，找一个可与罗马拱券继续比较的问题。"
     }
   ],
   "figure": {

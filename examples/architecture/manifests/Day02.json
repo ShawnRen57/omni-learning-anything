@@ -7,23 +7,23 @@
   },
   "key": "Day02",
   "pdf": "pdf/西方建筑史_每日学习_Day02_希腊柱式与梁柱体系.pdf",
-  "created_at": "2026-11-25",
+  "created_at": "2026-12-30",
   "files": {
-    "data/Day02.json": "f977ddb6fcd23884760717f4af173c1fbb8e0044aea7ef85c6030e7c3eae6c7b",
+    "data/Day02.json": "e7d25589ada6532d1bca2d674f2e49af5f3add1f14fd1d561951cc9a2238864c",
     "plan.json": "0700fe4c2bcf3df68d5c3e6d9cc09dc63ba11366fba76f58c3aa1ba295bf80ae",
     "config.json": "5fdfea3f096a645824f4d90ffc0b6f38305d42f3f9220d4876d9781e058f4690",
-    "pdf/西方建筑史_每日学习_Day02_希腊柱式与梁柱体系.pdf": "56fb8114ee9ac5b3e5bf02e9da9cf4bfdfb7df77962e342deecac267ec9feffb",
-    "sources/西方建筑史_每日学习_Day02_希腊柱式与梁柱体系.tex": "a2fc7fdf228420312ff1c0b36b6617397cca8898178112e96f295b734dab97dc",
-    "sources/西方建筑史_每日学习_Day02_希腊柱式与梁柱体系.md": "409da8006e5a2fed62ca1a050f8eeacc48f0fea7ee7202963da25f80eb5bfe0d",
+    "pdf/西方建筑史_每日学习_Day02_希腊柱式与梁柱体系.pdf": "45f397a16ccb7b969afd76d6bfdc3649c5c119e96c3555d4ae16dbf768ea2d9e",
+    "sources/西方建筑史_每日学习_Day02_希腊柱式与梁柱体系.tex": "14e827b93198fd770e4a918afd4d2425d6c743efb54bafcee7942151c3458e91",
+    "sources/西方建筑史_每日学习_Day02_希腊柱式与梁柱体系.md": "20485eed87586dd7b93ee79523ed1207ffedfa2e370eaf25b575b6119db1442b",
     "assets/figure-9e972810506b.png": "9e972810506bdb4cd124f03a26c1088902232fd729356714aa7f1ad35944d6d9",
-    "previews/Day02-01.png": "10367b14303d920dac4b4033bab1119c5ce76c3e834c3646ebdb84df6c6f6782",
-    "previews/Day02-02.png": "aefac3e9f66815c58410299ef673192ac6171a8089f7d10ca010023474caf897"
+    "previews/Day02-01.png": "316a510dc86029cd1e55f8fbb7c16332b2308a00615fc5db67db1982c04df779",
+    "previews/Day02-02.png": "4b993dfce84004ba021c6ad2a4438a0fdb1130c03ef353abc20db7a9aecbc966"
   },
   "previews": [
     "previews/Day02-01.png",
     "previews/Day02-02.png"
   ],
-  "reviewed_at": "2026-11-25",
+  "reviewed_at": "2026-12-30",
   "report": {
     "pages": 2,
     "links": 5,
@@ -34,5 +34,5 @@
     "figure": "assets/figure-9e972810506b.png"
   },
   "layout_warnings": 0,
-  "review_note": "公开演示样例：已检查逐页预览、标注图与正文指引、页码、链接和嵌入字体。"
+  "review_note": "公开演示。已检查各页、字体、链接、独立练习与核对区。图示核对要点：水平额枋跨过柱间，落到两端较宽的柱头。随后沿柱身向下传到台基。"
 }

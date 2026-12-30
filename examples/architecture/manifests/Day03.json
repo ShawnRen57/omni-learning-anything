@@ -7,26 +7,26 @@
   },
   "key": "Day03",
   "pdf": "pdf/西方建筑史_每日学习_Day03_罗马拱券与公共空间.pdf",
-  "created_at": "2026-11-25",
+  "created_at": "2026-12-30",
   "files": {
-    "data/Day03.json": "7c54fa41b5705c1a8ff851139791372c643d1ee191bd5c2839e2bdd53f1de551",
+    "data/Day03.json": "2b207e076a00143b34b49d2546c2142bb6eecd4460d812597ad9ce23ad0f172a",
     "plan.json": "0700fe4c2bcf3df68d5c3e6d9cc09dc63ba11366fba76f58c3aa1ba295bf80ae",
     "config.json": "5fdfea3f096a645824f4d90ffc0b6f38305d42f3f9220d4876d9781e058f4690",
-    "pdf/西方建筑史_每日学习_Day03_罗马拱券与公共空间.pdf": "6c77d5a1ede8d2dee5e1db55858bbebf6841eb817036d466914de9149122bab5",
-    "sources/西方建筑史_每日学习_Day03_罗马拱券与公共空间.tex": "9525327a9421de66862c1c082445f3e3fae8757c5a4ad497cc69f239bc78a4cd",
-    "sources/西方建筑史_每日学习_Day03_罗马拱券与公共空间.md": "236868026395a2b5a245d4d714b4d33777118771eaa6cf1700564c1bc6393130",
+    "pdf/西方建筑史_每日学习_Day03_罗马拱券与公共空间.pdf": "3273732650ff4d28038c56389d04a4bb5b572a3a2ef36d43acf1f7abe7bd4948",
+    "sources/西方建筑史_每日学习_Day03_罗马拱券与公共空间.tex": "d62d7a76881669dc887b09bd73b14e7e687e725b14bc811a8e34c7483b06b086",
+    "sources/西方建筑史_每日学习_Day03_罗马拱券与公共空间.md": "8f7a4a86fe88a8244f9d6e2221193e140743216843f66afc8eaedf21d0e225db",
     "assets/figure-9b3181eba722.png": "9b3181eba7221c048b44394d9fd3f7ba6c89064f40dfcd16751b72179be52120",
-    "previews/Day03-01.png": "99352a4c074f845edda1d61c4dd1dc3c17d64e8707d8f63cc5341da1445ed82b",
-    "previews/Day03-02.png": "6d9d00089112ca2b38b5bc88fdc618f856320990608492eae861029b110c5d4f"
+    "previews/Day03-01.png": "d0badd77f6ee94eaeb6985a58605b91efca837456dbbdf79ebb987c471a60975",
+    "previews/Day03-02.png": "5be38ff502f14ebf234bcabeb56305efcc4640f9b62a42462bb4b764beea9072"
   },
   "previews": [
     "previews/Day03-01.png",
     "previews/Day03-02.png"
   ],
-  "reviewed_at": "2026-11-25",
+  "reviewed_at": "2026-12-30",
   "report": {
     "pages": 2,
-    "links": 6,
+    "links": 5,
     "fonts": [
       "/SCHROL+TimesNewRomanPSMT",
       "/UJDVIK+FandolFang-Regular-Identity-H"
@@ -34,5 +34,5 @@
     "figure": "assets/figure-9b3181eba722.png"
   },
   "layout_warnings": 0,
-  "review_note": "公开演示样例：已检查逐页预览、标注图与正文指引、页码、链接和嵌入字体。"
+  "review_note": "公开演示。已检查各页、字体、链接、独立练习与核对区。图示核对要点：赭色箭头向两侧下方传递，拱脚承受竖向和水平作用；青色箭头沿桶形拱顶纵深进入通道。"
 }

@@ -1,6 +1,6 @@
 # 工作流与Agent如何选择
 
-2026-11-25 | Day02/30 | 阅读 8 分钟 + 练习 3 分钟
+2026-12-30 | Day02/30 | 阅读 8 分钟 + 练习 3 分钟
 
 ## 今日导航
 
@@ -32,24 +32,28 @@ Google ADK 的分类进一步说明，顺序或循环编排也可以被框架称
 
 这一方案把灵活性放在确实需要判断的地方，把不可省略的检查留在稳定环节。停止条件也要明确：达到查询次数或时间预算仍找不到方案，就总结已尝试条件并请求用户选择。不要把“再想想”作为无限重试策略。评价时比较任务达成、等待时间和需要纠错的比例，而不是比较代理数量。[S3]
 
-## 三分钟练习与自查
+## 三分钟练习 · 重试就是自主决策吗
 
-把三个任务分别选为“单次调用”“固定工作流”“带反馈的 Agent”，并写一句理由：把一句话译成英文；按公司固定模板汇总报销；调查一个资料不全的问题并决定下一步搜什么。
-
-参考选择依次如上，但实际边界取决于输入和质量要求。追问：若公司模板频繁变化，是否立即改成完全自主？不一定，可以先改善模板配置与校验。自查时确认你的理由来自任务特征，而非“Agent比较先进”。
+报销助手遇到模糊票据，按预设规则重扫两次，仍不清楚就转人工。另一款助手能根据缺失字段自行选择下一种查证方法。哪款采用固定工作流？依据是什么？
 
 ## 复盘与明日连接
 
 自主性是一种设计选择，需要用收益解释其成本。一个可用产品往往混合固定规则、模型判断和人工确认。明天继续旅行案例：当工具能读写真实系统时，权限和确认应放在哪里？
 
+想换题练习，可回到对话说“用第 2 课的知识给我一道短测”。中途停下也可以说“我读到第 2 课的《工作流与反馈循环》，下次从这里继续”。
+
+## 作答后再核对
+
+第一款的重扫次数和退出条件都已预设，尽管有循环，仍是固定工作流。第二款根据观察结果选择查证路径。判断时追踪谁决定下一步，不能只数步骤。
+
 ## 扩展学习（选读）
 
-- [S1] [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents): 读工作流与 Agent 的区分；用作架构框架，不把旧工具清单当最新。; Anthropic | 发布: 2024-12-19 | 核验: 2026-11-25
+- [S1] [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents): 首选阅读。读何时使用 Agent 一节，找出增加自主性会付出的两项代价。; Anthropic | 发布: 2024-12-19 | 核验: 2026-12-30
 
-- [S2] [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents): 关注工具边界、返回结果和评价方法如何影响可用性。; Anthropic | 发布: 2025-09-11 | 核验: 2026-11-25
+- [S7] [Template agent workflows](https://adk.dev/agents/workflow-agents/): 比较顺序和循环流程，判断连续重扫两次由谁控制。; Google ADK | 发布: 未标注 | 核验: 2026-12-30
 
-- [S3] [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents): 理解结果评价与执行轨迹；为后续验收指标课程准备。; Anthropic | 发布: 2026-01-09 | 核验: 2026-11-25
+- [S5] [Agents in ADK](https://adk.dev/agents/): 对照 ADK 分类，解释为什么有循环的程序也可能按固定规则运行。; Google ADK | 发布: 未标注 | 核验: 2026-12-30
 
-- [S4] [Model Context Protocol specification](https://modelcontextprotocol.io/specification/2025-06-18): 阅读指定版本的用途和安全原则；不称其为最新版本。; MCP project | 发布: 2025-06-18（指定版本） | 核验: 2026-11-25
+- [S3] [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents): 查看评估结构，分别为查票耗时和结果正确性选观察对象。; Anthropic | 发布: 2026-01-09 | 核验: 2026-12-30
 
-- [S5] [Agents in ADK](https://adk.dev/agents/): 比较 LLM Agent、工作流 Agent 与自定义 Agent 的分类。; Google ADK | 发布: 未标注 | 核验: 2026-11-25
+- [S2] [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents): 读工具选择一节，想想增加一个查询工具会改变哪些决策。; Anthropic | 发布: 2025-09-11 | 核验: 2026-12-30

@@ -7,23 +7,23 @@
   },
   "key": "Day02",
   "pdf": "pdf/科技通识_每日学习_Day02_科学证据与工程取舍.pdf",
-  "created_at": "2026-11-25",
+  "created_at": "2026-12-30",
   "files": {
-    "data/Day02.json": "2bad7896e64fa7690f255086bf38893bdf563145afc2230d54dea2c6be38e424",
+    "data/Day02.json": "ad62ba29ca007f9c54edb56cd6f820569920d30cd8516d0002bf8210098a064d",
     "plan.json": "9b7f5612c15b6b2588eb91e8a18665ac54a7118ef5c6ca81e8b09c4443d93abc",
     "config.json": "361fce33b644b4458fd50004eb8c30e46883585e37f8fa618a736c9af3151bff",
-    "pdf/科技通识_每日学习_Day02_科学证据与工程取舍.pdf": "63daafa5b22780aa1a317cf02fb8cf10ca6f36b14f7c7a811cc501a81b561404",
-    "sources/科技通识_每日学习_Day02_科学证据与工程取舍.tex": "ec3bd08cb25876f2b999f27a41ea76b25563665a2bfdf67514a0723f4deadb56",
-    "sources/科技通识_每日学习_Day02_科学证据与工程取舍.md": "90831f3485470dba54ba93b99b52de8da56c2bec577cf3e014cc0191edd2fec6",
+    "pdf/科技通识_每日学习_Day02_科学证据与工程取舍.pdf": "ad922b2f90cecb573e0d7dcf79b17a5516f64470d6efc44943272a9244b47063",
+    "sources/科技通识_每日学习_Day02_科学证据与工程取舍.tex": "0ccdabc66b00d56c6947a9c7e3b0acb8a990d03512aa8af8b289a226e3ccbbf0",
+    "sources/科技通识_每日学习_Day02_科学证据与工程取舍.md": "6093063137b04c2a784c78b92a899753c32bf6312d90a3e16ff02b056de3a7f0",
     "assets/figure-0deac43e17da.png": "0deac43e17da3fc59a3a457758cd1ad5da15af2991bc0eeb2f249cc12ddb8340",
-    "previews/Day02-01.png": "d74dce321c8f1eb000a930601ff16b278efcc58035b8a01abd1b1ef5ad89fa0b",
-    "previews/Day02-02.png": "1b1532206d1703a2f1b46231b4aeb858394f598b7037adf4a1827d276f5eca3f"
+    "previews/Day02-01.png": "8bff00e029bc46661cd83b26cfd395877b59e2ef7b67b8d0c4daa854154ff9e3",
+    "previews/Day02-02.png": "af2adda05a0741b59d1b1ff4c13ab1d7bb07c80ccf35f7a2753afee3de6db88b"
   },
   "previews": [
     "previews/Day02-01.png",
     "previews/Day02-02.png"
   ],
-  "reviewed_at": "2026-11-25",
+  "reviewed_at": "2026-12-30",
   "report": {
     "pages": 2,
     "links": 5,
@@ -34,5 +34,5 @@
     "figure": "assets/figure-0deac43e17da.png"
   },
   "layout_warnings": 0,
-  "review_note": "公开演示样例：已检查逐页预览、标注图与正文指引、页码、链接和嵌入字体。"
+  "review_note": "公开演示。已检查各页、字体、链接、独立练习与核对区。图示核对要点：唯一标记「本次承住」的是干燥条件的 200 g 格。整行受潮条件均未测，即使同为 200 g，也缺少对应证据。"
 }

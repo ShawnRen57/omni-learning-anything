@@ -1,6 +1,6 @@
 # 希腊柱式与梁柱体系
 
-2026-11-25 | Day02/30 | 阅读 8 分钟 + 练习 3 分钟
+2026-12-30 | Day02/30 | 阅读 8 分钟 + 练习 3 分钟
 
 ## 今日导航
 
@@ -32,24 +32,28 @@ UNESCO 的雅典卫城材料提供建筑群与历史环境的入口。[S3] 当�
 
 教学观察任务：先在原址资料中选一张神庙照片，不急着叫出柱式；数清前后层次，寻找水平与竖直构件，再核对说明中的年代和名称。若只看到残存柱列，允许把屋顶形式留为未知。复原图可以帮助想象，但应检查绘图依据，不能自动当作现场原貌。
 
-## 三分钟练习与自查
+## 三分钟练习 · 柱头能给建筑断代吗
 
-把“这栋楼有卷涡柱头，所以是古希腊建筑”改成一个更谨慎的判断。再说明还需要查哪两项资料。
-
-参考：“它引用了与爱奥尼柱式相关的形式，但建造年代和用途尚待核实。”可查建造记录、原址说明或可靠测绘。自查有没有区分形式来源与建筑实际年代；有没有只看柱头而忽略其他部分。今天不要求凭一张照片作绝对分类。
+一张街景照片里，银行门前的柱头有卷涡。导游说“这一定是古希腊建筑”。把这句话改得更严谨，并说出还要补查的两项资料。
 
 ## 复盘与明日连接
 
 柱式把构件、比例与视觉秩序联系起来。它能跨越时代被重新使用，因此历史判断必须同时看形式和证据。明天进入罗马，观察拱券如何改变空间组织，并与公共活动和城市生活相连。
 
+想换题练习，可回到对话说“用第 2 课的知识给我一道短测”。中途停下也可以说“我读到第 2 课的《柱式是一套组合规则》，下次从这里继续”。
+
+## 作答后再核对
+
+可说“柱头让人联想到爱奥尼柱式”。再看柱础、柱身与上方构件如何组合，并查当地建造档案或年代铭牌。后世建筑同样可能借用古典形式。
+
 ## 扩展学习（选读）
 
-- [S1] [Architecture in Ancient Greece](https://www.metmuseum.org/essays/architecture-in-ancient-greece): 观察柱式如何连接立柱与建筑其他部分，而非只认柱头。; The Metropolitan Museum of Art | 发布: 2003-10-01 | 核验: 2026-11-25
+- [S1] [Architecture in Ancient Greece](https://www.metmuseum.org/essays/architecture-in-ancient-greece): 首选阅读。对照多立克和爱奥尼两段，分别在柱头以下再找一处差异。; The Metropolitan Museum of Art | 发布: 2003-10-01 | 核验: 2026-12-30
 
-- [S2] [Theater and Amphitheater in the Roman World](https://www.metmuseum.org/essays/theater-and-amphitheater-in-the-roman-world): 了解拱券、看台、通道与社会秩序之间的关系。; The Metropolitan Museum of Art | 发布: 2006-10-01 | 核验: 2026-11-25
+- [S7] [Marble column from the Temple of Artemis at Sardis](https://www.metmuseum.org/art/collection/search/252453): 放大萨第斯神庙石柱的照片，再查藏品标注的年代与出土地。; The Metropolitan Museum of Art | 发布: 未标注 | 核验: 2026-12-30
 
-- [S3] [Acropolis, Athens](https://whc.unesco.org/en/list/404/): 结合雅典卫城原址资料，区分单栋建筑与建筑群。; UNESCO | 发布: 未标注 | 核验: 2026-11-25
+- [S3] [Acropolis, Athens](https://whc.unesco.org/en/list/404/): 在卫城说明中找到两座不同神庙，区分建筑群与单体。; UNESCO | 发布: 未标注 | 核验: 2026-12-30
 
-- [S4] [Historic Centre of Rome](https://whc.unesco.org/en/list/91/): 观察城市历史叠加；不要把罗马城市归为单一风格。; UNESCO | 发布: 未标注 | 核验: 2026-11-25
+- [S2] [Theater and Amphitheater in the Roman World](https://www.metmuseum.org/essays/theater-and-amphitheater-in-the-roman-world): 看剧场对古典形式的使用，思考柱式能否单独决定建筑年代。; The Metropolitan Museum of Art | 发布: 2006-10-01 | 核验: 2026-12-30
 
-- [S5] [Chartres Cathedral](https://whc.unesco.org/en/list/81/): 为后续哥特建筑预习，关注结构、空间与彩色玻璃。; UNESCO | 发布: 未标注 | 核验: 2026-11-25
+- [S4] [Historic Centre of Rome](https://whc.unesco.org/en/list/91/): 从罗马遗产简介中找出不同时期的建筑，练习用史料辅助断代。; UNESCO | 发布: 未标注 | 核验: 2026-12-30

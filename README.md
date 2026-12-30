@@ -27,7 +27,7 @@
 
 [English](README.md) · [简体中文](docs/readme/README_zh.md) · [日本語](docs/readme/README_ja.md) · [한국어](docs/readme/README_ko.md) · [Español](docs/readme/README_es.md) · [Français](docs/readme/README_fr.md) · [Deutsch](docs/readme/README_de.md) · [Português](docs/readme/README_pt.md) · [Русский](docs/readme/README_ru.md) · [العربية](docs/readme/README_ar.md)
 
-**[Download v5.0.0 Skill ZIP](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.0.0/omni-learning-anything-skill-v5.0.0.zip)**
+**[Download v5.1.0 Skill ZIP](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.1.0/omni-learning-anything-skill-v5.1.0.zip)**
 
 [skills.sh](https://skills.sh/shawnren57/omni-learning-anything/omni-learning-anything) · [Installation channels](docs/distribution-channels.md)
 
@@ -42,6 +42,7 @@ Try **“Teach me Japanese from zero in Chinese. I want to introduce myself on m
 | Feature | What it does |
 | --- | --- |
 | Personal learning path | Turn a broad interest or specific goal into a course matched to your background, purpose and time. |
+| [Pick up where you left off](#resume-learning) | Tell the agent which lesson or section you reached and what still puzzles you. Come back for as little as five minutes. |
 | Built-in source library | Explore 135 entries. Choose one of 67 mapped pathways or search 68 additional sources, from university courses and academic books to in-depth articles and TED talks. [Browse the additions](docs/curated-learning-resources.md) |
 | A foreign language from zero | Learn through your own language. Practice recognition and production with printable worksheets, separate answer keys and cumulative review. Listening can use a source recording or a compatible local voice. [Explore two sample courses](examples/languages/README.md) |
 | Chinese school textbooks | Search 1,949 entries from primary through senior secondary. Ask for the latest edition or a specific year. When the index cannot verify the book, the agent checks the upstream repository and searches online. Study a chapter, concept or formula with original figures and page references when the textbook is available. |
@@ -57,7 +58,7 @@ Try **“Teach me Japanese from zero in Chinese. I want to introduce myself on m
 | Learning record and review | Review topics that need attention within your daily time budget. Request a recap, export your assessment record or remove it. |
 | Plan iteration | Use your goals or answer evidence to propose future changes. Review them before creating a separate course version. |
 | Anki export | Export selected review questions as a CSV for one-way import into Anki. |
-| Continue or schedule | Pause, resume or pick up the earliest undelivered lesson. Optional scheduling uses your agent's native tools. |
+| Lesson delivery | Request the next undelivered lesson or pause and resume scheduled delivery in a compatible agent. |
 | Install and update | Install in compatible agents, check discovery and update the skill while keeping course archives outside the installation. |
 
 <a id="examples"></a>
@@ -83,6 +84,7 @@ Try **“Teach me Japanese from zero in Chinese. I want to introduce myself on m
 
 | Version | What it brings to your learning |
 | --- | --- |
+| **[v5.1.0](#resume-learning)** | Resume at your saved place. Each new lesson sets out what you’ll be able to do, points to relevant reading and separates the self-check from its answers. Ask for a short quiz if you like. |
 | **[v5.0.0](docs/product-scope-v5.md)** | Start a foreign language through your own language, learn to read explanatory diagrams, and choose from 68 new sources. |
 | **[v4.2.0](skills/omni-learning-anything/references/textbooks.md)** | Find the requested textbook edition by year or ask for the latest. The agent searches beyond the index for a verifiable original. |
 | **[v4.1.0](skills/omni-learning-anything/references/assessment.md)** | Check whether you can apply what you learned to a new example, with each question reviewed against the original source. |
@@ -189,7 +191,15 @@ Save offline HTML in my course folder. Show me the plan first.
 
 Or try: “Teach me the first two chapters of my EPUB in 15-minute sessions,” or “Use Yale Financial Markets 2011 to help me understand financial institutions.”
 
-Review and approve the plan, then ask for the first lesson. To resume, say “Continue from my earliest undelivered lesson.” Ask to pause when needed. Scheduling works only when your host supports it and you agree a time and timezone; generation begins at that time, with delivery after research and review.
+Approve the plan, then ask for your first lesson. If your agent supports scheduling, agree on a time and time zone. Preparation starts then, and you receive the lesson after research and review.
+
+<a id="resume-learning"></a>
+## Pick up where you left off
+
+- **Before you leave** “Save my place at the diagram in lesson 2. I’m still unsure why the arrow loops back.”
+- **When you return** “I have five minutes. Let’s pick up where I left off.”
+
+Even in a new chat, an agent with access to the same course folder can reopen the original lesson and suggest a step that fits your time. Correct the saved spot at any time, or clear it along with open questions. Check-ins are optional, and lesson delivery follows its own schedule.
 
 ## Checks, feedback and review
 

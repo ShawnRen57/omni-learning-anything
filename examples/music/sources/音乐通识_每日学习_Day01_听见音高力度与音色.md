@@ -1,6 +1,6 @@
 # 听见音高力度与音色
 
-2026-11-25 | Day01/30 | 阅读 8 分钟 + 练习 3 分钟
+2026-12-30 | Day01/30 | 阅读 8 分钟 + 练习 3 分钟
 
 ## 今日导航
 
@@ -20,38 +20,38 @@
 
 ## 三个不同维度
 
-音高是我们对声音高低的感受，通常与振动频率密切相关。频率更高的纯音通常听起来更高；这不等于声音更大。[S1] 力度讨论演奏中的强弱及其变化，响度感受还受频率、音色与环境影响，因此图中振幅只能作简化提示。
+音高是声音听起来的高低。频率更高的纯音通常听起来更高。[S1] 力度讨论演奏的强弱。人感到多响，还受频率、音色和环境影响，图中振幅只给出简化线索。
 
-音色帮助我们分辨“是谁在发声”：同一个音高由人声和小提琴发出，听感仍有差别。起音方式、泛音组成与声音随时间的变化都会影响音色。今天不要求记频谱术语，只要能说出尖锐、柔和、气声、拨弦等具体特征，同时承认这些描述有主观成分。
-
-三个维度可以分别变化。轻声唱高音，音高升高而力度未必增加；同一音高逐渐唱强，力度变化却不必改变音高。实际演奏常把多项一起改变，因此观察时每次只追踪一个维度更容易。
+音色帮助我们辨认发声者。人声和小提琴即使音高相同，起音方式、频率成分和随时间的变化也有差异。[S6] 可以先用“柔和”“明亮”“颗粒感强”来描述。
 
 ## 读图与聆听方法
 
-波形图中，B 的周期数增加，C 的振幅缩小，D 在同一基频上加入谐波。音色会受到各频率成分的影响。[S6]先哼一个舒适的音，再换到稍高的音，尽量保持强弱相近。接着固定音高，轻轻变强再变弱。若一开始做不到完全分离，很正常，目的在于意识到两种变化不同。
+与 A 相比，B 的周期数增加，C 的振幅缩小，D 在相同基频上加入谐波。先轻哼一个舒适的音，保持强弱相近，换到稍高的音。再固定音高，逐渐增强、减弱。
 
-听熟悉歌曲前30秒，第一遍只跟人声高低，第二遍只听整体强弱，第三遍找一种伴奏声音。把结果写成三句话。即使不确定乐器名称，也可以写“短促、颗粒感的声音”，比猜一个专业名词更诚实。
+听熟悉歌曲的前 30 秒。第一遍跟人声高低，第二遍听整体强弱，第三遍找一种伴奏声音。每遍只留一句描述。
 
-## 三分钟练习与自查
+## 三分钟练习 · 给录音写三条批注
 
-从三句描述中指出主要维度：“唱得越来越高”“同一个音逐渐变响”“钢琴换成人声唱同一段”。再描述你的短片段，每句话只写一个维度。
-
-参考分别是音高、力度、音色。自查：有没有把高音等同于大声？有没有从音色直接断言某种情绪？若听不到明确人声，可以选一条持续的乐器线。今天不要求识别绝对音名，也没有标准审美答案。
+同一个人把同一音唱得更响，接着在近似响度下唱得更高，最后换成小提琴奏同样的高音。依次说出你主要在比较哪三个维度，并指出哪个变化能帮助辨认发声者。
 
 ## 复盘与明日连接
 
 欣赏音乐可以从可听见的变化开始：高低、强弱、声音质感。五线谱中的音符位置和时值只是记录部分信息的方式，不能把记谱当作声音本身。[S2] 明天把注意力从“什么声音”转向“声音何时发生”，学习节拍、节奏和速度。
 
+想换题练习，可回到对话说“用第 1 课的知识给我一道短测”。中途停下也可以说“我读到第 1 课的《三个不同维度》，下次从这里继续”。
+
+## 作答后再核对
+
+依次比较强弱、音高和音色。即使音高接近，人声与小提琴的音色仍可不同。若把第一步说成升高，试着只改变发声力度，再听一遍高低是否改变。
+
 ## 扩展学习（选读）
 
-- [S1] [Speed of Sound, Frequency, and Wavelength](https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength): 选读声音频率与音高的关系，公式推导可跳过。; OpenStax | 发布: 未标注 | 核验: 2026-11-25
+- [S6] [Sound Intensity and Sound Level](https://openstax.org/books/physics/pages/14-2-sound-intensity-and-sound-level): 首选阅读。在音色段落中找出小提琴与钢琴的同音比较，再看图中 A、D 两行。; OpenStax | 发布: 未标注 | 核验: 2026-12-30
 
-- [S2] [Basic notation](https://openmusictheory.github.io/basicNotation.html): 认识音符、谱表和变音记号；本课不要求记住全部符号。; Open Music Theory | 发布: 未标注 | 核验: 2026-11-25
+- [S1] [Speed of Sound, Frequency, and Wavelength](https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength): 分清频率和振幅，解释相同时间内周期更多意味着什么。; OpenStax | 发布: 未标注 | 核验: 2026-12-30
 
-- [S3] [Rhythmic values](https://openmusictheory.github.io/rhythmicValues.html): 观察长短时值和休止符如何表达时间。; Open Music Theory | 发布: 未标注 | 核验: 2026-11-25
+- [S2] [Basic notation](https://openmusictheory.github.io/basicNotation.html): 看谱表与音符位置，找出一种可以记录高低的方式。; Open Music Theory | 发布: 未标注 | 核验: 2026-12-30
 
-- [S4] [Meter and time signatures](https://openmusictheory.github.io/meter.html): 选看拍子分组与聆听示例；部分嵌入播放器可能需要额外登录。; Open Music Theory | 发布: 未标注 | 核验: 2026-11-25
+- [S5] [Intervals and dyads](https://openmusictheory.github.io/intervals.html): 比较两个不同音高，想想只增加响度能否改变它们的音程。; Open Music Theory | 发布: 未标注 | 核验: 2026-12-30
 
-- [S5] [Intervals and dyads](https://openmusictheory.github.io/intervals.html): 重点看半音数与音程度数不是同一种计数方法。; Open Music Theory | 发布: 未标注 | 核验: 2026-11-25
-
-- [S6] [Sound Intensity and Sound Level](https://openstax.org/books/physics/pages/14-2-sound-intensity-and-sound-level): 参见 pitch、loudness 与 timbre 的区分，以及声源的频率成分如何影响音色。; OpenStax | 发布: 未标注 | 核验: 2026-11-25
+- [S3] [Rhythmic values](https://openmusictheory.github.io/rhythmicValues.html): 看音符与休止符的对应关系，指出音长和音高分别回答什么问题。; Open Music Theory | 发布: 未标注 | 核验: 2026-12-30

@@ -1,6 +1,6 @@
 # 建筑如何被阅读
 
-2026-11-25 | Day01/30 | 阅读 8 分钟 + 练习 3 分钟
+2026-12-30 | Day01/30 | 阅读 8 分钟 + 练习 3 分钟
 
 ## 今日导航
 
@@ -30,26 +30,28 @@
 
 旅行时建议先看现场说明确认年代与用途，再画一条主要行走路线，最后观察墙、柱、开口和屋顶怎样关联。像罗马历史中心这样的城市包含多个时期的叠加，不能因为地点在罗马就认定每座建筑都是古罗马式。[S4] 现存外观还可能包含修缮或改建，日期应对应具体部分。
 
-## 三分钟练习与自查
+## 三分钟练习 · 为图书馆选图纸
 
-选择你熟悉的一座图书馆、商场或车站，写四句观察：进入路线、主要空间、可能的支撑方式、实际使用者。给不确定的判断加“需要核实”。
-
-参考：“从广场进入大厅；大厅连接两条通道；屋顶似乎由边缘柱支撑，但需看剖面；使用者包括通勤者与商店顾客。”自查：是否把看见的事实和结构猜测分开？是否只描述了风格，没有考虑人在里面做什么？不会画专业图也不影响完成。
+初次到访图书馆的人想找到阅览室，维修人员想确认大厅屋顶下的净高。只有正面照片时，这两个问题各要补看哪张图？指出你会沿哪条线读。
 
 ## 复盘与明日连接
 
 平面看组织，立面看外部，剖面看内部高度与联系；再把用途、结构、材料和背景连起来。明天从希腊柱式进入历史主线，理解一套形式规则如何组织整栋建筑，而不是只背几种柱头。
 
+想换题练习，可回到对话说“用第 1 课的知识给我一道短测”。中途停下也可以说“我读到第 1 课的《三种图纸回答不同问题》，下次从这里继续”。
+
+## 作答后再核对
+
+访客沿平面图上的门洞与通道找路线。维修人员在带尺寸的剖面上从完成地面量到顶部最低障碍。正面照片可以帮助认入口，无法给出这两项完整信息。
+
 ## 扩展学习（选读）
 
-- [S1] [Architecture in Ancient Greece](https://www.metmuseum.org/essays/architecture-in-ancient-greece): 观察柱式如何连接立柱与建筑其他部分，而非只认柱头。; The Metropolitan Museum of Art | 发布: 2003-10-01 | 核验: 2026-11-25
+- [S6] [Understanding Architectural Drawings](https://www.soane.org/understanding-architectural-drawings): 首选阅读。看绘图室剖面中的留白和门洞，指出哪一处能看出上下层关系。; Sir John Soane’s Museum | 发布: 未标注 | 核验: 2026-12-30
 
-- [S2] [Theater and Amphitheater in the Roman World](https://www.metmuseum.org/essays/theater-and-amphitheater-in-the-roman-world): 了解拱券、看台、通道与社会秩序之间的关系。; The Metropolitan Museum of Art | 发布: 2006-10-01 | 核验: 2026-11-25
+- [S2] [Theater and Amphitheater in the Roman World](https://www.metmuseum.org/essays/theater-and-amphitheater-in-the-roman-world): 找出剧场通道与座席的关系，再想确认路线需要什么图。; The Metropolitan Museum of Art | 发布: 2006-10-01 | 核验: 2026-12-30
 
-- [S3] [Acropolis, Athens](https://whc.unesco.org/en/list/404/): 结合雅典卫城原址资料，区分单栋建筑与建筑群。; UNESCO | 发布: 未标注 | 核验: 2026-11-25
+- [S4] [Historic Centre of Rome](https://whc.unesco.org/en/list/91/): 读罗马遗产简介，区分单体建筑和城市范围。; UNESCO | 发布: 未标注 | 核验: 2026-12-30
 
-- [S4] [Historic Centre of Rome](https://whc.unesco.org/en/list/91/): 观察城市历史叠加；不要把罗马城市归为单一风格。; UNESCO | 发布: 未标注 | 核验: 2026-11-25
+- [S3] [Acropolis, Athens](https://whc.unesco.org/en/list/404/): 从卫城全景中选两栋建筑，描述它们的相对位置。; UNESCO | 发布: 未标注 | 核验: 2026-12-30
 
-- [S5] [Chartres Cathedral](https://whc.unesco.org/en/list/81/): 为后续哥特建筑预习，关注结构、空间与彩色玻璃。; UNESCO | 发布: 未标注 | 核验: 2026-11-25
-
-- [S6] [Understanding Architectural Drawings](https://www.soane.org/understanding-architectural-drawings): 按馆方图纸导读区分平面、立面和剖面；本课用同一座虚构小屋示意。; Sir John Soane’s Museum | 发布: 未标注 | 核验: 2026-11-25
+- [S5] [Chartres Cathedral](https://whc.unesco.org/en/list/81/): 看教堂外观图，指出一项仍需内部图纸核实的判断。; UNESCO | 发布: 未标注 | 核验: 2026-12-30

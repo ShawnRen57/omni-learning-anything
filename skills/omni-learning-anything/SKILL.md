@@ -2,14 +2,14 @@
 name: omni-learning-anything
 slug: omni-learning-anything
 displayName: Omni Learning Anything
-summary: Study courses, books, talks and foreign languages with source-grounded lessons, teaching diagrams and practice sheets in local files or connected documents.
-version: 5.0.0
+summary: Learn from courses, books, talks and language lessons. Save where you stopped and reopen the right section when you return.
+version: 5.1.0
 tags: [education, learning, study-plan, latex, pdf]
 homepage: https://github.com/ShawnRen57/omni-learning-anything
-description: Build or continue a personal, source-grounded course from a learning goal, a curated course, talk, book or article, a foreign language taught through the learner's own language, a Chinese K–12 textbook, or personal materials, with illustrated lessons and optional light checks, feedback and review. Use for systematic study and learning plans, not a one-off factual answer.
+description: Start or continue a personal course with illustrated lessons and optional practice. Use when a learner asks for a study plan, wants to save where they stopped, continue after a break, or revisit an open question in a lesson. Work from goals, curated courses, books, talks, articles, Chinese K–12 textbooks, personal materials or a foreign language taught through the learner's own language. Leave standalone factual questions to ordinary chat.
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "5.1.0"
   runtime: "Python 3.10+; host research, files and document viewing. PDF alone requires XeLaTeX. Cloud delivery defaults to official APIs/CLI with guided authorization; Obsidian uses a local Vault."
 ---
 
@@ -21,7 +21,9 @@ Turn “I want to learn X” into a coherent course. The agent researches and te
 
 For installation, read [install](references/install.md), keep the self-contained bundle, run `installation inspect` and verify the selected host native inventory/enabled state. Resolve the actual discovered command name; do not assume every host exposes the same name. Keep course archives and virtual environments outside the installed bundle; use its original manager for upgrades and preserve external course/connection data. Read [setup](references/setup.md) for the selected format's dependencies.
 
-For an existing course, read `config.json`, `plan.json`, `state.json`, pending `receipts/` and the recent two lessons. Legacy courses without `delivery` retain PDF mode and historical hashes. Never copy another learner's identity/progress, reset archives or silently migrate an approved destination. Changing a started course's settings requires a new course version with approval.
+For an existing course, identify the correct archive and read `config.json`, `plan.json` and `state.json`. For “继续学习”, “pick up where I left off”, a stopping point or an unresolved question, go directly to [resume learning](references/study.md#resume-learning). Run `study continue` in that archive and reopen the indicated lesson. Save only explicit learner reports with `study mark`. The top-level `next` and `resume` commands control delivery. Never use them to infer reading progress or restart a paused schedule when a learner wants to read.
+
+For delivery, check pending `receipts/` and the recent two lessons. Legacy courses without `delivery` retain PDF mode and historical hashes. Never copy another learner's identity/progress, reset archives or silently migrate an approved destination. Changing a started course's settings requires a new course version with approval.
 
 ## Intake and destination
 
@@ -80,7 +82,9 @@ For `generate`, read the approved topic and recent two lessons; check selected m
 For every newly authored plan and lesson, use [teaching figures](references/figures.md) and set `visual_guides: true` in the new course config. Decide which relationship, contrast, location or change the learner should see. Include a reading question, an observable answer and supporting source IDs. Use `figure-build` for labeled structures. For photographs or textbook originals, orient the learner to visible evidence in the caption and preserve the source image.
 Use the host's image model for AI illustrations; retain prompt provenance and label teaching reconstructions. Exact artworks/buildings favor traceable reusable source images with permissions and credit. Code-drawn QA figures must not be called AI-generated evidence.
 
-Save JSON and `render`; inspect the chosen format's complete output and record `review`. Single-file HTML must embed reviewed PNG/JPEG data, use no external styling/scripts/fonts, and remain readable alone offline (outbound source links still need Internet). Markdown/Vault assets must resolve; DOCX embeds figures and hyperlinks; cloud adapters upload/embed figures rather than publishing local file paths. Inspect the actual cloud rendering when possible; automated readback is not a substitute for visual review.
+Before rendering a new lesson, save its JSON and run `lesson-check --input /course/data/DayNN.json`. Follow the [draft checks](references/content.md#before-rendering-a-lesson). Compare with the last two lessons, show what the learner can do today, point to a useful passage for each reading, separate self-check answers from the task and include a brief optional invitation to return. Revise unhelpful repetition and recheck. Keep personal questions and saved positions private.
+
+Run `render`, inspect the chosen format's complete output and record `review`. Single-file HTML must embed reviewed PNG/JPEG data, use no external styling/scripts/fonts, and remain readable alone offline (outbound source links still need Internet). Markdown/Vault assets must resolve; DOCX embeds figures and hyperlinks; cloud adapters upload/embed figures rather than publishing local file paths. Inspect the actual cloud rendering when possible; automated readback is not a substitute for visual review.
 
 Run `publish`. `pending` resumes the saved asynchronous task on the next run. `needs_reconciliation`/`creating` without a known remote ID means a write may already have happened: search/read the destination first, then use `reconcile` with the observed document/task identifier. Do not blindly create again. `prepared` host output and `awaiting_import` are unfinished cloud delivery. Read [recovery](references/delivery.md#recovery) for exact commands.
 
@@ -100,7 +104,7 @@ Use the bundled quiz commands to freeze lesson-bound revisions, persist raw answ
 
 ## Review and learning recaps
 
-When the learner actively returns, asks for review/recap or wants to adjust pace, read [study](references/study.md). Offer small evidence-based reviews within the same daily time budget, using isolated one-question attempts and the existing light answer/feedback controls. Distinguish independent/assisted, unknown/pending and disputed judgments; show the actual evidence and let users correct grades, add separate self-reports or exclude items. Never infer mastery from delivery or silence. Review/weekly recaps are on demand, with no new timers, reminders or proactive quiz conversations. Anki is explicit one-way CSV export. Present concrete future changes and obtain acceptance before creating a separate pending course version; preserve history and perform normal rendering/approval before switching delivery.
+When the learner asks for review/recap or wants to adjust pace, read [study](references/study.md). Offer small evidence-based reviews within the same daily time budget, using isolated one-question attempts and the existing light answer/feedback controls. Distinguish independent/assisted, unknown/pending and disputed judgments; show the actual evidence and let users correct grades, add separate self-reports or exclude items. Never infer mastery from delivery or silence. Review/weekly recaps are on demand, with no new timers, reminders or proactive quiz conversations. Anki is explicit one-way CSV export. Present concrete future changes and obtain acceptance before creating a separate pending course version; preserve history and perform normal rendering/approval before switching delivery.
 
 ## QA examples
 

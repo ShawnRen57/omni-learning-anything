@@ -4,18 +4,18 @@
   "approved_plan": "de126edcce3b5798879bf41846b9ddcb3a3ad61409db3094e28ff0dba73d794c",
   "lessons": {
     "1": {
-      "delivered_at": "2026-11-25",
-      "manifest_hash": "fca71647eb3db815cf73a3a225cac0d3e59f5cbc4f720924ce616c6c194ce6aa",
+      "delivered_at": "2026-12-30",
+      "manifest_hash": "45c9a8fa3822bb62020d08106b0be9cbc6fb9fbab196ed8cee306a7155863d60",
       "pdf": "pdf/音乐通识_每日学习_Day01_听见音高力度与音色.pdf"
     },
     "2": {
-      "delivered_at": "2026-11-25",
-      "manifest_hash": "810bcf6357bd5c1f992bdef9b2940946a412c7beb88d03e8eb3d0584c9502790",
+      "delivered_at": "2026-12-30",
+      "manifest_hash": "ecfef75f9decfd4828753f76f3900d72188b0beef098b3c776c6e3fe04e8abaa",
       "pdf": "pdf/音乐通识_每日学习_Day02_节拍节奏与速度.pdf"
     },
     "3": {
-      "delivered_at": "2026-11-25",
-      "manifest_hash": "a427f09a51cb62c860e98fc555be30c658c50d27d21c6a511c4324e69a5278ab",
+      "delivered_at": "2026-12-30",
+      "manifest_hash": "bbf3efdfb17d8851c8663016528d65155733188248eca2eb426865f6170f7e92",
       "pdf": "pdf/音乐通识_每日学习_Day03_旋律走向与音程.pdf"
     }
   },

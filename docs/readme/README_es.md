@@ -26,13 +26,13 @@
 
 [English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Português](README_pt.md) · [Русский](README_ru.md) · [العربية](README_ar.md)
 
-**[Descargar ZIP de la habilidad v5.0.0](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.0.0/omni-learning-anything-skill-v5.0.0.zip)**
+**[Descargar ZIP de la habilidad v5.1.0](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.1.0/omni-learning-anything-skill-v5.1.0.zip)**
 
 [skills.sh](https://skills.sh/shawnren57/omni-learning-anything/omni-learning-anything) · [Canales de instalación](../../docs/distribution-channels.md)
 
 </div>
 
-**v5.0** · Elige entre 135 recursos. Aprende un idioma extranjero en tu lengua materna con ejercicios y un solucionario aparte. Cada nueva ilustración incluye una pregunta que orienta su lectura. [Catálogo](../curated-learning-resources.md) · [Ejemplos de idiomas](../../examples/languages/README.md)
+Elige entre 135 recursos. Aprende un idioma extranjero en tu lengua materna con ejercicios y un solucionario aparte. Cada nueva ilustración incluye una pregunta que orienta su lectura. [Catálogo](../curated-learning-resources.md) · [Ejemplos de idiomas](../../examples/languages/README.md)
 
 **Elige un curso universitario o trae tus libros y artículos. Aprende a tu ritmo, con preguntas breves, comentarios útiles y repaso, en archivos locales o documentos en la nube.**
 
@@ -43,6 +43,7 @@ Prueba **«Quiero estudiar Psicología Positiva de Harvard»**. El agente identi
 | Función | Qué hace |
 | --- | --- |
 | Ruta personalizada | Convierte un interés o un objetivo en un curso ajustado a tu nivel y tiempo. |
+| [Retoma donde lo dejaste](#resume-learning) | Indica la lección o el apartado al que llegaste y qué duda te quedó. Puedes retomar el curso aunque solo tengas cinco minutos. |
 | Catálogo de fuentes | Reúne 67 itinerarios y 68 fuentes adicionales. Consulta la procedencia y las condiciones de acceso de los cursos, libros, artículos y charlas. |
 | Idiomas desde cero | Aprende expresiones para una situación concreta y practícalas en ambos sentidos. Recibe fichas de repaso acumulativo y un solucionario aparte. |
 | Libros escolares chinos | Busca 1.949 entradas de primaria y secundaria. Estudia un tomo, capítulo, concepto o fórmula con explicaciones adecuadas a la edad e ilustraciones del original. |
@@ -58,7 +59,7 @@ Prueba **«Quiero estudiar Psicología Positiva de Harvard»**. El agente identi
 | Registro y repaso | Repasa en el tiempo disponible, pide un resumen y exporta o elimina respuestas. |
 | Revisión del plan | Revisa cambios según tu objetivo o tus respuestas antes de crear otra versión del curso. |
 | Anki | Exporta preguntas de repaso a CSV para importarlas en Anki. |
-| Continuidad y horario | Pausa y retoma desde la siguiente lección. La entrega programada depende del agente. |
+| Entrega de lecciones | Pide la primera lección que aún no has recibido. Si tu agente admite envíos programados, puedes pausarlos y reanudarlos. |
 | Instalación y actualización | Instala y verifica la detección en agentes compatibles, con los cursos en un directorio aparte. |
 
 <a id="examples"></a>
@@ -84,6 +85,7 @@ Prueba **«Quiero estudiar Psicología Positiva de Harvard»**. El agente identi
 
 | Versión | Qué aporta al aprendizaje |
 | --- | --- |
+| **[v5.1.0](#resume-learning)** | Vuelve al punto que guardaste. Las nuevas lecciones indican qué aprenderás a hacer, recomiendan lecturas concretas y separan los ejercicios de las soluciones. Puedes pedir una prueba breve. |
 | **v5.0.0** | Cursos de idiomas con explicaciones en tu lengua, diagramas con preguntas y fuentes, y un catálogo de 135 recursos. |
 | **v4.0–4.2** | Busca libros escolares por año o edición más reciente, estudia sus ilustraciones originales y aplica lo aprendido a situaciones nuevas. |
 | **v3.0.0** | Elige una ruta universitaria, identifica su edición y consulta documentos multilingües reales. |
@@ -188,7 +190,15 @@ Guarda HTML sin conexión y muéstrame primero el plan.
 
 O prueba: «Enséñame los dos primeros capítulos de mi EPUB en sesiones de 15 minutos», o «Quiero empezar Harvard CS50x 2026 desde cero».
 
-Revisa y aprueba el plan y pide la primera lección. Para retomar, di «continúa desde la primera lección pendiente». Puedes pausar el curso. La programación requiere compatibilidad del anfitrión y acordar hora y zona horaria; a esa hora empieza la generación y la entrega llega tras investigar y revisar.
+Aprueba el plan y pide la primera lección. Si tu agente permite programar envíos, acuerda la hora y la zona horaria. A esa hora empieza la preparación y recibes la lección después de la investigación y la revisión.
+
+<a id="resume-learning"></a>
+## Retoma donde lo dejaste
+
+- **Antes de salir** «Llegué al diagrama de la lección 2. Todavía no entiendo por qué la flecha vuelve atrás. Guarda este punto».
+- **Al volver** «Hoy tengo cinco minutos. Sigamos donde lo dejamos».
+
+Incluso en un chat nuevo, si el agente tiene acceso a la misma carpeta del curso, puede volver a abrir la lección y proponerte un paso que encaje en tu tiempo. Puedes corregir el marcador o borrarlo junto con las dudas pendientes. Registrar tu avance es opcional y el calendario de entregas se gestiona por separado.
 
 ## Preguntas, comentarios y repaso
 

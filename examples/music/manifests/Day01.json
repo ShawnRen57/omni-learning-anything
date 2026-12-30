@@ -7,26 +7,26 @@
   },
   "key": "Day01",
   "pdf": "pdf/音乐通识_每日学习_Day01_听见音高力度与音色.pdf",
-  "created_at": "2026-11-25",
+  "created_at": "2026-12-30",
   "files": {
-    "data/Day01.json": "3a4b6350037bf8d0ec4a46ed8c7b6b796d22de7c9c026590b5710c23032093e6",
+    "data/Day01.json": "a5db139433a222b9ae6f7d6de432d1e58656790f74c2f30ea98c364883c245aa",
     "plan.json": "de126edcce3b5798879bf41846b9ddcb3a3ad61409db3094e28ff0dba73d794c",
     "config.json": "a9c905889c7fb36ad7a3f4a6a351790aef147c3f000ad9370993f31d0e6a22ac",
-    "pdf/音乐通识_每日学习_Day01_听见音高力度与音色.pdf": "b44f325e7807e6830c9c30080072f80644ddb309cba4b3aa4b41e160788dbd32",
-    "sources/音乐通识_每日学习_Day01_听见音高力度与音色.tex": "f527b493bb1f56037b20523cfc0f709be68f91017253c45e173a4762ef9ef7ae",
-    "sources/音乐通识_每日学习_Day01_听见音高力度与音色.md": "3728467f7b86017ad6af1867cd6c2e201dbca5c35691da166718f85f4d55aa42",
+    "pdf/音乐通识_每日学习_Day01_听见音高力度与音色.pdf": "14a2339106e9237819e80eaa6436542ecd88c9a84ad8ea7efe1e244f6a931c1f",
+    "sources/音乐通识_每日学习_Day01_听见音高力度与音色.tex": "a68cb5ab9ec5c6caf82ea43fc64d0ef60b8aff235fcfb92967bd1903781454ce",
+    "sources/音乐通识_每日学习_Day01_听见音高力度与音色.md": "09e2ca23f12ec34da715540d20f0e2c2c1bad0daae0c2085cfac0fcab38afc55",
     "assets/figure-6d3e1511f500.png": "6d3e1511f5003aa1c553e56ba0712406631ec7fcccf25bb8b079766e6f7a69d1",
-    "previews/Day01-01.png": "f7e6db93840d93f6518f01ced3b6fac58ec5e58b7daf30572867e749cba88478",
-    "previews/Day01-02.png": "d86b59deb6c6974821e2ede05c55c76eaf310381a56cadd75db706a86e17753d"
+    "previews/Day01-01.png": "87c823a21c3167069c83aff7872be8491476a0141cb20a1b75db282e12000aa1",
+    "previews/Day01-02.png": "8bd5fe0da329058213f06bbb38a2b9a0884512f9ef4b7bb931c86df8810fbf1a"
   },
   "previews": [
     "previews/Day01-01.png",
     "previews/Day01-02.png"
   ],
-  "reviewed_at": "2026-11-25",
+  "reviewed_at": "2026-12-30",
   "report": {
     "pages": 2,
-    "links": 6,
+    "links": 5,
     "fonts": [
       "/MWXFPH+FandolFang-Regular-Identity-H",
       "/YJYXDG+TimesNewRomanPSMT"
@@ -34,5 +34,5 @@
     "figure": "assets/figure-6d3e1511f500.png"
   },
   "layout_warnings": 0,
-  "review_note": "公开演示样例：已检查逐页预览、标注图与正文指引、页码、链接和嵌入字体。"
+  "review_note": "公开演示。已检查各页、字体、链接、独立练习与核对区。图示核对要点：B 在相同时间内有四个周期，A 只有两个。D 的整体形状同样重复两次，但加入谐波后每个周期的形状改变。"
 }

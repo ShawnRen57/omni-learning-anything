@@ -7,23 +7,23 @@
   },
   "key": "Day03",
   "pdf": "pdf/经济学_每日学习_Day03_边际思维与沉没成本.pdf",
-  "created_at": "2026-11-25",
+  "created_at": "2026-12-30",
   "files": {
-    "data/Day03.json": "9a54d9d9bb428175f826e7353ebccbfec7bd033811407e343f5f0e34613922bf",
+    "data/Day03.json": "24ffc54cbbcec8586f9dbecfb03afadf6d8304d4415c7f2823a29407d20596e3",
     "plan.json": "90a2175b37a6f768396d6865cf7fa256f4a2cf4ab1bebde390a7a7de914a3885",
     "config.json": "ba03bf612c7c5e07d54e10d5151be46705a616359e14494b699a8a783c57c833",
-    "pdf/经济学_每日学习_Day03_边际思维与沉没成本.pdf": "0c0cf7bf0c31ccbc08aa2fc1f7e48342e82b675cee62c881bb0d9b00c0eaccec",
-    "sources/经济学_每日学习_Day03_边际思维与沉没成本.tex": "617431a153fef567de779237c1a0ac494443406ec9d51f71ead81c38e09972dc",
-    "sources/经济学_每日学习_Day03_边际思维与沉没成本.md": "2a587db91f4562af2846b5b60de77c59042a96b0d1cb7976c05efce056da1653",
+    "pdf/经济学_每日学习_Day03_边际思维与沉没成本.pdf": "ad87bc795601ffc568ce6ecf72a2c546f1324c84b0b82d3d415e015650f8de08",
+    "sources/经济学_每日学习_Day03_边际思维与沉没成本.tex": "cd8e41a3e9ec94d9235aa13c036faf14756c9e7a27912a662d77b9031aa5a3a8",
+    "sources/经济学_每日学习_Day03_边际思维与沉没成本.md": "ac946d180a2c6e3564c3deeae624b555aac6513a2e49d8e8d5f442b58ad15bb1",
     "assets/figure-99f6fd824fda.png": "99f6fd824fda5ca732ff7e2fb6fdf29081e2676eb193a86f1799a779202df148",
-    "previews/Day03-01.png": "a69e9b2a4f3c071656e2ed1bd086a7d75f37f36d93c0553a1d9dba86a9ff0cdf",
-    "previews/Day03-02.png": "806269c993ecd12d95328bd68bd5095e24dd2010e0eed5336dd12d37e68ed648"
+    "previews/Day03-01.png": "3efef838700afa8f87f7a908e6ed1493f33a2d0fe6bd2e7471e6ffe968d79407",
+    "previews/Day03-02.png": "d224257ca08931148e6c88c8e7c962f664c6e18175ce02076a6fa0d20b08c58e"
   },
   "previews": [
     "previews/Day03-01.png",
     "previews/Day03-02.png"
   ],
-  "reviewed_at": "2026-11-25",
+  "reviewed_at": "2026-12-30",
   "report": {
     "pages": 2,
     "links": 5,
@@ -34,5 +34,5 @@
     "figure": "assets/figure-99f6fd824fda.png"
   },
   "layout_warnings": 0,
-  "review_note": "公开演示样例：已检查逐页预览、标注图与正文指引、页码、链接和嵌入字体。"
+  "review_note": "公开演示。已检查各页、字体、链接、独立练习与核对区。图示核对要点：两条从同一零点出发，200 元收入减去 150 元新增成本得到 50 元；相同租金在两个方案间的差额为零。"
 }

@@ -4,18 +4,18 @@
   "approved_plan": "ac897c3792c0117329a3a44fc1ce59d29f0c64b360a236ff632785cf1ce6539f",
   "lessons": {
     "1": {
-      "delivered_at": "2026-11-25",
-      "manifest_hash": "d7bc0dda521df52f55038e57a6e1e523a59a0373641aa3e8ca5b6fe13954bb7f",
+      "delivered_at": "2026-12-30",
+      "manifest_hash": "4f2e891eb6b248ade1f6364d73a06dceb61270b34c631fc95a4e7e46699974a4",
       "pdf": "pdf/明朝历史_每日学习_Day01_时间线与史料如何使用.pdf"
     },
     "2": {
-      "delivered_at": "2026-11-25",
-      "manifest_hash": "75a117347b83afd9aabac1a3d985e1ce6bc7f754f49207cf25beafff6f0f74e3",
+      "delivered_at": "2026-12-30",
+      "manifest_hash": "97642060d2c4baa0dbc1201bea72e7af09c431c64491eccae63db6300dbaf7c0",
       "pdf": "pdf/明朝历史_每日学习_Day02_洪武废相与治理难题.pdf"
     },
     "3": {
-      "delivered_at": "2026-11-25",
-      "manifest_hash": "d20eef4e252b06df44931d69f2facceb544c1850f31b595a13316af2c01e6509",
+      "delivered_at": "2026-12-30",
+      "manifest_hash": "44b7d2405a1e392d3f6bfb7ef7df98a99f3f180faf3b041e9ce1b6299b1f9f78",
       "pdf": "pdf/明朝历史_每日学习_Day03_永乐宫城与皇权表达.pdf"
     }
   },

@@ -26,13 +26,13 @@
 
 [English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Português](README_pt.md) · [Русский](README_ru.md) · [العربية](README_ar.md)
 
-**[Baixar ZIP da habilidade v5.0.0](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.0.0/omni-learning-anything-skill-v5.0.0.zip)**
+**[Baixar ZIP da habilidade v5.1.0](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.1.0/omni-learning-anything-skill-v5.1.0.zip)**
 
 [skills.sh](https://skills.sh/shawnren57/omni-learning-anything/omni-learning-anything) · [Canais de instalação](../../docs/distribution-channels.md)
 
 </div>
 
-**v5.0** · Escolha entre 135 recursos. Aprenda uma língua estrangeira na sua língua materna com exercícios e respostas em separado. Cada nova ilustração inclui uma pergunta que orienta a leitura. [Catálogo](../curated-learning-resources.md) · [Exemplos de idiomas](../../examples/languages/README.md)
+Escolha entre 135 recursos. Aprenda uma língua estrangeira na sua língua materna com exercícios e respostas em separado. Cada nova ilustração inclui uma pergunta que orienta a leitura. [Catálogo](../curated-learning-resources.md) · [Exemplos de idiomas](../../examples/languages/README.md)
 
 **Escolha um curso universitário ou traga seus livros e artigos. Aprenda no seu ritmo, com perguntas curtas, feedback útil e revisão, em arquivos locais ou documentos na nuvem.**
 
@@ -43,6 +43,7 @@ Experimente **«Quero estudar Psicologia Positiva de Harvard»**. O agente ident
 | Função | O que faz |
 | --- | --- |
 | Percurso personalizado | Transforma um interesse ou objetivo em um curso adaptado ao seu nível e tempo. |
+| [Retome de onde parou](#resume-learning) | Diga até que aula ou seção você chegou e qual dúvida ficou. Mesmo com apenas cinco minutos, dá para continuar. |
 | Catálogo de fontes | Reúne 67 percursos e 68 fontes adicionais. Consulte a origem e as condições de acesso dos cursos, livros, artigos e palestras. |
 | Idiomas do zero | Aprenda expressões para uma situação concreta e pratique nos dois sentidos. As fichas de revisão cumulativa e o gabarito vêm em arquivos separados. |
 | Livros escolares chineses | Consulte 1.949 entradas do ensino fundamental e médio. Escolha volume, capítulo, conceito ou fórmula, com explicações para a faixa etária e imagens originais. |
@@ -58,7 +59,7 @@ Experimente **«Quero estudar Psicologia Positiva de Harvard»**. O agente ident
 | Registro e revisão | Revise dentro do tempo disponível, peça um resumo e exporte ou remova respostas. |
 | Ajuste do plano | Confira as mudanças propostas com base em objetivos ou respostas antes de criar outra versão do curso. |
 | Anki | Exporte perguntas de revisão em CSV para o Anki. |
-| Continuação e horário | Retome a próxima aula. A entrega agendada usa os recursos do agente. |
+| Entrega das aulas | Peça a próxima aula que ainda não recebeu. Se o agente permitir envios agendados, você pode pausá-los e retomá-los. |
 | Instalação e atualização | Instale e verifique a detecção em agentes compatíveis. Guarde os cursos em outra pasta. |
 
 <a id="examples"></a>
@@ -84,6 +85,7 @@ Experimente **«Quero estudar Psicologia Positiva de Harvard»**. O agente ident
 
 | Versão | Benefício para o estudo |
 | --- | --- |
+| **[v5.1.0](#resume-learning)** | Volte ao ponto salvo. As novas aulas indicam o que você vai aprender a fazer, sugerem leituras específicas e separam os exercícios das respostas. Se quiser, peça um teste rápido. |
 | **v5.0.0** | Cursos de idiomas com explicações na língua materna, diagramas com perguntas e fontes, e um catálogo de 135 recursos. |
 | **v4.0–4.2** | Busque livros escolares por ano ou pela edição mais recente, estude as figuras originais e pratique em situações novas. |
 | **v3.0.0** | Escolha uma trilha universitária, confira a edição e veja documentos multilíngues reais. |
@@ -188,7 +190,15 @@ Salve como HTML offline e mostre primeiro o plano.
 
 Ou tente: “Ensine os dois primeiros capítulos do meu EPUB em sessões de 15 minutos” ou “Use Yale Financial Markets 2011 para explicar as instituições financeiras”.
 
-Revise e aprove o plano e peça a primeira aula. Para retomar: “Continue a partir da primeira aula ainda não entregue”. Você pode pausar. O agendamento exige suporte do anfitrião e acordo sobre horário e fuso; a geração começa nesse momento e a entrega ocorre após pesquisa e revisão.
+Aprove o plano e peça a primeira aula. Se o agente permitir agendamentos, combine o horário e o fuso horário. A preparação começa na hora marcada, e a aula chega depois da pesquisa e da revisão.
+
+<a id="resume-learning"></a>
+## Retome de onde parou
+
+- **Ao parar** “Cheguei ao diagrama da aula 2. Ainda não entendi por que a seta volta. Marque esse ponto.”
+- **Ao voltar** “Hoje só tenho cinco minutos. Vamos continuar de onde parei.”
+
+Mesmo em outra conversa, se o agente tiver acesso à mesma pasta do curso, ele poderá reabrir a aula e sugerir uma atividade que caiba no tempo disponível. Você pode corrigir a marcação ou apagá-la junto com as dúvidas pendentes. Registrar o progresso é opcional e as entregas seguem o calendário combinado.
 
 ## Perguntas, feedback e revisão
 

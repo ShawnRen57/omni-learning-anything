@@ -26,13 +26,13 @@
 
 [English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Português](README_pt.md) · [Русский](README_ru.md) · [العربية](README_ar.md)
 
-**[Télécharger le ZIP de la compétence v5.0.0](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.0.0/omni-learning-anything-skill-v5.0.0.zip)**
+**[Télécharger le ZIP de la compétence v5.1.0](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.1.0/omni-learning-anything-skill-v5.1.0.zip)**
 
 [skills.sh](https://skills.sh/shawnren57/omni-learning-anything/omni-learning-anything) · [Canaux d’installation](../../docs/distribution-channels.md)
 
 </div>
 
-**v5.0** · Choisissez parmi 135 ressources. Apprenez une langue étrangère dans votre langue maternelle avec des exercices et un corrigé séparé. Chaque schéma est accompagné d’une question qui guide la lecture. [Catalogue](../curated-learning-resources.md) · [Exemples de langues](../../examples/languages/README.md)
+Choisissez parmi 135 ressources. Apprenez une langue étrangère dans votre langue maternelle avec des exercices et un corrigé séparé. Chaque schéma est accompagné d’une question qui guide la lecture. [Catalogue](../curated-learning-resources.md) · [Exemples de langues](../../examples/languages/README.md)
 
 **Choisissez un cours universitaire ou apportez vos livres et articles. Apprenez à votre rythme, avec de courtes questions, des retours utiles et des révisions, dans des fichiers locaux ou des documents cloud.**
 
@@ -43,6 +43,7 @@ Essayez **« Je veux étudier la psychologie positive de Harvard »**. L’agent
 | Fonction | Description |
 | --- | --- |
 | Parcours personnalisé | Transforme un intérêt ou un objectif en parcours adapté au niveau et au temps disponible. |
+| [Reprendre là où vous en étiez](#resume-learning) | Indiquez la leçon ou le passage atteint et ce qui reste à éclaircir. Vous pourrez reprendre même si vous n’avez que cinq minutes. |
 | Catalogue de sources | Il réunit 67 parcours et 68 ressources supplémentaires. Retrouvez les originaux et les conditions d’accès des cours, livres, articles et conférences. |
 | Langues pour débutants | Apprenez des expressions adaptées à une situation concrète et entraînez-vous dans les deux sens. Les fiches de révision cumulative et les corrigés sont séparés. |
 | Manuels scolaires chinois | Recherche parmi 1 949 entrées du primaire au lycée. Étudiez un volume, un chapitre, une notion ou une formule avec des explications adaptées et des illustrations d’origine. |
@@ -58,7 +59,7 @@ Essayez **« Je veux étudier la psychologie positive de Harvard »**. L’agent
 | Suivi et révision | Révisez dans le temps disponible, demandez un bilan, exportez ou supprimez vos réponses. |
 | Ajustement du plan | Examinez les changements proposés selon vos objectifs ou réponses avant de créer une nouvelle version. |
 | Anki | Exportez les questions de révision en CSV pour Anki. |
-| Reprise et calendrier | Reprenez à la prochaine leçon. La programmation dépend des outils de l’agent. |
+| Envoi des leçons | Demandez la prochaine leçon à recevoir. Si votre agent prend en charge les envois programmés, vous pouvez les suspendre et les reprendre. |
 | Installation et mise à jour | Installez et vérifiez la détection dans un agent compatible, avec les cours dans un dossier distinct. |
 
 <a id="examples"></a>
@@ -84,6 +85,7 @@ Essayez **« Je veux étudier la psychologie positive de Harvard »**. L’agent
 
 | Version | Ce qu’elle apporte à l’apprentissage |
 | --- | --- |
+| **[v5.1.0](#resume-learning)** | Reprenez au passage enregistré. Chaque nouvelle leçon précise ce que vous saurez faire, propose des lectures ciblées et sépare les exercices du corrigé. Vous pouvez demander un court quiz. |
 | **v5.0.0** | Cours de langues dans votre langue maternelle, schémas accompagnés de questions et de sources, et catalogue de 135 ressources. |
 | **v4.0–4.2** | Recherchez un manuel par année ou dans sa dernière édition, étudiez les figures d’origine et appliquez les notions à une situation nouvelle. |
 | **v3.0.0** | Choisir un parcours universitaire, vérifier son édition et voir de vrais documents multilingues. |
@@ -188,7 +190,15 @@ Enregistre en HTML hors ligne et montre-moi d’abord le plan.
 
 Essayez aussi : « Fais-moi étudier les deux premiers chapitres de mon EPUB en séances de 15 minutes », ou « Aide-moi à comprendre les institutions financières avec Yale Financial Markets 2011 ».
 
-Validez le plan, puis demandez la première leçon. Pour reprendre : « Continue depuis la première leçon non livrée ». Vous pouvez mettre le cours en pause. La programmation exige un hôte compatible et un horaire avec fuseau convenu ; la génération commence alors, puis la livraison suit la recherche et la vérification.
+Validez le programme, puis demandez la première leçon. Si votre agent permet de programmer les envois, convenez d’une heure et d’un fuseau horaire. La préparation commence à l’heure prévue et la leçon vous parvient après les recherches et les vérifications.
+
+<a id="resume-learning"></a>
+## Reprendre là où vous en étiez
+
+- **Avant de partir** « Garde ma place au schéma de la leçon 2. Je n’ai pas encore compris pourquoi la flèche revient en arrière. »
+- **À votre retour** « J’ai cinq minutes. Reprenons là où je me suis arrêté. »
+
+Même dans une nouvelle conversation, si l’agent a accès au même dossier de cours, il peut rouvrir la leçon et proposer une activité adaptée au temps disponible. Vous pouvez déplacer le repère ou le supprimer avec les questions en suspens. Le suivi est facultatif et le calendrier des envois reste indépendant.
 
 ## Questions, retours et révisions
 

@@ -1,6 +1,6 @@
 # 罗马拱券与公共空间
 
-2026-11-25 | Day03/30 | 阅读 8 分钟 + 练习 3 分钟
+2026-12-30 | Day03/30 | 阅读 8 分钟 + 练习 3 分钟
 
 ## 今日导航
 
@@ -30,26 +30,28 @@
 
 教学比较：现代体育场也需要疏散、分区、视线和服务空间。这个类比帮助提出问题，却不能把现代票务制度直接投射到古代。若要比较，先分别查清两者使用规则，再讨论共同的空间难题。罗马城市的多个时期叠加也提醒我们，现存遗址不是历史某一天冻结的完整照片。[S4]
 
-## 三分钟练习与自查
+## 三分钟练习 · 从拱门到通道
 
-给一幅拱廊照片写三条观察：它覆盖什么空间？人可能怎样穿行？你还缺哪项证据，才能确认用途？不要仅凭外观判断建筑年代。
-
-参考：“连续拱洞形成有节奏的开口；通道可能沿建筑边缘展开；需要原址说明或平面确认它是交通、商业还是其他用途。”自查：是否把结构可能性当成已经证明的功能？有没有观察两侧支撑？你的描述是否把人和建筑联系起来？
+一张正面照片只拍到石拱，也有人据此判断它是古代剧场的观众通道。请分别写出照片能支持的一项观察，以及确认这个用途还需补看的两条线索。
 
 ## 复盘与明日连接
 
 拱券的价值不只在形状，而在它与覆盖、通行及社会组织的关系。今天把材料和结构放回公共生活，完成从希腊形式到罗马空间的第一步比较。明天学习巴西利卡与早期基督教建筑，关注旧空间类型如何进入新的用途。
 
+想换题练习，可回到对话说“用第 3 课的知识给我一道短测”。中途停下也可以说“我读到第 3 课的《结构与路线一起工作》，下次从这里继续”。
+
+## 作答后再核对
+
+可看见弯曲的开口和两侧支撑。用平面图查通道是否通向看台，再查遗址记录中的用途与年代。拱门外形本身无法告诉我们当年谁从这里通行。
+
 ## 扩展学习（选读）
 
-- [S1] [Architecture in Ancient Greece](https://www.metmuseum.org/essays/architecture-in-ancient-greece): 观察柱式如何连接立柱与建筑其他部分，而非只认柱头。; The Metropolitan Museum of Art | 发布: 2003-10-01 | 核验: 2026-11-25
+- [S6] [The Arch Never Sleeps](https://www.open.edu/openlearn/science-maths-technology/mathematics-statistics/the-arch-never-sleeps): 首选阅读。选看第 4、5 段关于拱和压力线的模型，追踪拱脚处的传力方向。; The Open University | 发布: 未标注 | 核验: 2026-12-30
 
-- [S2] [Theater and Amphitheater in the Roman World](https://www.metmuseum.org/essays/theater-and-amphitheater-in-the-roman-world): 了解拱券、看台、通道与社会秩序之间的关系。; The Metropolitan Museum of Art | 发布: 2006-10-01 | 核验: 2026-11-25
+- [S2] [Theater and Amphitheater in the Roman World](https://www.metmuseum.org/essays/theater-and-amphitheater-in-the-roman-world): 找出看台通道和座席等级的关系，核对图中行走箭头能说明什么。; The Metropolitan Museum of Art | 发布: 2006-10-01 | 核验: 2026-12-30
 
-- [S3] [Acropolis, Athens](https://whc.unesco.org/en/list/404/): 结合雅典卫城原址资料，区分单栋建筑与建筑群。; UNESCO | 发布: 未标注 | 核验: 2026-11-25
+- [S4] [Historic Centre of Rome](https://whc.unesco.org/en/list/91/): 在罗马遗产说明中定位公共建筑，比较两种城市活动。; UNESCO | 发布: 未标注 | 核验: 2026-12-30
 
-- [S4] [Historic Centre of Rome](https://whc.unesco.org/en/list/91/): 观察城市历史叠加；不要把罗马城市归为单一风格。; UNESCO | 发布: 未标注 | 核验: 2026-11-25
+- [S1] [Architecture in Ancient Greece](https://www.metmuseum.org/essays/architecture-in-ancient-greece): 回看希腊的梁柱组合，把支承位置与拱脚比较。; The Metropolitan Museum of Art | 发布: 2003-10-01 | 核验: 2026-12-30
 
-- [S5] [Chartres Cathedral](https://whc.unesco.org/en/list/81/): 为后续哥特建筑预习，关注结构、空间与彩色玻璃。; UNESCO | 发布: 未标注 | 核验: 2026-11-25
-
-- [S6] [The Arch Never Sleeps](https://www.open.edu/openlearn/science-maths-technology/mathematics-statistics/the-arch-never-sleeps): 参看第 4–5 节拱及其压力线模型；本图箭头只表达方向，不是计算得到的压力线。; The Open University | 发布: 未标注 | 核验: 2026-11-25
+- [S5] [Chartres Cathedral](https://whc.unesco.org/en/list/81/): 对照沙特尔教堂的结构说明，找一个可与罗马拱券继续比较的问题。; UNESCO | 发布: 未标注 | 核验: 2026-12-30

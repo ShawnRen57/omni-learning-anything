@@ -7,26 +7,26 @@
   },
   "key": "Day01",
   "pdf": "pdf/西方建筑史_每日学习_Day01_建筑如何被阅读.pdf",
-  "created_at": "2026-11-25",
+  "created_at": "2026-12-30",
   "files": {
-    "data/Day01.json": "deae5c6688013b43adf52202410fcae45354fdb42f5743e3d728c3f80a910d2b",
+    "data/Day01.json": "18d1ff301da778b1b9fc2409255097702f7d63d6a58607f445fc72129a3db399",
     "plan.json": "0700fe4c2bcf3df68d5c3e6d9cc09dc63ba11366fba76f58c3aa1ba295bf80ae",
     "config.json": "5fdfea3f096a645824f4d90ffc0b6f38305d42f3f9220d4876d9781e058f4690",
-    "pdf/西方建筑史_每日学习_Day01_建筑如何被阅读.pdf": "46ff137fbcdb66d05c2324d8442b1c67c324b07d2f2d47b2ceb6125534d6a0d5",
-    "sources/西方建筑史_每日学习_Day01_建筑如何被阅读.tex": "b94e5d780f88e0422f07d51100b73e2fc5353cb5ea3d43c462078b801d3f3c91",
-    "sources/西方建筑史_每日学习_Day01_建筑如何被阅读.md": "ee0837c32670cbc4af5c683ce636988fc6a7a29ad254478d625547bc9e9faf98",
+    "pdf/西方建筑史_每日学习_Day01_建筑如何被阅读.pdf": "122ac129f2ac2d8475da339eb7cd13d7124c878e55024b593fa05eb62a81f0d4",
+    "sources/西方建筑史_每日学习_Day01_建筑如何被阅读.tex": "d34de1e0a8c11a65fa19a899944dc65b355ebd9c81eceacf43531c466d19f31c",
+    "sources/西方建筑史_每日学习_Day01_建筑如何被阅读.md": "2f9e62419c5e927cdb574095441a01e9a34a27b9f7ce8a9ca3aff42062a38171",
     "assets/figure-62f1d244ca50.png": "62f1d244ca50209faff992959b80060b2e8861f14c199f1f1397a5048171b15a",
-    "previews/Day01-01.png": "a39e86b7e22a94f78cf0731ed750d060d482ebb42156b440d4d747977bfd753a",
-    "previews/Day01-02.png": "92fdd55dea218e561f63a7531a86df2d504504668585b2d2743c9fd524619dd7"
+    "previews/Day01-01.png": "dfcb70a3745f0cac2da23b9d779aacc077e6429fe362309b30f0cdb003e38c52",
+    "previews/Day01-02.png": "eb26f9d76e1a08ccfe5dea7f52074ba0eeb149d34aa1aea5a52291e72b62561b"
   },
   "previews": [
     "previews/Day01-01.png",
     "previews/Day01-02.png"
   ],
-  "reviewed_at": "2026-11-25",
+  "reviewed_at": "2026-12-30",
   "report": {
     "pages": 2,
-    "links": 6,
+    "links": 5,
     "fonts": [
       "/HXFYZO+FandolFang-Regular-Identity-H",
       "/PJTTHT+TimesNewRomanPSMT"
@@ -34,5 +34,5 @@
     "figure": "assets/figure-62f1d244ca50.png"
   },
   "layout_warnings": 0,
-  "review_note": "公开演示样例：已检查逐页预览、标注图与正文指引、页码、链接和嵌入字体。"
+  "review_note": "公开演示。已检查各页、字体、链接、独立练习与核对区。图示核对要点：左侧平面的箭头穿过门洞；右侧剖面的竖向箭头从地面指向屋顶内侧。正立面只给出门和山墙的外观。"
 }

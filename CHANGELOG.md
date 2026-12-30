@@ -1,5 +1,12 @@
 # Changelog
 
+## v5.1.0 — 2026-12-30
+
+- Save a learner-reported day, section and questions in the course archive. Reopen the reviewed lesson in a later chat and fit one point into a short session. Learners can correct their position, close individual questions or clear this record.
+- Keep reading, delivery and quiz evidence separate. Older courses start with an unknown reading position. Paused and fully delivered courses remain readable.
+- Check new drafts against the previous two lessons for repeated sections, figures and reading recommendations. Give each lesson a concrete outcome, a chance to try before seeing a solution, and an optional invitation to return.
+- Refresh the 18 Chinese introductory lessons and show how to continue a course in all ten README languages.
+
 ## v5.0.0 — 2026-11-25
 
 - Expand the source library to 135 entries with 68 additional courses, textbooks, scholarly books, articles, lecture series and talks. Search by kind, language or provider and bind a selected source to a plan.

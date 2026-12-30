@@ -7,23 +7,23 @@
   },
   "key": "Day02",
   "pdf": "pdf/音乐通识_每日学习_Day02_节拍节奏与速度.pdf",
-  "created_at": "2026-11-25",
+  "created_at": "2026-12-30",
   "files": {
-    "data/Day02.json": "0ec3af651c9eb2d71714b6b135050006d8a4e0b4080731b2e37c1adfa8b45bfd",
+    "data/Day02.json": "26a34d2b30433d4cf0809aaef35bcad88baea725f0a7f0df66d4f35f4f5f9565",
     "plan.json": "de126edcce3b5798879bf41846b9ddcb3a3ad61409db3094e28ff0dba73d794c",
     "config.json": "a9c905889c7fb36ad7a3f4a6a351790aef147c3f000ad9370993f31d0e6a22ac",
-    "pdf/音乐通识_每日学习_Day02_节拍节奏与速度.pdf": "535df20408b77a8e535155b00c067d71f9405d4cca6dd751b0afe9086297ee11",
-    "sources/音乐通识_每日学习_Day02_节拍节奏与速度.tex": "446266c412a8bb7fadcbda83820287153e378dea82e9a3064babc294ac434740",
-    "sources/音乐通识_每日学习_Day02_节拍节奏与速度.md": "3d74a261a6ad059c929ef1e0ccc7b0457d20936709de96cd7ec29489dd306a41",
+    "pdf/音乐通识_每日学习_Day02_节拍节奏与速度.pdf": "4f5d2036ebaf0e7fd619882d3a9f89d4089e6a01b260b992261fe0addc8c5173",
+    "sources/音乐通识_每日学习_Day02_节拍节奏与速度.tex": "8cf89cd3859678d5d387f177afae6825b218b5a089fb93bfac89aaae28afcf6a",
+    "sources/音乐通识_每日学习_Day02_节拍节奏与速度.md": "c367cd990186226e061b477d4d50ac01c08fe64154d88378c19b23b3a8e912cc",
     "assets/figure-bd4ea4fecd87.png": "bd4ea4fecd8714646b2e0ab9cdf7578d5aaf4a941ce85366db1500af3a88ab52",
-    "previews/Day02-01.png": "336f81eab8675c96265361ca5dda9bbe20c5784c3d9dff8a8a71ff7c6bacacbb",
-    "previews/Day02-02.png": "687462b52310618aeb027f83d6f75bf8e3d96ce7b4789a70ddf76a0e6953263e"
+    "previews/Day02-01.png": "8e7e5610b20172845126a30203638408f7acd493f62b81ce3e0e04766c18d951",
+    "previews/Day02-02.png": "0e5d1d23b12f0f9619216470e510ce5731da96f487b9f3374501cb9237abd5e1"
   },
   "previews": [
     "previews/Day02-01.png",
     "previews/Day02-02.png"
   ],
-  "reviewed_at": "2026-11-25",
+  "reviewed_at": "2026-12-30",
   "report": {
     "pages": 2,
     "links": 5,
@@ -34,5 +34,5 @@
     "figure": "assets/figure-bd4ea4fecd87.png"
   },
   "layout_warnings": 0,
-  "review_note": "公开演示样例：已检查逐页预览、标注图与正文指引、页码、链接和嵌入字体。"
+  "review_note": "公开演示。已检查各页、字体、链接、独立练习与核对区。图示核对要点：第二拍内有两个发声起点，第三拍整拍休止。这一次拍数和发声次数恰好相等，起点位置却不同。"
 }

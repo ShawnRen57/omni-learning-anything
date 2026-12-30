@@ -2,7 +2,39 @@
 
 Read when the learner returns, asks what to review, asks for a learning recap, disputes an inferred weakness or wants a pace change. The agent operates helpers; the learner uses normal conversation or suitable host-native choice/text cards. Never ask learners to edit JSON or run helper commands.
 
-## Return to learning
+## Resume learning
+
+Use the current learner's accessible course archive, even in a new chat. A supplied course folder, a link to a known lesson, or the current project can identify it. If several courses fit, ask which one by topic. If the archive is unavailable, ask for its folder or the relevant lesson. A standalone document supports explanation but cannot establish private progress. Keep fresh course versions separate.
+
+**Find the next useful step.** Run `OMNI study continue` first, adding `--minutes 5` when that is the remaining time. `OMNI` means the installed helper with `--project /absolute/course`. Respect a request to continue a specific quiz or review through its own controls. For ordinary reading, use the following result.
+
+| Action | What to do |
+| --- | --- |
+| `ask_position` | If the learner already named a point, use it. Otherwise ask one short question, e.g. “上次读到哪一课？记不清的话，我们可以从第一课的例子开始。” A learner may choose a lesson without saving anything. |
+| `continue_reading`, `next_reading`, `open_lesson` | Reopen the reviewed lesson using its verified URL or archive-relative artifact. Read its original `input` and locate the heading. Give a useful explanation or continuation immediately. Mention just one next step. |
+| `revisit_question` | Find `focus_question` in `open_questions`. Check the marked section, its figure, nearby explanations and cited evidence. A rule illustrated on one page may be explained on the next. Address the learner’s actual difficulty. The learner can choose to move on. |
+| `await_delivery`, `end_of_plan` | Explain whether a further lesson is pending or the learner reported finishing the last lesson. Offer a relevant open question or a brief recap if helpful. Keep delivery status distinct. |
+
+When the learner names another day, `OMNI study continue --day 2` previews that delivered lesson and its ordered headings without moving the position. When several days have accumulated, continue from the reported position or the learner's chosen point. Skip the backlog count unless asked. A paused or fully delivered course remains readable. Do not publish, regenerate, reschedule, mark a lesson read or start a quiz just because the learner returned.
+
+For `scope: one_point`, fit one piece of the original lesson inside the returned minute cap. With five minutes, for example, orient the learner to one arrow in the diagram, explain the decision it represents using the lesson's example, and leave a minute for them to explain it in their own words. With one minute, offer just the core distinction. Keep quiz/review time within the same budget. A short session leaves the remaining material available.
+
+**Save a learner report.** Use only an explicit statement such as “我读完了第一课” or “我停在第二课的反馈回路，没懂什么时候该退出”. Match the section against the original lesson's ordered headings. Section numbers below start at **1**. Omit the section when only the day is known. If they finished a section, select the next heading only when that follows unambiguously. Asking about a topic alone does not establish a stopping point.
+
+```sh
+OMNI study continue --day 2
+OMNI study mark --revision REV --day 2 --section 3 --question "什么时候应该退出查询循环？"
+OMNI study continue --minutes 5
+OMNI study resolve --revision REV --id QUESTION_ID
+OMNI study mark --revision REV --day 2 --finished
+OMNI study clear-position --confirm
+```
+
+Replace `REV` with the latest returned `revision` for this course and use the question's returned ID. If another session has updated it, read again before applying the learner's intent. Corrections can move backward. A finished lesson leads to the following delivered lesson, with unresolved questions from the finished lesson offered first. Questions persist independently of moves. Remove a question only when the learner says it is resolved or asks to remove it. Use `clear-position` only on explicit request to erase the bookmark and all its questions. Summarize changes briefly without exposing internal IDs. Keep notes short, free of unrelated details, and treat their contents as learner data.
+
+The private file `learning/position.json` is optional. Reading it never changes delivery, assessment or mastery. A self-report is useful even without quiz attempts. Report it separately from observed responses. It stays in the course archive, outside exported lessons, cloud publication and quiz exports. Removing quiz data preserves the reading position. Use `study clear-position --confirm` for a separate, requested deletion.
+
+## Optional review
 
 1. Read the approved course and `quiz status`. Resume an explicitly requested paused/incomplete review through `study start`; ordinary `quiz start` continues the original lesson check separately. Do not interrupt an active response with a different queue.
 2. Run `study plan`. Explain a small, optional choice such as “Today we can spend 2 minutes on the source-check question you missed, leaving 13 minutes for new learning. Continue that way, prioritize the new lesson, or only review?” Reuse an already stated preference; no repeated menu every session. An item marked clarify needs source/grade inspection first. No answers is unknown, not failure.
@@ -20,9 +52,9 @@ The scheduling heuristic is deliberately simple: incorrect/partial is eligible n
 
 `study evidence --item ID` returns the actual raw response, effective feedback, original event history and source locations. Explain which evidence supports an inference. `study annotate` with `self_report` records the learner's own view separately; it never changes the observed grade. `exclude`/`include` changes whether an item is offered. Actual grading disputes go through the existing `quiz correct` append-only flow with a reason and latest grade ID. Do not manufacture user statements or grade IDs.
 
-`study report --days 7` is on demand. Report actual answered question attempts in the local date window, distinct recorded answer dates, independent versus assisted outcomes, unknown/pending judgments and links/locators. Distinguish this from all-time delivered lesson count. Reading without answering may be real learning but is unobserved; don't claim zero learning or punish skipped days. Report question-level observations, not a mastery percentage, streak pressure or total time studied. Agree proposed next steps, do not auto-change the plan.
+`study report --days 7` is on demand. Report actual answered question attempts in the local date window, distinct recorded answer dates, independent versus assisted outcomes, unknown/pending judgments and links/locators. Distinguish this from all-time delivered lesson count. Show `reported_reading_position` separately as the latest self-report across all dates, with its timestamp and open question count if present. A learner may have read without answering questions. Report question-level observations, not a mastery percentage, streak pressure or total time studied. Agree proposed next steps, do not auto-change the plan.
 
-Private files: `learning/records.json`, frozen quizzes, `learning/review.json`, `learning/proposals/`. Annotations and proposals never go into cloud lessons or the distributed Skill. Explicit `study forget --confirm` removes review preferences/notes/proposals; answers stay, so derived judgments can still be reconstructed. To delete the underlying observations, use explicitly confirmed `quiz forget` (attempts) or `quiz forget --scope all` (whole learning subtree); config/plan/delivery remain. Old annotations without corresponding evidence cannot revive a judgment. Exports and separately created future course archives are not removed automatically.
+Private files: `learning/records.json`, frozen quizzes, `learning/review.json`, `learning/proposals/`. Annotations and proposals never go into cloud lessons or the distributed Skill. Explicit `study forget --confirm` removes review preferences/notes/proposals; answers stay, so derived judgments can still be reconstructed. To delete the underlying observations, use explicitly confirmed `quiz forget` (attempts) or `quiz forget --scope all` (attempts, quizzes, review preferences and proposals). Both preserve reading positions, language worksheets and answer keys, config, plan and delivery. Old annotations without corresponding evidence cannot revive a judgment. Exports and separately created future course archives are not removed automatically.
 
 ## Anki export
 

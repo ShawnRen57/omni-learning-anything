@@ -4,18 +4,18 @@
   "approved_plan": "24f8d6ec46b44551c77e75eea00e4ea330d0163433dcd2efa81516735a66a838",
   "lessons": {
     "1": {
-      "delivered_at": "2026-11-25",
-      "manifest_hash": "16bccb77c8dadfd4c7c3e4a61474d8a05760acabb5605fdc071bd7de348af1a9",
+      "delivered_at": "2026-12-30",
+      "manifest_hash": "4f6c733ad5e88225e984ae23f2e4ceb28f1b61c2dc6bec56eebe0f5d2ac4e316",
       "pdf": "pdf/Agent产品设计_每日学习_Day01_从聊天回答到完成任务.pdf"
     },
     "2": {
-      "delivered_at": "2026-11-25",
-      "manifest_hash": "4c939294ff95305f090a66166559e314ad71b60653ed22e395758cd1150e46ba",
+      "delivered_at": "2026-12-30",
+      "manifest_hash": "ca0e4cf33eb83b09516dad427dcf5de5cda299cefaab2faec706e3a9d2b428b4",
       "pdf": "pdf/Agent产品设计_每日学习_Day02_工作流与Agent如何选择.pdf"
     },
     "3": {
-      "delivered_at": "2026-11-25",
-      "manifest_hash": "50cebd15c992778ea1882c68e329e5f7cdbceaea927ab91de8dd6b49af6b4dde",
+      "delivered_at": "2026-12-30",
+      "manifest_hash": "cc2d71a17e752dcddffc18be88e923dade599404e78b68ac31eba3797fd1bcb1",
       "pdf": "pdf/Agent产品设计_每日学习_Day03_工具权限与用户确认.pdf"
     }
   },

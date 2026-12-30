@@ -1,6 +1,6 @@
 # 旋律走向与音程
 
-2026-11-25 | Day03/30 | 阅读 8 分钟 + 练习 3 分钟
+2026-12-30 | Day03/30 | 阅读 8 分钟 + 练习 3 分钟
 
 ## 今日导航
 
@@ -32,24 +32,28 @@
 
 把你熟悉的一句旋律整体提高或降低到舒适位置，尽量保持各音之间的关系和时值。你仍能认出它，说明旋律识别依赖关系；但音色、节奏、歌词与记忆也有贡献，不能凭这个小实验得出“认歌只靠音程”的结论。它是观察练习，不是心理声学实验。
 
-## 三分钟练习与自查
+## 三分钟练习 · 换一对音再数一次
 
-选一个不超过十秒的熟悉乐句，用上箭头、下箭头、横线画出大致轮廓，并圈出你觉得跨度最大的位置。然后用一句话说明轮廓图没有记录什么。
-
-参考：轮廓图没有准确记录每个音的高度、音程大小、节奏、音色或力度。能主动指出遗漏，比把草图当完整乐谱更重要。若你愿意扩展，可以对照 [S2] 的记谱入门，看看谱表如何补充一部分信息；今天无需学完整读谱规则。
+从图中截取 C 到 D 这一段。上排一共跨过几个半音？下排连头带尾共几个音名？再比较 C 到 E，为什么即使 C 到 D 的两个数碰巧相等，也不能混用？
 
 ## 复盘与明日连接
 
 旋律不仅由单个音构成，也由相邻声音的关系和时间展开构成。先听走向，再细看距离，能降低入门负担。明天学习乐句与呼吸：旋律在哪里像一句话结束，哪些停顿只是暂时悬念？
 
+想换题练习，可回到对话说“用第 3 课的知识给我一道短测”。中途停下也可以说“我读到第 3 课的《为什么“第三个”不等于“三个半音”》，下次从这里继续”。
+
+## 作答后再核对
+
+C 到 D 跨两个半音，含 C、D 两个音名，属于二度。C 到 E 跨四个半音，却只数 C、D、E 三个音名，属于三度。上排数距离，下排数位置。
+
 ## 扩展学习（选读）
 
-- [S1] [Speed of Sound, Frequency, and Wavelength](https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength): 选读声音频率与音高的关系，公式推导可跳过。; OpenStax | 发布: 未标注 | 核验: 2026-11-25
+- [S5] [Intervals and dyads](https://openmusictheory.github.io/intervals.html): 首选阅读。对读半音和自然音程度数的计数方式，亲自数一次 C 到 E。; Open Music Theory | 发布: 未标注 | 核验: 2026-12-30
 
-- [S2] [Basic notation](https://openmusictheory.github.io/basicNotation.html): 认识音符、谱表和变音记号；本课不要求记住全部符号。; Open Music Theory | 发布: 未标注 | 核验: 2026-11-25
+- [S8] [Intervals](https://viva.pressbooks.pub/openmusictheory/chapter/intervals/): 查音程大小的示例，核对起点和终点在什么情况下都要数。; Open Music Theory | 发布: 未标注 | 核验: 2026-12-30
 
-- [S3] [Rhythmic values](https://openmusictheory.github.io/rhythmicValues.html): 观察长短时值和休止符如何表达时间。; Open Music Theory | 发布: 未标注 | 核验: 2026-11-25
+- [S2] [Basic notation](https://openmusictheory.github.io/basicNotation.html): 在谱表上找出三个相邻的音名，再看升号改变了什么。; Open Music Theory | 发布: 未标注 | 核验: 2026-12-30
 
-- [S4] [Meter and time signatures](https://openmusictheory.github.io/meter.html): 选看拍子分组与聆听示例；部分嵌入播放器可能需要额外登录。; Open Music Theory | 发布: 未标注 | 核验: 2026-11-25
+- [S3] [Rhythmic values](https://openmusictheory.github.io/rhythmicValues.html): 查看延音线的说明，试着解释延长同一个音会不会改变音高。; Open Music Theory | 发布: 未标注 | 核验: 2026-12-30
 
-- [S5] [Intervals and dyads](https://openmusictheory.github.io/intervals.html): 重点看半音数与音程度数不是同一种计数方法。; Open Music Theory | 发布: 未标注 | 核验: 2026-11-25
+- [S4] [Meter and time signatures](https://openmusictheory.github.io/meter.html): 回看拍子分组，判断旋律整体移高时哪些时间关系仍可保留。; Open Music Theory | 发布: 未标注 | 核验: 2026-12-30

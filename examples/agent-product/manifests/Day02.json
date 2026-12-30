@@ -7,23 +7,23 @@
   },
   "key": "Day02",
   "pdf": "pdf/Agent产品设计_每日学习_Day02_工作流与Agent如何选择.pdf",
-  "created_at": "2026-11-25",
+  "created_at": "2026-12-30",
   "files": {
-    "data/Day02.json": "4fc6b62c693ad801907ea2fdd2ec2eecb248d820e0504225c50c75bb34112a21",
+    "data/Day02.json": "dbb52865a14b955decb32e878a5ee235ef2be02668d780d8908935748ebd1013",
     "plan.json": "24f8d6ec46b44551c77e75eea00e4ea330d0163433dcd2efa81516735a66a838",
     "config.json": "3b32a6ac165206408943e2ac6cea6a60f71fc737f62a22f87354be4bb3a7ab85",
-    "pdf/Agent产品设计_每日学习_Day02_工作流与Agent如何选择.pdf": "7589695372a2e756c007568d6b810cf64de9661103e31f6697d44fde4a5712cb",
-    "sources/Agent产品设计_每日学习_Day02_工作流与Agent如何选择.tex": "ed9417177f51856422818cf3f64dc4aab7bdb72adf18bf4fa118e81159998bf9",
-    "sources/Agent产品设计_每日学习_Day02_工作流与Agent如何选择.md": "69b98e54e2842066f9e072b4d3f5130f6869c93c9c8aecb16faef96d41fc3973",
+    "pdf/Agent产品设计_每日学习_Day02_工作流与Agent如何选择.pdf": "5962beaf28989bdf69773b0eb2751773fdfd9a020cbded295d1abaa5b41d40dd",
+    "sources/Agent产品设计_每日学习_Day02_工作流与Agent如何选择.tex": "e0e00455b9596d5b562e4df105588735f53d9e250ae6cd4a10f2c30bb3719f0f",
+    "sources/Agent产品设计_每日学习_Day02_工作流与Agent如何选择.md": "2aac8a87ea6e3dcec81a3f18fbab2522913d1a24fc96c941b5c6f2c656582522",
     "assets/figure-db6bcab83918.png": "db6bcab83918fbe856be8b11c1d5ec332a65667d8061d53daf983cc5f7900dd8",
-    "previews/Day02-01.png": "b0d21c5d2ec6acfe4eb2e08ade998271f7ff7fa907984ba34d5eecd36b34016b",
-    "previews/Day02-02.png": "b9f912da351aa79777845bb3af4127deb6c9bc9c5b6892d467e8004defc38021"
+    "previews/Day02-01.png": "f07af4caa0e715634dfd5c619ab3df3690878ebda2026b79999a48ff0d5694bd",
+    "previews/Day02-02.png": "d6aec964b51aee30efec2da6f365c4e0b75c0c9cc918d3e65a1f7ac9a99457c1"
   },
   "previews": [
     "previews/Day02-01.png",
     "previews/Day02-02.png"
   ],
-  "reviewed_at": "2026-11-25",
+  "reviewed_at": "2026-12-30",
   "report": {
     "pages": 2,
     "links": 5,
@@ -35,5 +35,5 @@
     "figure": "assets/figure-db6bcab83918.png"
   },
   "layout_warnings": 0,
-  "review_note": "公开演示样例：已检查逐页预览、标注图与正文指引、页码、链接和嵌入字体。"
+  "review_note": "公开演示。已检查各页、字体、链接、独立练习与核对区。图示核对要点：下路从改查班次返回观察节点；到达查询上限时转交用户。上路的汇总或复核已在校验规则中指定。"
 }

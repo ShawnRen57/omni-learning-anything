@@ -7,23 +7,23 @@
   },
   "key": "Day03",
   "pdf": "pdf/音乐通识_每日学习_Day03_旋律走向与音程.pdf",
-  "created_at": "2026-11-25",
+  "created_at": "2026-12-30",
   "files": {
-    "data/Day03.json": "1867780001ff37e4980178aefebc6d856e702c5d1f04deb54e2a940867a499fe",
+    "data/Day03.json": "e44a300bd39edba37400b4448cc1c6c75eab326fb377977ad3c5d5a2e356cd12",
     "plan.json": "de126edcce3b5798879bf41846b9ddcb3a3ad61409db3094e28ff0dba73d794c",
     "config.json": "a9c905889c7fb36ad7a3f4a6a351790aef147c3f000ad9370993f31d0e6a22ac",
-    "pdf/音乐通识_每日学习_Day03_旋律走向与音程.pdf": "c2eff1246e643e67c249d133b357cad3cc2b325a90c75d574b3418393762f7dc",
-    "sources/音乐通识_每日学习_Day03_旋律走向与音程.tex": "94b224cdff487ca0095fd55700a4a641b54f1b9b93e2374a598c32f5ce00d73a",
-    "sources/音乐通识_每日学习_Day03_旋律走向与音程.md": "11e8109f775ecb3fafb1f2581e481e5723b55f1b35959c28d6c2be8b04f45a38",
+    "pdf/音乐通识_每日学习_Day03_旋律走向与音程.pdf": "48c34a897161fd3c57e1653a743bf07b3db6bacd1c70d2cd129a75abd4e95448",
+    "sources/音乐通识_每日学习_Day03_旋律走向与音程.tex": "1f10d927be05e726e4e058f73fef18d509ca810aecaeacadaa438f7b0b40021f",
+    "sources/音乐通识_每日学习_Day03_旋律走向与音程.md": "e39f92920f3ed771e64937fceabebf5bb5d21e88a19f00c95c5cb45d9b09a8c1",
     "assets/figure-31cacd803ae1.png": "31cacd803ae1510d7122d92643c5cd629682afe1e9827e1ea3b262033159122e",
-    "previews/Day03-01.png": "e40e4d6a331be5b329a317dcd967481ca1c4db8df293401c38e81979a2346c64",
-    "previews/Day03-02.png": "ab03078824198a542b5a770d498384cb19a04417f2d37918618d9768d6fd6d96"
+    "previews/Day03-01.png": "82d426e61c1ada67a1e6014a8b3a7512008980ac511151ba78a681278dd95bba",
+    "previews/Day03-02.png": "91a5ba0968790c562a3aa3da3562913cd4f52c4491dada01580dc818b5d3693d"
   },
   "previews": [
     "previews/Day03-01.png",
     "previews/Day03-02.png"
   ],
-  "reviewed_at": "2026-11-25",
+  "reviewed_at": "2026-12-30",
   "report": {
     "pages": 2,
     "links": 5,
@@ -34,5 +34,5 @@
     "figure": "assets/figure-31cacd803ae1.png"
   },
   "layout_warnings": 0,
-  "review_note": "公开演示样例：已检查逐页预览、标注图与正文指引、页码、链接和嵌入字体。"
+  "review_note": "公开演示。已检查各页、字体、链接、独立练习与核对区。图示核对要点：上排 C、C♯、D、D♯、E 之间有四段半音；下排 C、D、E 连同起止共三个音名，得到三度。"
 }

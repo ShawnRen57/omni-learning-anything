@@ -7,26 +7,26 @@
   },
   "key": "Day03",
   "pdf": "pdf/科技通识_每日学习_Day03_能量转换与效率.pdf",
-  "created_at": "2026-11-25",
+  "created_at": "2026-12-30",
   "files": {
-    "data/Day03.json": "7b8bc92b34b79970268b8f2e486776f7cf12b7eaf3208b1aec0467fb4fe40800",
+    "data/Day03.json": "a87552bb4ddce7b5a85199f536db409c08bd28e75efd7a2c491feee195fda43e",
     "plan.json": "9b7f5612c15b6b2588eb91e8a18665ac54a7118ef5c6ca81e8b09c4443d93abc",
     "config.json": "361fce33b644b4458fd50004eb8c30e46883585e37f8fa618a736c9af3151bff",
-    "pdf/科技通识_每日学习_Day03_能量转换与效率.pdf": "4aa501799be6cb1fe4a8df6bfbc58d9274ca70db413fc6d0adea132ea7736ab2",
-    "sources/科技通识_每日学习_Day03_能量转换与效率.tex": "88617d6c977010297fbe2b491264f88c174025b2bad1568187f471becf7db75f",
-    "sources/科技通识_每日学习_Day03_能量转换与效率.md": "65a8f883302861fb76fc55a75f52b3de27a8a14d5ea4a267cc686714f8661c57",
+    "pdf/科技通识_每日学习_Day03_能量转换与效率.pdf": "5b21d7054d70bd2abf05c9bbca59e66ff2d63318ec985d6f8ab3b39c9c5d05d4",
+    "sources/科技通识_每日学习_Day03_能量转换与效率.tex": "97ce2dd7d495b3207bc7371e61eac210af0af91a0f85e9211e805c4c7ebe077d",
+    "sources/科技通识_每日学习_Day03_能量转换与效率.md": "cf20e039235b1ff71ba2b7359c1b5c2f11f8a3a194ede502ccb3117be5f6a120",
     "assets/figure-107db0930f98.png": "107db0930f9829c7552420467abd791d4a1faf67c0b76619c604f83d393452bd",
-    "previews/Day03-01.png": "2d9bca86e824c9b7a12c445c9c4acfc1e5aea83d00866c2d62ddd08e8181ee87",
-    "previews/Day03-02.png": "a661d8d2c9b21f21a42f9f751a1ac92740829079e50ddc802420e4da5c9f02a5"
+    "previews/Day03-01.png": "a8cf086929bffd3257141219cf07d4c1bd16323ba54a50b89709c974ad1c22c3",
+    "previews/Day03-02.png": "eff3c5ffc89a71875e6c95e1ee2a4ebeea01e49088d51ca33478092e8864a533"
   },
   "previews": [
     "previews/Day03-01.png",
     "previews/Day03-02.png"
   ],
-  "reviewed_at": "2026-11-25",
+  "reviewed_at": "2026-12-30",
   "report": {
     "pages": 2,
-    "links": 6,
+    "links": 5,
     "fonts": [
       "/LOQKJN+TimesNewRomanPSMT",
       "/YUYTDY+FandolFang-Regular-Identity-H"
@@ -34,5 +34,5 @@
     "figure": "assets/figure-107db0930f98.png"
   },
   "layout_warnings": 0,
-  "review_note": "公开演示样例：已检查逐页预览、标注图与正文指引、页码、链接和嵌入字体。"
+  "review_note": "公开演示。已检查各页、字体、链接、独立练习与核对区。图示核对要点：末行的 20 W × 1 h 是 0.02 kWh，少于首行的 0.05 kWh。前两行开灯时长相同，20 W 灯的用电量是 10 W 灯的两倍。"
 }

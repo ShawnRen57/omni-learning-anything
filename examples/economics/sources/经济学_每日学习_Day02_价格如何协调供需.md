@@ -1,6 +1,6 @@
 # 价格如何协调供需
 
-2026-11-25 | Day02/30 | 阅读 8 分钟 + 练习 3 分钟
+2026-12-30 | Day02/30 | 阅读 8 分钟 + 练习 3 分钟
 
 ## 今日导航
 
@@ -30,24 +30,28 @@
 
 两种情况下都可能看到涨价，但数量方向不同，原因也不同。观察到“价格涨、数量增”仍不是需求变化的最终证明，因为供给也可能同时变化。你至少需要比较时间段、产品是否相同、成本和客流等证据。均衡只表示模型内买卖数量相匹配，不代表结果必然公平，也不代表每个人都满意。[S4]
 
-## 三分钟练习与自查
+## 三分钟练习 · 找到价格之外的证据
 
-把以下变化分别归为“需求条件”“供给条件”或“该商品自身价格”：面粉涨价；附近人口增加；这家店把同款面包标价调高。再为前两项各写一个需要核实的数据。
-
-参考：面粉属于供给成本，需要采购账单或原料价格；人口属于潜在需求条件，需要实际客流或购买数据；店内标价是商品自身价格。不要把“人口增加”直接等同于“实际需求一定增加”，新增人口也可能不购买这类面包。
+两地豆浆都从 3 元涨到 4 元。甲地日销量由 90 杯降至 75 杯，乙地由 60 杯升至 80 杯。只考虑本课两种单一变化，哪里更像原料涨价？还要查什么？
 
 ## 复盘与明日连接
 
 先分清哪一边的条件变了，再看价格和数量怎样共同变化。对新闻中的“涨价因为需求旺盛”，可以追问还有哪些供给证据。明天回到个人和企业的具体决策：是否继续多做一点，应看总收益还是额外收益？
 
+想换题练习，可回到对话说“用第 2 课的知识给我一道短测”。中途停下也可以说“我读到第 2 课的《沿曲线移动与曲线移动》，下次从这里继续”。
+
+## 作答后再核对
+
+甲地价格上升、销量下降，符合原料变贵导致供给减少的情形。可查大豆进货价是否上涨。若客流同时变化，单靠两组数字仍无法锁定原因。
+
 ## 扩展学习（选读）
 
-- [S1] [What Is Economics, and Why Is It Important?](https://openstax.org/books/principles-economics-3e/pages/1-1-what-is-economics-and-why-is-it-important): 从稀缺与分工建立课程起点；文中旧统计不作为现状。; OpenStax | 发布: 未标注 | 核验: 2026-11-25
+- [S8] [Changes in Equilibrium Price and Quantity](https://openstax.org/books/principles-economics-3e/pages/3-3-changes-in-equilibrium-price-and-quantity-the-four-step-process): 首选阅读。看渔获增加的例子，按四步法重画面包供给减少的方向。; OpenStax | 发布: 未标注 | 核验: 2026-12-30
 
-- [S2] [Budget Constraint and Individual Choices](https://openstax.org/books/principles-economics-3e/pages/2-1-how-individuals-make-choices-based-on-their-budget-constraint): 重点读机会成本、预算约束与边际分析。; OpenStax | 发布: 未标注 | 核验: 2026-11-25
+- [S4] [Demand, Supply, and Equilibrium](https://openstax.org/books/principles-economics-3e/pages/3-1-demand-supply-and-equilibrium-in-markets-for-goods-and-services): 学着从供需交点向两轴读数，再到本课图里核对价格和交易量。; OpenStax | 发布: 未标注 | 核验: 2026-12-30
 
-- [S3] [Production Possibilities Frontier](https://openstax.org/books/principles-economics-3e/pages/2-2-the-production-possibilities-frontier-and-social-choices): 把个人选择扩展为社会资源配置，观察模型假设。; OpenStax | 发布: 未标注 | 核验: 2026-11-25
+- [S5] [Shifts in Demand and Supply](https://openstax.org/books/principles-economics-3e/pages/3-2-shifts-in-demand-and-supply-for-goods-and-services): 读其他条件不变的假设，挑一个可能同时改变的因素。; OpenStax | 发布: 未标注 | 核验: 2026-12-30
 
-- [S4] [Demand, Supply, and Equilibrium](https://openstax.org/books/principles-economics-3e/pages/3-1-demand-supply-and-equilibrium-in-markets-for-goods-and-services): 对照需求、供给和均衡的图形定义。; OpenStax | 发布: 未标注 | 核验: 2026-11-25
+- [S2] [Budget Constraint and Individual Choices](https://openstax.org/books/principles-economics-3e/pages/2-1-how-individuals-make-choices-based-on-their-budget-constraint): 观察预算线，想想面包变贵怎样改变顾客能买的组合。; OpenStax | 发布: 未标注 | 核验: 2026-12-30
 
-- [S5] [Shifts in Demand and Supply](https://openstax.org/books/principles-economics-3e/pages/3-2-shifts-in-demand-and-supply-for-goods-and-services): 区分价格变化引起的沿曲线移动与其他条件变化引起的曲线移动。; OpenStax | 发布: 未标注 | 核验: 2026-11-25
+- [S3] [Production Possibilities Frontier](https://openstax.org/books/principles-economics-3e/pages/2-2-the-production-possibilities-frontier-and-social-choices): 把图中有限的生产资源换成烤炉时间，判断增产是否容易。; OpenStax | 发布: 未标注 | 核验: 2026-12-30

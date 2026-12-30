@@ -1,6 +1,6 @@
 # 稀缺与机会成本
 
-2026-11-25 | Day01/30 | 阅读 8 分钟 + 练习 3 分钟
+2026-12-30 | Day01/30 | 阅读 8 分钟 + 练习 3 分钟
 
 ## 今日导航
 
@@ -30,24 +30,28 @@
 
 注意不要重复计算：如果你已用一种方式衡量那3小时带来的全部替代收益，就不要又把同一收益换个名称再加一次。也不要声称“任何休息都损失了工资”，除非那段时间确实有可替代的有偿工作。预算约束把可选范围画出来，偏好才决定你在范围内如何选。[S2]
 
-## 三分钟练习与自查
+## 三分钟练习 · 最后一张免费票
 
-写下明天的一项选择，列三个真实可行的方案，选出最好的两个。用一句话说明：选第一项意味着放弃第二项的什么价值？
-
-参考：“我选择晚上练习钢琴，放弃的是最想参加的朋友聚餐带来的交流机会。”自查三点：资源是否明确？替代方案是否可行？有没有把所有放弃项累加？不需要为陪伴或兴趣强行报价。若方案可以错开进行，机会成本会改变，需重新界定时间条件。
+今晚演讲、球赛和阅读只能选一项。你最想听演讲，其次看球，最后读书。演讲免费且无交通成本。听演讲的机会成本是什么？如果球赛取消，答案怎样变？
 
 ## 复盘与明日连接
 
 稀缺使选择不可避免，机会成本让取舍可见。把自己的选择说清楚以后，还需要理解许多人如何一起协调：明天从面包市场出发，学习价格、需求和供给。社会也面临资源配置问题，生产可能性边界提供了一种简化观察工具，可留到选读再看。[S3]
 
+想换题练习，可回到对话说“用第 1 课的知识给我一道短测”。中途停下也可以说“我读到第 1 课的《机会成本不是所有放弃项之和》，下次从这里继续”。
+
+## 作答后再核对
+
+有球赛时，放弃的是看球带来的价值。球赛取消后，可行的最佳替代变为读书。不能把看球和读书的价值相加，因为原本也无法同时完成两件事。
+
 ## 扩展学习（选读）
 
-- [S1] [What Is Economics, and Why Is It Important?](https://openstax.org/books/principles-economics-3e/pages/1-1-what-is-economics-and-why-is-it-important): 从稀缺与分工建立课程起点；文中旧统计不作为现状。; OpenStax | 发布: 未标注 | 核验: 2026-11-25
+- [S2] [Budget Constraint and Individual Choices](https://openstax.org/books/principles-economics-3e/pages/2-1-how-individuals-make-choices-based-on-their-budget-constraint): 首选阅读。直读“机会成本”一节，把例子中的金钱约束换成今晚的一小时。; OpenStax | 发布: 未标注 | 核验: 2026-12-30
 
-- [S2] [Budget Constraint and Individual Choices](https://openstax.org/books/principles-economics-3e/pages/2-1-how-individuals-make-choices-based-on-their-budget-constraint): 重点读机会成本、预算约束与边际分析。; OpenStax | 发布: 未标注 | 核验: 2026-11-25
+- [S1] [What Is Economics, and Why Is It Important?](https://openstax.org/books/principles-economics-3e/pages/1-1-what-is-economics-and-why-is-it-important): 从稀缺问题一节找一种时间以外的有限资源。; OpenStax | 发布: 未标注 | 核验: 2026-12-30
 
-- [S3] [Production Possibilities Frontier](https://openstax.org/books/principles-economics-3e/pages/2-2-the-production-possibilities-frontier-and-social-choices): 把个人选择扩展为社会资源配置，观察模型假设。; OpenStax | 发布: 未标注 | 核验: 2026-11-25
+- [S3] [Production Possibilities Frontier](https://openstax.org/books/principles-economics-3e/pages/2-2-the-production-possibilities-frontier-and-social-choices): 沿生产可能性边界移动一步，指出增加一种产出要放弃什么。; OpenStax | 发布: 未标注 | 核验: 2026-12-30
 
-- [S4] [Demand, Supply, and Equilibrium](https://openstax.org/books/principles-economics-3e/pages/3-1-demand-supply-and-equilibrium-in-markets-for-goods-and-services): 对照需求、供给和均衡的图形定义。; OpenStax | 发布: 未标注 | 核验: 2026-11-25
+- [S7] [Chapter 2 · Key Terms](https://openstax.org/books/principles-economics-3e/pages/2-key-terms): 对照机会成本和预算约束两个词条，分别用球赛例子解释。; OpenStax | 发布: 未标注 | 核验: 2026-12-30
 
-- [S5] [Shifts in Demand and Supply](https://openstax.org/books/principles-economics-3e/pages/3-2-shifts-in-demand-and-supply-for-goods-and-services): 区分价格变化引起的沿曲线移动与其他条件变化引起的曲线移动。; OpenStax | 发布: 未标注 | 核验: 2026-11-25
+- [S9] [Confronting Objections to the Economic Approach](https://openstax.org/books/principles-economics-3e/pages/2-3-confronting-objections-to-the-economic-approach): 看第一项质疑，想想没有列算式时人仍可能怎样权衡。; OpenStax | 发布: 未标注 | 核验: 2026-12-30

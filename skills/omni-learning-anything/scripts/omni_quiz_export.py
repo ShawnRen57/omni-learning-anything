@@ -41,9 +41,14 @@ def forget(root, *, confirm=False, scope='attempts'):
     require(confirm is True and scope in ('attempts','all'), 'Explicit learner confirmation is required for assessment deletion.')
     root=Path(root).resolve()
     with c.lock(root):
-        base=store.path(root)
         if scope=='all':
-            if base.exists(): shutil.rmtree(base)
+            # Reading positions and language handouts share this private directory.
+            files = [store.path(root, name) for name in ('records.json', 'review.json')]
+            folders = [store.path(root, name) for name in ('quizzes', 'proposals')]
+            for path in files:
+                path.unlink(missing_ok=True)
+            for path in folders:
+                if path.exists(): shutil.rmtree(path)
         else:
             target=store.path(root,'records.json')
             if target.exists(): target.unlink()

@@ -18,7 +18,7 @@
 
 {\LARGE\bfseries\color{ink} 从聊天回答到完成任务}\par
 
-2026-11-25 | Day01/30 | 阅读 8 分钟 + 练习 3 分钟\par\vspace{6pt}
+2026-12-30 | Day01/30 | 阅读 8 分钟 + 练习 3 分钟\par\vspace{6pt}
 
 \Needspace{5\baselineskip}\section*{今日导航}
 
@@ -40,39 +40,41 @@
 
 \Needspace{5\baselineskip}\section*{任务的三个要素}
 
-目标描述用户希望得到什么结果，例如获得两套符合时间与预算的往返方案。环境提供任务所需的信息和工具，例如航班查询及日程。完成条件则是可以检查的状态，例如方案包含总价、时间、来源及仍需确认的事项。
+先写清目标，例如拿到两套符合时间和预算的往返方案。再列环境中可用的信息和工具，例如航班查询及日程。最后写出可以检查的完成条件，例如每套方案都附总价、时间、报价来源和待确认的事项。
 
-Anthropic 的经典文章区分固定编排的工作流与由模型动态决定过程的 Agent；这是一个有用的架构区分，不是全行业唯一术语标准。[S1] 在产品层面，你还要追问：系统有权做什么、无法继续时交给谁，以及结果如何核实。模型能力只是其中一部分。
-
-Google ADK 文档也列出不同类型的 Agent，提示我们框架中的名称不一定等于用户价值。[S5] 不要把“用了多 Agent”写成需求本身；应写清它解决哪一个原本完成不了或完成得很差的步骤。
+Anthropic 根据谁决定下一步，区分固定编排的工作流和由模型动态选路的 Agent。[S1] Google ADK 的分类里也有按规则编排的 Agent。[S5] 评审产品时要问，系统有权做什么，无法继续时交给谁，用户怎样核实结果。
 
 \Needspace{5\baselineskip}\section*{把完成条件写得可以验收}
 
-不够清楚的条件是“行程合理、体验顺畅”。更可检查的条件是：明确出发与返回日期，列出两套候选，说明价格查询时间，标出退改条件待用户确认，且没有自动付款。
+“行程合理”很难验收。可以改成“往返日期准确，至少有两套可比的候选，标明查询时刻和待确认的退改条件，保留未支付状态”。
 
-评估还要区分最终结果与执行过程。一个系统可能碰巧选对方案，却读取了不应读取的数据；也可能工具暂时失败，但正确解释了失败并保留进度。Agent 评估材料强调任务与轨迹的关系，本课程据此要求同时观察结果和关键行为。[S3] 这不意味着每条内部思考都应公开，而是用户需要看见与决策相关的状态和证据。
+评估要同时检查结果与过程。[S3] 例如助手推荐了合适的票，却越权读取私人日程。即便结果合适，执行过程仍存在问题。
 
-\Needspace{5\baselineskip}\section*{三分钟练习与面试自查}
+\Needspace{5\baselineskip}\section*{三分钟练习 · 酒店查询算完成了吗}
 
-模拟题：“你会怎样定义旅行助手的第一版？”用四句话回答：服务谁、完成什么、明确不自动做什么、用什么结果验收。
-
-参考：“服务需要快速整理差旅选项的员工；完成符合已知限制的候选对比；购买前由用户确认；以条件满足率、事实正确性和需要返工的比例验收。”这些指标是教学建议，尚无真实测试数据。追问：如果航班查询失败怎么办？合理答案应包括解释、保留已知条件和重试或人工接管，而不是继续编造航班。
+出差人说“帮我找两家离会场近、每晚不超过 500 元的酒店，先别订”。助手只给出两家酒店名。写出两项仍缺的验收证据，并指出哪一步还没有得到授权。
 
 \Needspace{5\baselineskip}\section*{复盘与明日连接}
 
 先定义可验证任务，再决定是否需要 Agent。今天的关键不是名词，而是目标、证据与权限能否闭合。明天比较两种实现路线：固定工作流与动态行动，什么时候值得付出更多复杂度？
 
+想换题练习，可回到对话说“用第 1 课的知识给我一道短测”。中途停下也可以说“我读到第 1 课的《任务的三个要素》，下次从这里继续”。
+
+\Needspace{5\baselineskip}\section*{作答后再核对}
+
+至少要看到指定日期的每晚价格，以及到会场的距离或预计路程。也可补查房态和报价时间。用户只授权查询，预订或支付都要另外确认。
+
 \Needspace{6\baselineskip}\section*{扩展学习（选读）}\small 以下为选读，不计入每日必做时间。\begin{enumerate}[leftmargin=1.6em]
 
-\item [S1] \href{https://www.anthropic.com/engineering/building-effective-agents}{Building effective agents} — 读工作流与 Agent 的区分；用作架构框架，不把旧工具清单当最新。\par Anthropic | 发布: 2024-12-19 | 核验: 2026-11-25
+\item [S3] \href{https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents}{Demystifying evals for AI agents} — 首选阅读。读评估结构一节，把旅行助手的操作轨迹与最终交付各写一例。\par Anthropic | 发布: 2026-01-09 | 核验: 2026-12-30
 
-\item [S2] \href{https://www.anthropic.com/engineering/writing-tools-for-agents}{Writing effective tools for agents} — 关注工具边界、返回结果和评价方法如何影响可用性。\par Anthropic | 发布: 2025-09-11 | 核验: 2026-11-25
+\item [S2] \href{https://www.anthropic.com/engineering/writing-tools-for-agents}{Writing effective tools for agents} — 在工具定义中找出查询返回的内容，对照图中三条报价。\par Anthropic | 发布: 2025-09-11 | 核验: 2026-12-30
 
-\item [S3] \href{https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents}{Demystifying evals for AI agents} — 理解结果评价与执行轨迹；为后续验收指标课程准备。\par Anthropic | 发布: 2026-01-09 | 核验: 2026-11-25
+\item [S1] \href{https://www.anthropic.com/engineering/building-effective-agents}{Building effective agents} — 读智能体的定义，找一句能说明任务与聊天差别的依据。\par Anthropic | 发布: 2024-12-19 | 核验: 2026-12-30
 
-\item [S4] \href{https://modelcontextprotocol.io/specification/2025-06-18}{Model Context Protocol specification} — 阅读指定版本的用途和安全原则；不称其为最新版本。\par MCP project | 发布: 2025-06-18（指定版本） | 核验: 2026-11-25
+\item [S5] \href{https://adk.dev/agents/}{Agents in ADK} — 浏览三类 Agent，任选一类说明它能承担哪个行程步骤。\par Google ADK | 发布: 未标注 | 核验: 2026-12-30
 
-\item [S5] \href{https://adk.dev/agents/}{Agents in ADK} — 比较 LLM Agent、工作流 Agent 与自定义 Agent 的分类。\par Google ADK | 发布: 未标注 | 核验: 2026-11-25
+\item [S4] \href{https://modelcontextprotocol.io/specification/2025-06-18}{Model Context Protocol specification} — 翻到安全原则，指出旅行需求里还缺哪项用户同意。\par MCP project | 发布: 2025-06-18（指定版本） | 核验: 2026-12-30
 
 \end{enumerate}
 

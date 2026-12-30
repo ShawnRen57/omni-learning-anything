@@ -7,23 +7,23 @@
   },
   "key": "Day01",
   "pdf": "pdf/Agent产品设计_每日学习_Day01_从聊天回答到完成任务.pdf",
-  "created_at": "2026-11-25",
+  "created_at": "2026-12-30",
   "files": {
-    "data/Day01.json": "31672fb6b5f928275643d168b7530827d4e5aae30d6d557dbf735f06c290af4e",
+    "data/Day01.json": "fa1c0cf1647bac110570b5ebb409269d88a5275f5f48951895f6f04dc35258ea",
     "plan.json": "24f8d6ec46b44551c77e75eea00e4ea330d0163433dcd2efa81516735a66a838",
     "config.json": "3b32a6ac165206408943e2ac6cea6a60f71fc737f62a22f87354be4bb3a7ab85",
-    "pdf/Agent产品设计_每日学习_Day01_从聊天回答到完成任务.pdf": "2f3fb85f3a2333746c5dd64bdfd65e9d5b32ce4a2679561adb4a1c6d9148e85a",
-    "sources/Agent产品设计_每日学习_Day01_从聊天回答到完成任务.tex": "773355432a2af1f2d5e3473990c8397486ff12b9f0bc6190aa93b803d872999e",
-    "sources/Agent产品设计_每日学习_Day01_从聊天回答到完成任务.md": "4429687a5306dfeb505e76f0d3cb3fd6f4cd0bc8b4db6fd5fc0727ddb90e6a1f",
+    "pdf/Agent产品设计_每日学习_Day01_从聊天回答到完成任务.pdf": "110cce1d6e76db018730b4b2fe79ee7a168131498cb486cc645f31f632783a75",
+    "sources/Agent产品设计_每日学习_Day01_从聊天回答到完成任务.tex": "658d045299f94f684cc5be159bda729100cf14bb4515dbff1fc6e86a23c37e8e",
+    "sources/Agent产品设计_每日学习_Day01_从聊天回答到完成任务.md": "9c974fbc3224cb998e5a9777eeed0a53f55114be520f5431d47dcc19a0fe98c6",
     "assets/figure-04ba5665d5c6.png": "04ba5665d5c6520ce7da12cfbcc2abc4828c4175787ed9f774bfb3d6adff5dd5",
-    "previews/Day01-01.png": "eef3bbd675a7740657260b8349217888325274404ba347e0c2e62cd2d671386c",
-    "previews/Day01-02.png": "ec889bb5f24d86ba561f0036fc2d023d7aa157df79783f9215de38800a7d776f"
+    "previews/Day01-01.png": "91f50cdd21932859639f70e50df654c1671abe11098e72849625e1c0dd7b8acf",
+    "previews/Day01-02.png": "baef0450548927e93d05d5b8fe21d39b7a73206d52abe7b942d1e67fdec7a89e"
   },
   "previews": [
     "previews/Day01-01.png",
     "previews/Day01-02.png"
   ],
-  "reviewed_at": "2026-11-25",
+  "reviewed_at": "2026-12-30",
   "report": {
     "pages": 2,
     "links": 5,
@@ -34,5 +34,5 @@
     "figure": "assets/figure-04ba5665d5c6.png"
   },
   "layout_warnings": 0,
-  "review_note": "公开演示样例：已检查逐页预览、标注图与正文指引、页码、链接和嵌入字体。"
+  "review_note": "公开演示。已检查各页、字体、链接、独立练习与核对区。图示核对要点：甲、乙的条形止于 1,500 元预算线以内；左侧调用记录只含查询，购票仍未获授权。"
 }

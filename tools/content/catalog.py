@@ -52,3 +52,38 @@ META={
  'ming-history':('明朝历史','希望建立框架、尚未系统读史的成年人','按时间、制度与证据理解明代重要事件','我想系统学习明朝历史，理解重要制度和事件。',[
  '时间线与史料如何使用','洪武废相与治理难题','永乐宫城与皇权表达','靖难之役与继承问题','复盘明初政治','内阁如何形成','科举与官僚社会','地方治理与基层','卫所与军事组织','复盘国家运转','赋役与土地','白银与财政','商业与城市','海贸与海禁','复盘经济生活','士人与思想','出版与知识传播','艺术与日常物质','宗族与家庭','复盘社会文化','边疆与周边关系','土木之变','张居正改革','万历时期的政治','复盘中后期变化','辽东与战争负担','灾害财政与社会压力','1644与明清转折','比较两种兴亡解释','结业：有证据的历史短论'])
 }
+
+# The 2026-11-25 plans keep their own provenance. These links and the original
+# sources used by the revised lessons were checked separately for the new PDFs.
+LESSON_CHECKED = '2026-12-30'
+LESSON_REFERENCES = {
+    'agent-product': {
+        'S7': ('Template agent workflows', 'https://adk.dev/agents/workflow-agents/', 'Google ADK'),
+        'S8': ('Tools · User Interaction Model', 'https://modelcontextprotocol.io/specification/2025-06-18/server/tools', 'MCP project'),
+    },
+    'architecture': {
+        'S7': ('Marble column from the Temple of Artemis at Sardis', 'https://www.metmuseum.org/art/collection/search/252453', 'The Metropolitan Museum of Art'),
+    },
+    'economics': {
+        'S7': ('Chapter 2 · Key Terms', 'https://openstax.org/books/principles-economics-3e/pages/2-key-terms', 'OpenStax'),
+        'S8': ('Changes in Equilibrium Price and Quantity', 'https://openstax.org/books/principles-economics-3e/pages/3-3-changes-in-equilibrium-price-and-quantity-the-four-step-process', 'OpenStax'),
+        'S9': ('Confronting Objections to the Economic Approach', 'https://openstax.org/books/principles-economics-3e/pages/2-3-confronting-objections-to-the-economic-approach', 'OpenStax'),
+    },
+    'ming-history': {
+        'S7': ('大学士', 'https://www.dpm.org.cn/court/system/236407.html', '故宫博物院'),
+        'S8': ('内阁', 'https://www.dpm.org.cn/court/system/236394.html', '故宫博物院'),
+        'S9': ('奉天门', 'https://www.dpm.org.cn/lemmas/244144.html', '故宫博物院'),
+    },
+    'music': {
+        'S7': ('Simple Meter and Time Signatures', 'https://viva.pressbooks.pub/openmusictheory/chapter/simple-meter-and-time-signatures/', 'Open Music Theory'),
+        'S8': ('Intervals', 'https://viva.pressbooks.pub/openmusictheory/chapter/intervals/', 'Open Music Theory'),
+    },
+    'technology': {
+        'S4': ('AI Risks and Trustworthiness', 'https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/', 'NIST'),
+        'S7': ('How the web works', 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works', 'MDN'),
+        'S8': ('AI RMF Core', 'https://airc.nist.gov/airmf-resources/airmf/5-sec-core/', 'NIST'),
+        'S9': ('Forms of energy', 'https://www.eia.gov/energyexplained/what-is-energy/forms-of-energy.php', 'EIA'),
+        'S10': ('Laws of energy', 'https://www.eia.gov/energyexplained/what-is-energy/laws-of-energy.php', 'EIA'),
+        'S11': ('Work, Power, and the Work–Energy Theorem', 'https://openstax.org/books/physics/pages/9-1-work-power-and-the-work-energy-theorem', 'OpenStax'),
+    },
+}

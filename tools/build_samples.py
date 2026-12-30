@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'skills/omni-learning-anything/scripts'))
 import omni_core as c
-from content.catalog import DATE,SOURCES,META
+from content.catalog import DATE, LESSON_CHECKED, LESSON_REFERENCES, SOURCES, META
 from content.objectives import OBJECTIVES
 PHASES={
  'technology':['系统与证据','数字技术基础','人工智能','生命科学','能源与大型工程','技术与社会'],
@@ -51,6 +51,28 @@ def illustrated(slug, output, key, document):
     }
 
 
+def lesson_sources(slug, sources, readings):
+    """Choose the lesson's references in reading order, keeping inline source IDs."""
+    pool = {entry['id']: entry for entry in sources}
+    for source_id, (title, url, publisher) in LESSON_REFERENCES[slug].items():
+        pool[source_id] = dict(id=source_id, title=title, url=url, publisher=publisher,
+                               published_at='2025-06-18（指定版本）' if publisher == 'MCP project' else '未标注')
+    return [
+        dict(pool[source_id], checked_at=LESSON_CHECKED, note=('首选阅读。' if i == 0 else '') + note)
+        for i, (source_id, note) in enumerate(readings.items())
+    ]
+
+
+def lesson_sections(day, parts):
+    sections = [dict(title=title, body=body) for title, body in parts]
+    section = sections[2]['title']
+    sections[-2]['body'] += (
+        f'\n\n想换题练习，可回到对话说“用第 {day} 课的知识给我一道短测”。'
+        f'中途停下也可以说“我读到第 {day} 课的《{section}》，下次从这里继续”。'
+    )
+    return sections
+
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output', type=Path, default=ROOT / 'tmp' / 'sample-courses',
                     help='Directory for fresh example course archives.')
@@ -74,10 +96,11 @@ for slug,(topic,baseline,goal,prompt,topics) in META.items():
  sections.append(dict(title='自测、调整与确认',body='每天先尝试作答，再看参考要点；答不出来时记录具体概念，不据此给自己贴能力标签。每五天用一张卡整理“已经能解释／仍不确定／需要查证”。若学习量过大，优先缩小每日范围并保留主线，不靠减小字体压缩材料。\n\n真实使用时，请确认目标、基础、周期、每天用时、执行时间、时区与输出目录。批准当前计划后才创建任务；修改已开始的课程时保留旧档案并建立新版本。到期漏跑则继续最早未交付课程，不按日期跳课。'))
  plan=illustrated(slug,root,'plan',dict(topic=topic,title=topic+'：30天学习计划',days=days,sections=sections,sources=sources))
  c.initialize(root,config,plan)
- lessons=importlib.import_module('content.'+slug.replace('-','_')).LESSONS
- for i,parts in enumerate(lessons,1):
+ course=importlib.import_module('content.'+slug.replace('-','_'))
+ for i,(parts,readings) in enumerate(zip(course.LESSONS,course.READINGS,strict=True),1):
   doc=illustrated(slug,root,f'Day{i:02d}',dict(day=i,title=topics[i-1],reading_minutes=8,practice_minutes=3,
-        sections=[dict(title=t,body=b) for t,b in parts],sources=sources))
+        sections=lesson_sections(i,parts),sources=sources))
+  doc['sources']=lesson_sources(slug,doc['sources'],readings)
   c.save(root/'data'/f'Day{i:02d}.json',doc)
  c.save(root/'intake.json',{'user_prompt':prompt,'answers':config,'approval_mode':'simulated for explicitly requested public examples','source_check_date':DATE,'search_performed':True,'verification_note':'The November 2026 figure refresh used the cited original sources. No real learner data.'})
  print(slug,[sum(len(s['body']) for s in d['sections']) for d in [plan,*[c.read(root/'data'/f'Day{i:02d}.json') for i in range(1,4)]]])

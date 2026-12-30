@@ -7,23 +7,23 @@
   },
   "key": "Day02",
   "pdf": "pdf/经济学_每日学习_Day02_价格如何协调供需.pdf",
-  "created_at": "2026-11-25",
+  "created_at": "2026-12-30",
   "files": {
-    "data/Day02.json": "0c9c68fd042da21d2229a0dacf3f619ff04e1f687b771b3ea0e638062024bfbb",
+    "data/Day02.json": "a57a6c20bc03389d4d2a09b9583221cf56ee70985222033f3654e02805741063",
     "plan.json": "90a2175b37a6f768396d6865cf7fa256f4a2cf4ab1bebde390a7a7de914a3885",
     "config.json": "ba03bf612c7c5e07d54e10d5151be46705a616359e14494b699a8a783c57c833",
-    "pdf/经济学_每日学习_Day02_价格如何协调供需.pdf": "6bf82447b64d1f3162a18c97b05a65776ea0c6522a865f83fac68889a07caaf0",
-    "sources/经济学_每日学习_Day02_价格如何协调供需.tex": "688c9e099c8de3f2892de74a48ce7b40f25b343812617ca5c21108f0a25e0432",
-    "sources/经济学_每日学习_Day02_价格如何协调供需.md": "3ce3d59f493f1e4b81e0d7e7182a7da3e3647a7d29bbbac2de1787245865521e",
+    "pdf/经济学_每日学习_Day02_价格如何协调供需.pdf": "b54c056c05c1c44e441578e7a09d61f960d00e22e5ee11da86db7044e73d983c",
+    "sources/经济学_每日学习_Day02_价格如何协调供需.tex": "c38fb9605ae4552dc9560095bc39b8553203f657f414f1702658844c4a931072",
+    "sources/经济学_每日学习_Day02_价格如何协调供需.md": "5f446592ed75a0a706e98bb02dfb6b6b428389b7bb471ed5833a537863ef8536",
     "assets/figure-87a5eb1c284d.png": "87a5eb1c284d41e1cc1e473ba053b430c587009bbcc1ca7b47ba7d920b4e7101",
-    "previews/Day02-01.png": "3b033287af9e24ca4ddd5f4dfae2ed435034a1a00b76317d1b1b42bd771eb6a7",
-    "previews/Day02-02.png": "5b92de8489a643a50bc8733118982acd8b8f3e62732cee2f168c7885c2d37b28"
+    "previews/Day02-01.png": "3a08a0508b9f5d06ea68abda112cb0d572b4d1ce5652b15c51434647cb77bbca",
+    "previews/Day02-02.png": "a28d7e7fe10dd8aa6982de653a0d8b0cd56f5c9e1d6598415ec172ada4ab3e9b"
   },
   "previews": [
     "previews/Day02-01.png",
     "previews/Day02-02.png"
   ],
-  "reviewed_at": "2026-11-25",
+  "reviewed_at": "2026-12-30",
   "report": {
     "pages": 2,
     "links": 5,
@@ -34,5 +34,5 @@
     "figure": "assets/figure-87a5eb1c284d.png"
   },
   "layout_warnings": 0,
-  "review_note": "公开演示样例：已检查逐页预览、标注图与正文指引、页码、链接和嵌入字体。"
+  "review_note": "公开演示。已检查各页、字体、链接、独立练习与核对区。图示核对要点：左图新均衡位于 50 个/日，右图位于 30 个/日，原均衡同为 40 个/日。单看涨价无法区分两种变化。"
 }

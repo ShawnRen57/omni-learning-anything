@@ -26,13 +26,13 @@
 
 [English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Português](README_pt.md) · [Русский](README_ru.md) · [العربية](README_ar.md)
 
-**[Skill-ZIP v5.0.0 herunterladen](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.0.0/omni-learning-anything-skill-v5.0.0.zip)**
+**[Skill-ZIP v5.1.0 herunterladen](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.1.0/omni-learning-anything-skill-v5.1.0.zip)**
 
 [skills.sh](https://skills.sh/shawnren57/omni-learning-anything/omni-learning-anything) · [Installationswege](../../docs/distribution-channels.md)
 
 </div>
 
-**v5.0** · Wähle aus 135 Lernquellen. Lerne eine Fremdsprache mit Erklärungen in deiner Muttersprache, Übungen und getrennten Lösungen. Zu jeder neuen Abbildung gibt es eine Frage, die den Blick auf wichtige Details lenkt. [Quellenverzeichnis](../curated-learning-resources.md) · [Sprachlernbeispiele](../../examples/languages/README.md)
+Wähle aus 135 Lernquellen. Lerne eine Fremdsprache mit Erklärungen in deiner Muttersprache, Übungen und getrennten Lösungen. Zu jeder neuen Abbildung gibt es eine Frage, die den Blick auf wichtige Details lenkt. [Quellenverzeichnis](../curated-learning-resources.md) · [Sprachlernbeispiele](../../examples/languages/README.md)
 
 **Wähle einen Universitätskurs oder bring eigene Bücher und Fachartikel mit. Lerne in deinem Tempo, mit kurzen Verständnisfragen, hilfreichen Rückmeldungen und Wiederholungen – in lokalen Dateien oder Cloud-Dokumenten.**
 
@@ -43,6 +43,7 @@ Beginne mit **„Ich möchte Harvards Positive Psychologie lernen.“** Der Agen
 | Funktion | Beschreibung |
 | --- | --- |
 | Persönlicher Lernweg | Erstellt aus einem Interesse oder Ziel einen Kurs für deinen Kenntnisstand und Zeitrahmen. |
+| [An der letzten Stelle weiterlernen](#resume-learning) | Nenne die Lektion oder den Abschnitt, bis zu dem du gekommen bist, und deine offene Frage. Auch fünf Minuten reichen zum Weiterlernen. |
 | Quellenkatalog | 67 Lernpfade und 68 weitere Quellen. Zu Kursen, Büchern, Artikeln und Vorträgen findest du das Original und Hinweise zum Zugang. |
 | Fremdsprachen für Anfänger | Lerne Wendungen für eine konkrete Situation und übe in beiden Sprachrichtungen. Für die Wiederholung erhältst du ein Arbeitsblatt und getrennte Lösungen. |
 | Chinesische Schulbücher | Durchsuche 1.949 Einträge von der Grundschule bis zur Oberstufe. Wähle Band, Kapitel, Begriff oder Formel, mit altersgerechter Erklärung und Originalabbildung. |
@@ -58,7 +59,7 @@ Beginne mit **„Ich möchte Harvards Positive Psychologie lernen.“** Der Agen
 | Lernverlauf und Wiederholung | Wiederhole innerhalb deines Zeitbudgets, frage nach einer Übersicht und exportiere oder lösche Antworten. |
 | Plananpassung | Prüfe Änderungen auf Grundlage deiner Ziele oder Antworten vor einer neuen Kursversion. |
 | Anki | Exportiere Wiederholungsfragen als CSV für Anki. |
-| Fortsetzen und planen | Setze bei der nächsten Lektion fort. Geplante Zustellung nutzt Funktionen des Agenten. |
+| Lektionen erhalten | Fordere die nächste ausstehende Lektion an. Unterstützt dein Agent die geplante Zustellung, kannst du sie pausieren und fortsetzen. |
 | Installation und Updates | Installiere den Skill in kompatiblen Agenten und überprüfe die Erkennung. Kurse liegen in einem eigenen Ordner. |
 
 <a id="examples"></a>
@@ -84,6 +85,7 @@ Beginne mit **„Ich möchte Harvards Positive Psychologie lernen.“** Der Agen
 
 | Version | Nutzen beim Lernen |
 | --- | --- |
+| **[v5.1.0](#resume-learning)** | Lerne an der gespeicherten Stelle weiter. Neue Lektionen nennen ein konkretes Lernziel, empfehlen passende Textstellen und trennen Aufgaben von Lösungen. Auf Wunsch kannst du dich kurz testen lassen. |
 | **v5.0.0** | Sprachkurse mit Erklärungen in deiner Muttersprache, Schaubilder mit Leitfragen und Quellen sowie ein Katalog mit 135 Einträgen. |
 | **v4.0–4.2** | Suche Schulbücher nach Jahr oder neuester Ausgabe, arbeite mit den Originalabbildungen und erprobe das Gelernte in neuen Situationen. |
 | **v3.0.0** | Universitären Lernpfad wählen, Quellenausgabe prüfen und echte mehrsprachige Dokumente ansehen. |
@@ -188,7 +190,15 @@ Speichere als Offline-HTML und zeige mir zuerst den Plan.
 
 Oder: „Bearbeite mit mir die ersten zwei Kapitel meines EPUB in 15-Minuten-Einheiten“ oder „Erkläre mir Finanzinstitutionen anhand von Yale Financial Markets 2011“.
 
-Prüfe und bestätige den Plan und fordere die erste Lektion an. Zum Fortsetzen: „Mach bei der frühesten noch nicht gelieferten Lektion weiter.“ Pausen sind möglich. Zeitpläne erfordern einen geeigneten Host und vereinbarte Uhrzeit samt Zeitzone. Dann beginnt die Erstellung; die Lieferung folgt nach Recherche und Prüfung.
+Bestätige den Plan und fordere die erste Lektion an. Wenn dein Agent Zeitpläne unterstützt, vereinbare Uhrzeit und Zeitzone. Zur vereinbarten Zeit beginnt die Vorbereitung. Nach Recherche und Prüfung erhältst du die Lektion.
+
+<a id="resume-learning"></a>
+## An der letzten Stelle weiterlernen
+
+- **Vor der Pause** „Ich bin beim Schaubild in Lektion 2. Warum der Pfeil zurückführt, ist mir noch unklar. Merke dir diese Stelle.“
+- **Beim nächsten Mal** „Ich habe fünf Minuten. Lass uns da weitermachen, wo ich aufgehört habe.“
+
+Auch in einem neuen Chat kann dein Agent mit Zugriff auf denselben Kursordner die ursprüngliche Lektion öffnen und einen Schritt vorschlagen, der in deine Zeit passt. Du kannst die Markierung ändern oder sie zusammen mit den offenen Fragen löschen. Tägliche Rückmeldungen sind freiwillig. Die Zustellung läuft nach ihrem eigenen Zeitplan.
 
 ## Verständnisfragen, Rückmeldungen und Wiederholung
 

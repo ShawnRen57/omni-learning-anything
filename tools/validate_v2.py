@@ -53,6 +53,12 @@ with tempfile.TemporaryDirectory(prefix='omni-v2-install-') as temp:
             assert (skill / 'references' / (name + '.md')).is_file(), name
         for command in ('figure-build', 'language', 'language-audio'):
             subprocess.run([sys.executable, str(cli), command, '--help'], check=True, capture_output=True)
+    if tuple(map(int, version.split('.'))) >= (5, 1, 0):
+        for name in ('omni_position.py', 'omni_lesson_check.py'):
+            assert (skill / 'scripts' / name).is_file(), name
+        for command in (['lesson-check'], ['study', 'continue'], ['study', 'mark'],
+                        ['study', 'resolve'], ['study', 'clear-position']):
+            subprocess.run([sys.executable, str(cli), *command, '--help'], check=True, capture_output=True)
     checksum = hashlib.sha256(archive.read_bytes()).hexdigest()
     assert checksum in (archive.parent/'SHA256SUMS').read_text()
     print(f'v{version} ZIP extraction, runtime checks, CLI and SHA256 verification passed')

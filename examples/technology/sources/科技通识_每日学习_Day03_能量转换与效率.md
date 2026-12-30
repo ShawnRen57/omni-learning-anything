@@ -1,6 +1,6 @@
 # 能量转换与效率
 
-2026-11-25 | Day03/30 | 阅读 8 分钟 + 练习 3 分钟
+2026-12-30 | Day03/30 | 阅读 8 分钟 + 练习 3 分钟
 
 ## 今日导航
 
@@ -14,7 +14,7 @@
 
 ![同一刻度下的三种照明用电量](../assets/figure-107db0930f98.png)
 
-同一刻度下的三种照明用电量 哪一种 20 W 的用法比 10 W × 5 h 更省电？ 末行的 20 W × 1 h 是 0\.02 kWh，短于首行的 0\.05 kWh；前两行开灯时长相同，20 W 的用电量则是两倍。 \[S6\]
+同一刻度下的三种照明用电量 哪一种 20 W 的用法比 10 W × 5 h 更省电？ 末行的 20 W × 1 h 是 0\.02 kWh，少于首行的 0\.05 kWh。前两行开灯时长相同，20 W 灯的用电量是 10 W 灯的两倍。 \[S6\]
 
 原创计算图；按 EIA 的瓦时定义，用正文中的设定计算。
 
@@ -32,26 +32,28 @@
 
 若20 W的灯只开1小时，它的总用电反而低于10 W灯开5小时。可见比较设备与比较实际账单需要不同条件。太阳能系统还要看日照、负载时段和储能损耗；只看电池板峰值功率不能直接推出每天发多少电。
 
-## 三分钟练习与自查
+## 三分钟练习 · 比较两台设备的周耗电
 
-一台假想设备稳定功率为50 W，每天运行2小时。估算七天用电，再指出两个现实中可能让估算偏离的原因。
-
-参考：50×2×7=700 Wh，即0.7 kWh。原因可以是功率随负载变化、实际运行时长不同、另有待机消耗。请检查单位有没有跟着换算：1000 Wh才是1 kWh。若你写了电费，还必须说明电价；本题没有给电价，因此无需猜测。
+甲设备功率为 50 W，每天开 2 小时。乙设备为 40 W，每天开 3 小时。假设功率稳定，关机后不耗电。哪台一周用电更少？能直接断定它效率更高吗？
 
 ## 复盘与下一步
 
 能量看总量，功率看速度，效率看指定任务下的有用输出比例。把这些量放回系统，才能理解技术改善究竟发生在哪里。明天转向材料：为什么同样的设计换一种材料，性能、制造成本和使用寿命都会变化？
 
+想换题练习，可回到对话说“用第 3 课的知识给我一道短测”。中途停下也可以说“我读到第 3 课的《三个容易混淆的量》，下次从这里继续”。
+
+## 作答后再核对
+
+甲每周用电 50 × 2 × 7 = 700 Wh，即 0.70 kWh。乙为 840 Wh，即 0.84 kWh。甲每周少用 0.14 kWh。比较效率还要知道两台设备完成了多少有用工作。
+
 ## 扩展学习（选读）
 
-- [S1] [Physics: Definitions and Applications](https://openstax.org/books/physics/pages/1-1-physics-definitions-and-applications): 从物理学与技术的关系入手，区分解释自然和解决实际问题。; OpenStax | 发布: 未标注 | 核验: 2026-11-25
+- [S6] [Measuring electricity](https://www.eia.gov/energyexplained/electricity/measuring-electricity.php): 首选阅读。看瓦与瓦时的区分，先估计一盏灯亮五小时的用电量。; U.S. Energy Information Administration | 发布: 未标注 | 核验: 2026-12-30
 
-- [S2] [The Electromagnetic Spectrum](https://science.nasa.gov/ems/): 查看波谱教学材料，理解通信与成像共享的物理基础。; NASA | 发布: 未标注 | 核验: 2026-11-25
+- [S3] [Electricity 101](https://www.energy.gov/oe/electricity-101): 找出发电、输电、配电三个环节，标出用电设备的位置。; 美国能源部 | 发布: 未标注 | 核验: 2026-12-30
 
-- [S3] [Electricity 101](https://www.energy.gov/oe/electricity-101): 只读发电、输电、配电与 kWh 的基础解释；历史统计不作当前数据。; 美国能源部 | 发布: 未标注 | 核验: 2026-11-25
+- [S11] [Work, Power, and the Work–Energy Theorem](https://openstax.org/books/physics/pages/9-1-work-power-and-the-work-energy-theorem): 看功率定义，检查为什么瓦数还要乘使用时间。; OpenStax | 发布: 未标注 | 核验: 2026-12-30
 
-- [S4] [AI measurement and evaluation](https://www.nist.gov/ai-measurement-and-evaluation): 观察准确性之外的可靠性与可解释性维度，为后续技术评估做准备。; NIST | 发布: 未标注 | 核验: 2026-11-25
+- [S9] [Forms of energy](https://www.eia.gov/energyexplained/what-is-energy/forms-of-energy.php): 沿太阳能照明的路径写下能量形式怎样变化。; EIA | 发布: 未标注 | 核验: 2026-12-30
 
-- [S5] [The Silicon Engine](https://www.computerhistory.org/siliconengine/): 沿晶体管与集成电路历史观察技术如何通过多项改进进入系统。; Computer History Museum | 发布: 未标注 | 核验: 2026-11-25
-
-- [S6] [Measuring electricity](https://www.eia.gov/energyexplained/electricity/measuring-electricity.php): 参见 Electricity use over time is measured in Watthours 的功率、时长与用电量换算。; U.S. Energy Information Administration | 发布: 未标注 | 核验: 2026-11-25
+- [S10] [Laws of energy](https://www.eia.gov/energyexplained/what-is-energy/laws-of-energy.php): 读能量守恒的解释，说明灯具发热为何仍算能量的一部分。; EIA | 发布: 未标注 | 核验: 2026-12-30

@@ -7,23 +7,23 @@
   },
   "key": "Day03",
   "pdf": "pdf/Agent产品设计_每日学习_Day03_工具权限与用户确认.pdf",
-  "created_at": "2026-11-25",
+  "created_at": "2026-12-30",
   "files": {
-    "data/Day03.json": "d0c40aa021d3e4101a47f6f6fcd36bd5ad268ea2912ea5e2e90bbd457f582e5c",
+    "data/Day03.json": "0bd88511c61570744a0b3ddbffc2748934a0e7d238dd19e1398fc566dd37ff0c",
     "plan.json": "24f8d6ec46b44551c77e75eea00e4ea330d0163433dcd2efa81516735a66a838",
     "config.json": "3b32a6ac165206408943e2ac6cea6a60f71fc737f62a22f87354be4bb3a7ab85",
-    "pdf/Agent产品设计_每日学习_Day03_工具权限与用户确认.pdf": "14fa920bf76eea8508a59d7228fc26d50b2de8f8e8f16aecb33c230f4fdf419d",
-    "sources/Agent产品设计_每日学习_Day03_工具权限与用户确认.tex": "6c558879b1f3beedb8bb02ce03ecc4f186f3ea1c0d181b8ab2313448cd698708",
-    "sources/Agent产品设计_每日学习_Day03_工具权限与用户确认.md": "87f6b8c417bcfb0c1160ffa6e0cd9ebc72984c588fcbb0240b7f72d0a177878e",
+    "pdf/Agent产品设计_每日学习_Day03_工具权限与用户确认.pdf": "655dbdc8d00112fb8a2c5709b2f1b5f6ce6fb882bb380c273f3a641b20efd292",
+    "sources/Agent产品设计_每日学习_Day03_工具权限与用户确认.tex": "bff8551753317eef9a71e319e1baf7497d54d98428106f6d96c786385db99cca",
+    "sources/Agent产品设计_每日学习_Day03_工具权限与用户确认.md": "c8e222645621199eb81b26782c854fdc2775a9c6455e298fd9a8438cc2175104",
     "assets/figure-f93d16d2db39.png": "f93d16d2db39dd17b82636d9a59f2f46f851ee8069d71da7314fe0d92c44aa97",
-    "previews/Day03-01.png": "788d59591d43fde54360d38a17599b692f1d612f427ad826f0d18f695678473b",
-    "previews/Day03-02.png": "3f9545bb13a57b44a50bfdbf887985d5421369c778a44157767b63e03c17f9fe"
+    "previews/Day03-01.png": "b667909cf04740daa9e9b097410f13caf4fa2438da85619568f33b2284e0b419",
+    "previews/Day03-02.png": "8359c7bb7d3984f96379b67d05807c87936fdf676a994881c91663bf44bfdcf0"
   },
   "previews": [
     "previews/Day03-01.png",
     "previews/Day03-02.png"
   ],
-  "reviewed_at": "2026-11-25",
+  "reviewed_at": "2026-12-30",
   "report": {
     "pages": 2,
     "links": 5,
@@ -34,5 +34,5 @@
     "figure": "assets/figure-f93d16d2db39.png"
   },
   "layout_warnings": 0,
-  "review_note": "公开演示样例：已检查逐页预览、标注图与正文指引、页码、链接和嵌入字体。"
+  "review_note": "公开演示。已检查各页、字体、链接、独立练习与核对区。图示核对要点：左侧变价箭头返回确认环节；右侧超时箭头通往查询原订单状态，直接再次付款不在恢复路径内。"
 }

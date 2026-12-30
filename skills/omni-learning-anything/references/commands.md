@@ -31,7 +31,7 @@ Set `config.language_course` to the teaching language, target language, baseline
 4. Inspect the entire rendered output; `OMNI review --key plan --note "Actual text/image/link/layout observations"` is an agent attestation, not automatic visual inspection.
 5. `OMNI publish --key plan`: direct adapters publish/read back, local modes verify files, host/import modes prepare a bound receipt. Use actual host tools and `receipt-record` for the latter. Show the verified plan/link and schedule summary, then obtain explicit learner approval.
 6. `OMNI approve`; create/verify the actual host schedule and `OMNI schedule-record --host HOST --job-id ACTUAL_ID`. Sample projects cannot schedule. These scripts never create host tasks themselves.
-7. `OMNI next` selects the earliest undelivered lesson or paused/complete/daily-limit state. Read the action. For generation author JSON, `render --input /course/data/Day01.json --key Day01`, inspect, and `review`.
+7. `OMNI next` selects the earliest undelivered lesson or paused/complete/daily-limit state. For generation, write the draft, run `OMNI lesson-check --input /course/data/Day01.json`, and apply the [editorial checks](content.md#before-rendering-a-lesson). The report flags identical section bodies, reused images, sources and repeated reading notes across the last two lessons. It makes no changes. Then `render --input /course/data/Day01.json --key Day01`, inspect, and `review`.
 8. `OMNI publish --key Day01`; inspect `delivery-status --key Day01`. Resume pending tasks; uncertain writes need inspection and `reconcile`, not new creation. Host/UI imports need `receipt-record --key Day01 --receipt /private/actual-receipt.json` after readback.
 9. Send the verified document/file with lesson summary. `OMNI delivered --day 1` is accepted only after primary receipt verification in new courses. Legacy PDF courses retain host confirmation; reconcile turn-end final delivery on the next run. The command records course delivery, not learner mastery.
 10. `OMNI pause` / `resume`; update and verify the host job too. On completion stop/pause the job, preserve the archive and do not generate Day N+1.
@@ -57,6 +57,10 @@ HTML: select `delivery: {"platform":"html","mode":"local"}` for a standalone off
 ## Own materials
 
 Optional hash-bound config `materials={policy,selections}` uses strict/supplemented/open source policy and actual helper-returned selections. Import can precede initialization; never retarget approved courses. `materials import/list/inspect/select/search/cite` operate private versioned snapshots; see [materials](materials.md) and [schema](materials-schema.md). Local citations may omit URL and must show an actual original locator. The legacy five-web-link contract is unchanged when material mode is absent.
+
+## Reading position
+
+Use `OMNI study continue [--minutes N] [--day N]` for a learner returning to a course. `study mark` saves a reported position or correction, `study resolve` closes an open question and `study clear-position --confirm` removes the position and questions. See [examples and field meanings](study.md#resume-learning). These actions operate independently of delivery, quiz grading and scheduling.
 
 ## Review and future course revisions
 

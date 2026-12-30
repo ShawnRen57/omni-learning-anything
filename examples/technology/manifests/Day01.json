@@ -7,26 +7,26 @@
   },
   "key": "Day01",
   "pdf": "pdf/科技通识_每日学习_Day01_从手机看技术系统.pdf",
-  "created_at": "2026-11-25",
+  "created_at": "2026-12-30",
   "files": {
-    "data/Day01.json": "20c23e4a97f78228c300fcf48f32f0b11224738a58bbb9ad9e37924743aa0776",
+    "data/Day01.json": "82241a87312ba8d64c30c6343c409fac356a7c892cefc0a97b806ecd0a70e3a0",
     "plan.json": "9b7f5612c15b6b2588eb91e8a18665ac54a7118ef5c6ca81e8b09c4443d93abc",
     "config.json": "361fce33b644b4458fd50004eb8c30e46883585e37f8fa618a736c9af3151bff",
-    "pdf/科技通识_每日学习_Day01_从手机看技术系统.pdf": "80585c9c69fef1e640690f28d2142fd8dc2df450e5410221d600f3147774afbe",
-    "sources/科技通识_每日学习_Day01_从手机看技术系统.tex": "9a962f41dab5f7f202b197c8f52fb2460b3c1045af638ac5e273eb72b5dd92b9",
-    "sources/科技通识_每日学习_Day01_从手机看技术系统.md": "a5772f3ca1d246e39fb5e6bd57d5cf86ce66e06a5f4bab895a8f38a44269c835",
+    "pdf/科技通识_每日学习_Day01_从手机看技术系统.pdf": "eeb76e4d87545de4b855d44a3fd27b2fbc5bfa8143e1d070c1444a4bbe2fe6db",
+    "sources/科技通识_每日学习_Day01_从手机看技术系统.tex": "28c4055145076befbcf5a6e0053238ff99bde7aa18bed4a6af2090b2ceba456a",
+    "sources/科技通识_每日学习_Day01_从手机看技术系统.md": "71b0ff465f07af15dd1850a19e02e51138ff639a0f859a55f4c1c9214120a985",
     "assets/figure-4df10b299a46.png": "4df10b299a46e975c4ab65298926e11665d06cdd88be1c4c766ddf20ec916fa4",
-    "previews/Day01-01.png": "f7669be5f4d7359a04b6648e6217af77b533bbd24df38bffb696fd30c29dff36",
-    "previews/Day01-02.png": "830e969bf838059646bf75345e8e449eddb0def43a018316b3ad0ec341b29207"
+    "previews/Day01-01.png": "e6c661864babd3051a2e4fc4b3528b0ad6ee11b1baa4f0b371c5a262d87e285a",
+    "previews/Day01-02.png": "5dc055b5f7ba96a141cc224c75ed86a431c174fc8b45c7437fe3d19e2e52faac"
   },
   "previews": [
     "previews/Day01-01.png",
     "previews/Day01-02.png"
   ],
-  "reviewed_at": "2026-11-25",
+  "reviewed_at": "2026-12-30",
   "report": {
     "pages": 2,
-    "links": 6,
+    "links": 5,
     "fonts": [
       "/BZQVEC+TimesNewRomanPSMT",
       "/UFCFFT+FandolFang-Regular-Identity-H"
@@ -34,5 +34,5 @@
     "figure": "assets/figure-4df10b299a46.png"
   },
   "layout_warnings": 0,
-  "review_note": "公开演示样例：已检查逐页预览、标注图与正文指引、页码、链接和嵌入字体。"
+  "review_note": "公开演示。已检查各页、字体、链接、独立练习与核对区。图示核对要点：左框内识别完成之后，浏览器仍需向右发请求，并收到向左返回的响应。显示网址无法证明这两步都已完成。"
 }

@@ -190,6 +190,7 @@ def start(root,item_id,request_id,consent):
 
 
 def report(root, *, days=7, now=None):
+    from omni_position import recap
     root=Path(root).resolve();require(type(days) is int and 1<=days<=366, 'Recap days must be 1–366.')
     local=clock(root,now);since=local.date()-timedelta(days=days-1);items=derived(root,now); observed=[];active=set()
     for item in items:
@@ -202,6 +203,7 @@ def report(root, *, days=7, now=None):
         'answered_questions':len(observed),'independent_correct':sum(o['judgment']=='independent' for o in observed),
         'assisted':sum(o['judgment']=='assisted' for o in observed), 'pending_feedback':sum(o['judgment']=='pending_feedback' for o in observed),
         'delivered_lessons':len(state['lessons']), 'delivery_scope':'all_time',
+        'reported_reading_position':recap(root),
         'items':[public(x) for x in items], 'items_scope':'all_time', 'note':'On-demand recap only. Counts are recorded question attempts, not mastery; delivered lessons are not evidence of study. No automatic weekly task.'}
 
 

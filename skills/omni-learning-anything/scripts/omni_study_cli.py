@@ -5,6 +5,20 @@ import omni_core as c
 
 def configure(sub):
     p=sub.add_parser('study');actions=p.add_subparsers(dest='study_action',required=True)
+    resume = actions.add_parser('continue', help='Read the saved learning position or preview a delivered day')
+    resume.add_argument('--day', type=int)
+    resume.add_argument('--minutes', type=int)
+    mark = actions.add_parser('mark', help='Save the position the learner explicitly reported')
+    mark.add_argument('--revision', required=True, help='Revision returned by study continue')
+    mark.add_argument('--day', type=int, required=True)
+    mark.add_argument('--section', type=int, help='One-based section to reopen')
+    mark.add_argument('--finished', action='store_true', help='The learner reports finishing this lesson')
+    mark.add_argument('--question', help='Short unresolved question about this lesson or section')
+    resolve = actions.add_parser('resolve', help='Remove one question the learner has closed')
+    resolve.add_argument('--revision', required=True)
+    resolve.add_argument('--id', required=True)
+    clear = actions.add_parser('clear-position', help='Clear only the position and its open questions')
+    clear.add_argument('--confirm', action='store_true')
     p=actions.add_parser('plan');p.add_argument('--mode',choices=['balanced','new_first','review_only'],default='balanced');p.add_argument('--minutes',type=int)
     actions.add_parser('profile')
     p=actions.add_parser('report');p.add_argument('--days',type=int,default=7)
@@ -22,6 +36,16 @@ def configure(sub):
 def execute(root,args):
     import omni_study as s
     a=args.study_action
+    if a in ('continue', 'mark', 'resolve', 'clear-position'):
+        import omni_position as position
+        if a == 'continue':
+            return position.resume(root, day=args.day, minutes=args.minutes)
+        if a == 'mark':
+            return position.mark(root, args.revision, args.day, section=args.section,
+                                 finished=args.finished, question=args.question)
+        if a == 'resolve':
+            return position.resolve(root, args.revision, args.id)
+        return position.clear(root, confirm=args.confirm)
     if a=='plan':return s.plan(root,mode=args.mode,minutes=args.minutes)
     if a=='profile':return s.profile(root)
     if a=='report':return s.report(root,days=args.days)

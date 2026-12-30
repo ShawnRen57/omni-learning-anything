@@ -4,18 +4,18 @@
   "approved_plan": "0700fe4c2bcf3df68d5c3e6d9cc09dc63ba11366fba76f58c3aa1ba295bf80ae",
   "lessons": {
     "1": {
-      "delivered_at": "2026-11-25",
-      "manifest_hash": "95d6797537db7f110d5769c743711bacb62eabb1f13c2b8dede6bd9e6828d873",
+      "delivered_at": "2026-12-30",
+      "manifest_hash": "66f3b9cd81f77ce1aa2e5daa34a41274035ca15266dc43c704735c0255bf09fd",
       "pdf": "pdf/西方建筑史_每日学习_Day01_建筑如何被阅读.pdf"
     },
     "2": {
-      "delivered_at": "2026-11-25",
-      "manifest_hash": "e118b73bb27a65031316237e64c24216da6354e3117a52a1c4f15e685c6ec476",
+      "delivered_at": "2026-12-30",
+      "manifest_hash": "229f1341f07baa9ea79d2be975283952972c77794ebee38aa129c822b57a7c08",
       "pdf": "pdf/西方建筑史_每日学习_Day02_希腊柱式与梁柱体系.pdf"
     },
     "3": {
-      "delivered_at": "2026-11-25",
-      "manifest_hash": "d8589c5bdf770e15a6ceb7b4f1a2714143e2e0905d4c0ed0717dd91f08c250da",
+      "delivered_at": "2026-12-30",
+      "manifest_hash": "a0eb97f61cebc71572582a216cb5bdec9f25592a7c6a8cae26552be01e997307",
       "pdf": "pdf/西方建筑史_每日学习_Day03_罗马拱券与公共空间.pdf"
     }
   },

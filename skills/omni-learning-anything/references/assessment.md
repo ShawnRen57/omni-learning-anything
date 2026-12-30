@@ -6,7 +6,7 @@ Read when preparing a lesson's short check or when the learner asks to be tested
 
 During lesson authoring reserve about 2–5 minutes of the existing practice allowance for 1–3 questions. Prefer a selection, a brief explanation or a short exchange. **Default assessments must not demand long writing, device operation, actual code authoring, experiments or projects.** A programming course alone does not authorize heavy work: supply a small code snippet and ask the learner to select/explain its behavior. Only an actual explicit request for practice-dependent learning/training permits heavy actions; retain that request in `practice_request`, accurately declare actions and still disclose the time required. Never manufacture consent or mislabel a heavy prompt as `brief_text`.
 
-Match the actual lesson outcome, learner level, and time. Write in the agreed course language. Before rendering add a brief localized invitation to return and ask for a check. Keep private answers and rubrics out of exported documents and cards.
+Match the actual lesson outcome, learner level, and time. Write in the agreed course language. Before rendering, include a short invitation naming this lesson and an action the learner can ask to try. Follow the [draft checks](content.md#before-rendering-a-lesson) for the public self-check. If a worked example or printed solution reveals the response to a proposed private question, use another suitable application or diagnosis within the same evidence. Keep private answers and rubrics out of exported documents and cards.
 
 ## Choose and verify each question
 

@@ -4,18 +4,18 @@
   "approved_plan": "90a2175b37a6f768396d6865cf7fa256f4a2cf4ab1bebde390a7a7de914a3885",
   "lessons": {
     "1": {
-      "delivered_at": "2026-11-25",
-      "manifest_hash": "a2a7c809edbd3090e027e125aefdb7b4f4e9fe1f70cb95eb52daad60b4979375",
+      "delivered_at": "2026-12-30",
+      "manifest_hash": "50abe35d98a984ad0073c778f4cc99e8fc01438359445222c8fe153da929c5b1",
       "pdf": "pdf/经济学_每日学习_Day01_稀缺与机会成本.pdf"
     },
     "2": {
-      "delivered_at": "2026-11-25",
-      "manifest_hash": "88e7fbb32ea80cecba7b0562207943a1a6b72dabb705f3642a02bdc650079956",
+      "delivered_at": "2026-12-30",
+      "manifest_hash": "4aea583ce5ad084d43bad98fb35b9718eb9751640be3206ac1360a734f197a18",
       "pdf": "pdf/经济学_每日学习_Day02_价格如何协调供需.pdf"
     },
     "3": {
-      "delivered_at": "2026-11-25",
-      "manifest_hash": "42c14a434608ce0d934d574477615ef245afb89ee27394e84b0ca5c4b444015d",
+      "delivered_at": "2026-12-30",
+      "manifest_hash": "0881bec6267d635fc3cce7fbd8427972e1ba2e7654c4211b8c19feacaeb48387",
       "pdf": "pdf/经济学_每日学习_Day03_边际思维与沉没成本.pdf"
     }
   },
