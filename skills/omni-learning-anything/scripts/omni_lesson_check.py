@@ -4,6 +4,31 @@ from pathlib import Path
 import omni_core as core
 from omni_document import prepare
 from omni_http import document_data
+from omni_quiz_schema import require, stem
+
+
+def practice_flow(data):
+    """Check the order and independence of an explicitly marked worked example and task."""
+    if 'practice_flow' not in data:
+        return None
+    flow = data['practice_flow']
+    keys = ('example', 'task', 'solution')
+    require(isinstance(flow, dict) and set(flow) == set(keys)
+            and all(type(flow[k]) is int for k in keys) and data.get('practice_minutes', 0) > 0,
+            'Mark example, task and solution by section number in a lesson with practice time.')
+    example, task, solution = (flow[k] for k in keys)
+    require(1 <= example < task < solution <= len(data['sections']),
+            'Show a worked example, then a separate task, then a later solution.')
+    bodies = [stem(data['sections'][flow[k] - 1]['body']) for k in keys]
+    require(all(bodies) and len(set(bodies)) == 3, 'Give the learner a distinct example, task and explanation.')
+    require(len(bodies[2]) < 12 or bodies[2] not in bodies[1],
+            'Keep the model solution out of the practice prompt.')
+    return flow
+
+
+def _phrases(value):
+    body = stem(value)
+    return {body[i:i+6] for i in range(len(body)-5)} if len(body) >= 45 else set()
 
 
 def _source_key(source):
@@ -25,6 +50,13 @@ def _compare(root, key, draft, figure_hash):
         return None
     previous = document_data(root, {**manifest, 'key': key})
     bodies = {_normalized(section['body']) for section in previous['sections']}
+    earlier = [_phrases(section['body']) for section in previous['sections']]
+    similar = []
+    for number, section in enumerate(draft['sections'], 1):
+        current = _phrases(section['body'])
+        if current and _normalized(section['body']) not in bodies:
+            if any(len(current & old) >= 0.75 * max(len(current), len(old)) for old in earlier):
+                similar.append(number)
     notes = {}
     for source in previous['sources']:
         notes.setdefault(_source_key(source), set()).add(_normalized(source['note']))
@@ -49,6 +81,7 @@ def _compare(root, key, draft, figure_hash):
             if _normalized(section['body']) in bodies
         ],
         'reused_sources': reused,
+        'similar_sections': similar,
         'unchanged_source_notes': unchanged,
         'reused_figure': previous_hash == figure_hash if previous_hash else None,
     }
@@ -75,6 +108,8 @@ def analyze(root, draft, plan):
             comparisons.append(comparison)
     if any(item['repeated_sections'] or item['reused_figure'] for item in comparisons):
         review.append('Keep intentional recall. Replace repeated explanation or identify a new visible comparison.')
+    if any(item['similar_sections'] for item in comparisons):
+        review.append('Check whether changing a name or a number still leaves the same decision. Vary a decisive condition.')
     if any(item['unchanged_source_notes'] for item in comparisons):
         review.append('Check repeated notes for a specific passage or task. Preserve required source locators.')
     return {
@@ -82,6 +117,7 @@ def analyze(root, draft, plan):
         'topic': target['topic'],
         'planned_outcome': target.get('can_do') or target.get('objective'),
         'practice_minutes': draft['practice_minutes'],
+        'practice_flow': practice_flow(draft),
         'comparisons': comparisons,
         'author_review': review,
     }

@@ -145,3 +145,45 @@ class LessonCheckTests(unittest.TestCase):
             check(self.root, self.root.parent / 'missing.json')
         with self.assertRaisesRegex(ValueError, 'daily lesson'):
             check(self.root, self.root / 'plan.json')
+
+    def test_similar_passages_flag_cosmetic_edits_without_copying_private_text(self):
+        self.approve()
+        first, second = self.draft(1), self.draft(2)
+        first['sections'][0]['body'] = 'Check whether the passenger requested an actual ticket or just a quotation. Inspect the booking record and give the key reason for your choice. [S1]'
+        second['sections'][0]['body'] = first['sections'][0]['body'].replace('passenger', 'traveler')
+        self.save_lesson(first, deliver=True)
+        report = check(self.root, self.save_lesson(second))
+        self.assertEqual(report['comparisons'][0]['similar_sections'], [1])
+        self.assertEqual(report['comparisons'][0]['repeated_sections'], [])
+        self.assertNotIn('quotation', json.dumps(report))
+
+    def test_offline_html_zoom_and_optional_solution(self):
+        self.approve()
+        lesson = self.draft(1)
+        lesson['sections'].extend([{'title': '试一试', 'body': '先做题'},
+                                   {'title': '核对', 'body': '解题依据'}])
+        lesson['practice_flow'] = {'example':1, 'task':2, 'solution':3}
+        manifest = document.render(self.root, self.save_lesson(lesson), 'Day01', ['html'])
+        html = (self.root / manifest['artifact']).read_text()
+        self.assertIn('<details><summary>核对</summary><p>解题依据</p></details>', html)
+        self.assertLess(html.index('先做题'), html.index('<details>'))
+        self.assertIn('aria-label="放大或还原图片"', html)
+        self.assertIn('input:checked+label img', html)
+        self.assertNotIn('<script', html)
+
+    def test_public_practice_order_and_answer_leak(self):
+        self.approve()
+        lesson = self.draft(1)
+        lesson['sections'].extend([{'title':'试一试', 'body':'把结论换掉，引用仍然成立吗？'},
+                                   {'title':'核对', 'body':'须回到原文重新判断证据能否支持新结论。'}])
+        flow = {'example':1, 'task':2, 'solution':3}
+        lesson['practice_flow'] = flow
+        self.assertEqual(check(self.root, self.save_lesson(lesson))['practice_flow'], flow)
+        for edit in ({'task':1}, {'task':True}, {'solution':4}, {'example':0}):
+            lesson['practice_flow'] = dict(flow, **edit)
+            with self.assertRaises(ValueError):
+                check(self.root, self.save_lesson(lesson))
+        lesson['practice_flow'] = flow
+        lesson['sections'][1]['body'] += lesson['sections'][2]['body']
+        with self.assertRaisesRegex(ValueError, 'solution'):
+            check(self.root, self.save_lesson(lesson))

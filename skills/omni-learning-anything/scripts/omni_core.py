@@ -40,6 +40,12 @@ def validate_plan(plan):
     days=plan.get('days',[])
     if not plan.get('topic') or not days or [d.get('day') for d in days]!=list(range(1,len(days)+1)) or any(not d.get('topic') for d in days):
         raise ValueError('Plan needs a topic and consecutive days starting at 1.')
+    for day in days:
+        if 'concept_ids' in day:
+            from omni_quiz_schema import identifier, require
+            ids = day['concept_ids']
+            require(isinstance(ids, list) and all(not identifier(i).startswith('r_') for i in ids)
+                    and len(set(ids)) == len(ids), 'Use distinct course concept IDs in a list.')
 
 
 def validate_config(config):

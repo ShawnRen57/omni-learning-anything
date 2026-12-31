@@ -26,7 +26,7 @@
 
 [English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Português](README_pt.md) · [Русский](README_ru.md) · [العربية](README_ar.md)
 
-**[Skill-ZIP v5.1.0 herunterladen](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.1.0/omni-learning-anything-skill-v5.1.0.zip)**
+**[Skill-ZIP v5.2.0 herunterladen](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.2.0/omni-learning-anything-skill-v5.2.0.zip)**
 
 [skills.sh](https://skills.sh/shawnren57/omni-learning-anything/omni-learning-anything) · [Installationswege](../../docs/distribution-channels.md)
 
@@ -44,6 +44,7 @@ Beginne mit **„Ich möchte Harvards Positive Psychologie lernen.“** Der Agen
 | --- | --- |
 | Persönlicher Lernweg | Erstellt aus einem Interesse oder Ziel einen Kurs für deinen Kenntnisstand und Zeitrahmen. |
 | [An der letzten Stelle weiterlernen](#resume-learning) | Nenne die Lektion oder den Abschnitt, bis zu dem du gekommen bist, und deine offene Frage. Auch fünf Minuten reichen zum Weiterlernen. |
+| [Lektionen, die sich an deinen Antworten orientieren](#adaptive-learning) | Vergleiche deine Antworten auf verschiedene Fragen zum selben Thema. Probiere ein neues Beispiel aus oder löse die ursprüngliche Aufgabe noch einmal. |
 | Quellenkatalog | 67 Lernpfade und 68 weitere Quellen. Zu Kursen, Büchern, Artikeln und Vorträgen findest du das Original und Hinweise zum Zugang. |
 | Fremdsprachen für Anfänger | Lerne Wendungen für eine konkrete Situation und übe in beiden Sprachrichtungen. Für die Wiederholung erhältst du ein Arbeitsblatt und getrennte Lösungen. |
 | Chinesische Schulbücher | Durchsuche 1.949 Einträge von der Grundschule bis zur Oberstufe. Wähle Band, Kapitel, Begriff oder Formel, mit altersgerechter Erklärung und Originalabbildung. |
@@ -74,6 +75,7 @@ Beginne mit **„Ich möchte Harvards Positive Psychologie lernen.“** Der Agen
 
 | Lernbereich | Materialien zum Ausprobieren |
 | --- | --- |
+| Ein Prinzip in drei Situationen | [Probiere die Aufgaben zu Flug, Hotel und Reisekosten aus (auf Chinesisch und Englisch).](../../examples/adaptive-learning/README.md#english) |
 | Fremdsprachen | [Japanisch mit chinesischen Erklärungen, Dreitagesplan](../../examples/languages/zh-ja/plan.md) · [Abschließende Gesprächsaufgabe](../../examples/languages/zh-ja/day03-task.md) · [Erste Deutschlektion mit englischen Erklärungen](../../examples/languages/en-de/day01.md) · [Arbeitsblatt](../../examples/languages/en-de/worksheet.md) |
 | Schule und Hochschule | [Fünf Schulbuchlektionen auf Chinesisch](../../examples/textbooks/README.md) · [Sechs Hochschulkursbeispiele in mehreren Sprachen](../../examples/university/README.md) · [Erste Lektion aus Harvards CS50x (englisches PDF)](../../examples/university/cs50x-en/Day01.pdf) · [Alle Beispiele](../../examples/README.md) |
 | Schaubilder lesen · Lektionen auf Chinesisch | [Flugangebote mit einem Budget abgleichen](../../examples/agent-product/pdf/Agent%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1_%E6%AF%8F%E6%97%A5%E5%AD%A6%E4%B9%A0_Day01_%E4%BB%8E%E8%81%8A%E5%A4%A9%E5%9B%9E%E7%AD%94%E5%88%B0%E5%AE%8C%E6%88%90%E4%BB%BB%E5%8A%A1.pdf) · [Die Rückkopplung im Agenten verfolgen](../../examples/agent-product/pdf/Agent%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1_%E6%AF%8F%E6%97%A5%E5%AD%A6%E4%B9%A0_Day02_%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%B8%8EAgent%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9.pdf) · [Eine Ming-Malerei mit dem Museumseintrag vergleichen](../../examples/ming-history/pdf/%E6%98%8E%E6%9C%9D%E5%8E%86%E5%8F%B2_%E6%AF%8F%E6%97%A5%E5%AD%A6%E4%B9%A0_Day01_%E6%97%B6%E9%97%B4%E7%BA%BF%E4%B8%8E%E5%8F%B2%E6%96%99%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8.pdf) · [Die Anfrage nach einem Handy-Scan verfolgen](../../examples/technology/pdf/%E7%A7%91%E6%8A%80%E9%80%9A%E8%AF%86_%E6%AF%8F%E6%97%A5%E5%AD%A6%E4%B9%A0_Day01_%E4%BB%8E%E6%89%8B%E6%9C%BA%E7%9C%8B%E6%8A%80%E6%9C%AF%E7%B3%BB%E7%BB%9F.pdf) · [Die Bereitschaft zweier Gruppen zur weiteren Teilnahme vergleichen](../../examples/university/positive-psychology-zh/Day01.pdf) |
@@ -85,6 +87,7 @@ Beginne mit **„Ich möchte Harvards Positive Psychologie lernen.“** Der Agen
 
 | Version | Nutzen beim Lernen |
 | --- | --- |
+| **[v5.2.0](#adaptive-learning)** | An einem anderen Tag kannst du das Gelernte auf eine neue Situation übertragen. Deine Antworten helfen bei der Auswahl der nächsten Erklärungen, Beispiele und Übungen. |
 | **[v5.1.0](#resume-learning)** | Lerne an der gespeicherten Stelle weiter. Neue Lektionen nennen ein konkretes Lernziel, empfehlen passende Textstellen und trennen Aufgaben von Lösungen. Auf Wunsch kannst du dich kurz testen lassen. |
 | **v5.0.0** | Sprachkurse mit Erklärungen in deiner Muttersprache, Schaubilder mit Leitfragen und Quellen sowie ein Katalog mit 135 Einträgen. |
 | **v4.0–4.2** | Suche Schulbücher nach Jahr oder neuester Ausgabe, arbeite mit den Originalabbildungen und erprobe das Gelernte in neuen Situationen. |
@@ -200,13 +203,26 @@ Bestätige den Plan und fordere die erste Lektion an. Wenn dein Agent Zeitpläne
 
 Auch in einem neuen Chat kann dein Agent mit Zugriff auf denselben Kursordner die ursprüngliche Lektion öffnen und einen Schritt vorschlagen, der in deine Zeit passt. Du kannst die Markierung ändern oder sie zusammen mit den offenen Fragen löschen. Tägliche Rückmeldungen sind freiwillig. Die Zustellung läuft nach ihrem eigenen Zeitplan.
 
+<a id="adaptive-learning"></a>
+## Lektionen, die sich an deinen Antworten orientieren
+
+Der Assistent meldet, der Flug sei gebucht. Bei der Fluggesellschaft liegt aber keine Buchung vor. Auf die Bitte, eine Hotelbuchung zu stornieren, antwortet er gar nicht. Beim Hotel steht die Buchung auf **storniert**. Welche Aufgabe wurde erledigt? Woran erkennst du das?
+
+Nach einem Fehler kannst du zwei Fälle vergleichen, die sich in einem entscheidenden Punkt unterscheiden. Hat dir ein Tipp geholfen, probier es beim nächsten Mal mit weniger Hilfe. Löst du verschiedene Fälle selbstständig, lassen sich vertraute Erklärungen kürzen. Ohne bisherige Antworten gilt der ursprüngliche Plan.
+
+- „Gib mir eine Aufgabe zum Stoff von gestern in einer neuen Situation. Ich möchte es erst ohne Tipp versuchen.“
+- „Ich möchte die ursprüngliche Aufgabe noch einmal lösen.“
+- „Welche meiner Antworten hat dich zu diesem Beispiel gebracht? Zeig sie mir und prüfe die Bewertung noch einmal.“
+
+Du entscheidest, wann du wiederholst. Neue Aufgaben bleiben beim Stoff der Vorlage. Lernziele und Zeitrahmen bleiben gleich. Du kannst die Begründung einer Bewertung einsehen und eine Korrektur verlangen. Dein Lernstand wird nicht in Prozent angegeben.
+
 ## Verständnisfragen, Rückmeldungen und Wiederholung
 
 Fordere bei Bedarf 1–3 kurze Fragen als Karten oder Text an. Du erhältst quellenbasierte Rückmeldungen und Hinweise; längere Tests gibt es auf Wunsch. Die Lernaufzeichnung wird im Hintergrund aktualisiert und unterbricht den Lesefluss nicht.
 
 „Was sollte ich heute wiederholen?“ ergibt eine kurze Wiederholung im vorhandenen Zeitbudget. „Was zeigen meine Antworten diese Woche?“ liefert einen belegten Rückblick. Korrigiere Einschätzungen, überspringe Themen oder bevorzuge eine neue Lektion. Es entstehen keine zusätzlichen automatischen Tests oder Timer.
 
-Änderungen künftiger Lektionen bestätigst du vor einer neuen Kursversion; alter Plan und Verlauf bleiben zugänglich. Anki-Karten lassen sich optional als CSV in eine Richtung exportieren, ohne automatische Synchronisierung.
+Änderungen an Kurszielen, Umfang oder Zeitplan erfordern deine Zustimmung. Der bisherige Plan und der Verlauf bleiben erhalten. Auf Wunsch kannst du Karten als CSV für Anki exportieren. Eine automatische Synchronisierung findet nicht statt.
 
 [Lernfragen, Feedback und Plananpassung in WorkBuddy](../../README.md#workbuddy-demo)
 

@@ -27,7 +27,7 @@
 
 [English](README.md) · [简体中文](docs/readme/README_zh.md) · [日本語](docs/readme/README_ja.md) · [한국어](docs/readme/README_ko.md) · [Español](docs/readme/README_es.md) · [Français](docs/readme/README_fr.md) · [Deutsch](docs/readme/README_de.md) · [Português](docs/readme/README_pt.md) · [Русский](docs/readme/README_ru.md) · [العربية](docs/readme/README_ar.md)
 
-**[Download v5.1.0 Skill ZIP](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.1.0/omni-learning-anything-skill-v5.1.0.zip)**
+**[Download v5.2.0 Skill ZIP](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.2.0/omni-learning-anything-skill-v5.2.0.zip)**
 
 [skills.sh](https://skills.sh/shawnren57/omni-learning-anything/omni-learning-anything) · [Installation channels](docs/distribution-channels.md)
 
@@ -43,6 +43,7 @@ Try **“Teach me Japanese from zero in Chinese. I want to introduce myself on m
 | --- | --- |
 | Personal learning path | Turn a broad interest or specific goal into a course matched to your background, purpose and time. |
 | [Pick up where you left off](#resume-learning) | Tell the agent which lesson or section you reached and what still puzzles you. Come back for as little as five minutes. |
+| [Lessons that adapt to your answers](#adaptive-learning) | See how you did on the same idea across different questions. Ask for a fresh example or try the original again. |
 | Built-in source library | Explore 135 entries. Choose one of 67 mapped pathways or search 68 additional sources, from university courses and academic books to in-depth articles and TED talks. [Browse the additions](docs/curated-learning-resources.md) |
 | A foreign language from zero | Learn through your own language. Practice recognition and production with printable worksheets, separate answer keys and cumulative review. Listening can use a source recording or a compatible local voice. [Explore two sample courses](examples/languages/README.md) |
 | Chinese school textbooks | Search 1,949 entries from primary through senior secondary. Ask for the latest edition or a specific year. When the index cannot verify the book, the agent checks the upstream repository and searches online. Study a chapter, concept or formula with original figures and page references when the textbook is available. |
@@ -72,6 +73,7 @@ Try **“Teach me Japanese from zero in Chinese. I want to introduce myself on m
 
 | Sample | Open the material and try it |
 | --- | --- |
+| One idea, three cases | [Try the flight, hotel and expense claim questions in Chinese or English.](examples/adaptive-learning/README.md#english) |
 | **Language learning** | Learn Japanese through Chinese over [three days](examples/languages/zh-ja/plan.md), then try the [three-turn conversation](examples/languages/zh-ja/day03-task.md) before checking the [model responses](examples/languages/zh-ja/day03-task-key.md). For German through English, try the [first lesson](examples/languages/en-de/day01.md) and [two-way recall](examples/languages/en-de/worksheet.md). |
 | Chinese school textbooks | Use the textbook’s own [rectangle diagram](examples/textbooks/primary-math/Day01.pdf) to explain why the perimeter formula doubles a sum. [Five textbook lessons](examples/textbooks/README.md) |
 | University courses | Read Harvard’s [CS50x lesson in English](examples/university/cs50x-en/Day01.pdf) or Yale’s [Listening to Music in French](examples/university/listening-music-fr/Day01.pdf). [Six university samples](examples/university/README.md) |
@@ -84,6 +86,7 @@ Try **“Teach me Japanese from zero in Chinese. I want to introduce myself on m
 
 | Version | What it brings to your learning |
 | --- | --- |
+| **[v5.2.0](#adaptive-learning)** | Review a concept in a different situation on a later day. Your answers help shape the examples and practice in upcoming lessons. |
 | **[v5.1.0](#resume-learning)** | Resume at your saved place. Each new lesson sets out what you’ll be able to do, points to relevant reading and separates the self-check from its answers. Ask for a short quiz if you like. |
 | **[v5.0.0](docs/product-scope-v5.md)** | Start a foreign language through your own language, learn to read explanatory diagrams, and choose from 68 new sources. |
 | **[v4.2.0](skills/omni-learning-anything/references/textbooks.md)** | Find the requested textbook edition by year or ask for the latest. The agent searches beyond the index for a verifiable original. |
@@ -201,13 +204,26 @@ Approve the plan, then ask for your first lesson. If your agent supports schedul
 
 Even in a new chat, an agent with access to the same course folder can reopen the original lesson and suggest a step that fits your time. Correct the saved spot at any time, or clear it along with open questions. Check-ins are optional, and lesson delivery follows its own schedule.
 
+<a id="adaptive-learning"></a>
+## Lessons that adapt to your answers
+
+An assistant says “Booked,” but the airline has no record of your reservation. You ask to cancel a hotel stay and get no reply, yet the hotel shows the booking as **cancelled**. Which task is complete? What evidence supports your answer?
+
+After a wrong answer, the next lesson can show two cases that differ in one crucial detail. If a hint helped you, try with less help next time. Solve different cases on your own and the lesson can skip familiar explanations. With no answers to go on, the original plan stands.
+
+- “Give me a new situation to test yesterday’s idea. Let me try without a hint.”
+- “I’d like to try the original question again.”
+- “Which answer led you to choose this example? Please show me and check the feedback again.”
+
+You choose when to review. New questions stay within the original material. Examples and exercises fit the agreed goals and time. You can inspect and correct the feedback. No mastery percentage is assigned.
+
 ## Checks, feedback and review
 
 When you want a check, request 1–3 short questions as cards or plain text. Ask for a new scenario, a mistake to diagnose, or a quick recall question. The agent chooses a question that fits the lesson, checks its original source and works through the answer before showing the prompt. Try “Test me on Day01 with a new example that uses only what the lesson taught.” Your responses inform the learning record and feedback.
 
 Ask “What should I review today?” for a small review within your existing time budget, or “What have my answers shown this week?” for an evidence-based recap. Correct a judgment, skip a topic, or choose a new lesson. Review creates no extra automatic quiz or timer.
 
-Approve changes to future lessons before a revised course version starts; the old plan and history remain available. Anki cards are an optional one-way CSV export, without automatic synchronization.
+Changes to course goals, scope or schedule need your approval. The previous plan and history stay available. Anki export is optional and one-way, via CSV.
 
 <a id="workbuddy-demo"></a>
 ### Short checks and plan revision in WorkBuddy

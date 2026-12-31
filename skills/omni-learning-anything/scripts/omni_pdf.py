@@ -120,6 +120,8 @@ def render(root,input_path,key,export_formats=()):
             if (root/'manifests/plan.json').exists(): raise ValueError('Plan already rendered. Reuse it, or archive this project and create a revised project.')
         else:
             c.check_approval(root,state)
+            from omni_teaching import verify_draft
+            verify_draft(root, input_path)
             day=data.get('day'); action=c.next_action(root)
             if not isinstance(day,int) or key!=f'Day{day:02d}' or action.get('day')!=day or action['action']!='generate': raise ValueError('Render only the next ungenerated lesson; reuse existing artifacts.')
             if data.get('title')!=plan['days'][day-1]['topic']: raise ValueError('Lesson title differs from approved plan.')

@@ -44,12 +44,14 @@ def forget(root, *, confirm=False, scope='attempts'):
         if scope=='all':
             # Reading positions and language handouts share this private directory.
             files = [store.path(root, name) for name in ('records.json', 'review.json')]
-            folders = [store.path(root, name) for name in ('quizzes', 'proposals')]
+            folders = [store.path(root, name) for name in ('quizzes', 'proposals', 'teaching')]
             for path in files:
                 path.unlink(missing_ok=True)
             for path in folders:
                 if path.exists(): shutil.rmtree(path)
         else:
             target=store.path(root,'records.json')
+            notes=store.path(root,'teaching')
+            if notes.exists(): shutil.rmtree(notes)
             if target.exists(): target.unlink()
     return {'removed':scope,'note':'Course plan/config/delivery/receipts are unchanged. Previously exported copies are not removed.'}

@@ -32,21 +32,22 @@ def at(value):
 def observations(root):
     """Validate frozen evidence and retain latest grade per answer, never count corrections twice."""
     grouped = {}; versions = {}
-    for p in store.quizzes(root):
-        d = c.read(p)['definition']; q.quiz(root, d['key'], d['revision'])
-        versions[d['key']] = max(versions.get(d['key'], 0), d['revision'])
+    state, index = q.frozen_index(root)
+    for key, revision in index:
+        versions[key] = max(versions.get(key, 0), revision)
     for a in store.records(root)['attempts'].values():
-        value = q.quiz(root, a['key'], a['revision'])
-        require(value['hash'] == a['quiz_hash'], 'Attempt quiz binding changed.')
+        value = q.attempt_value(root, a, index=index)
         d = q.attempt_definition(a, value['definition'])
-        lesson, _, state = q.snapshot(root, a['key'])
+        lesson = index[a['key'], a['revision']][1]
         require(str(int(a['key'][3:])) in state['lessons'], 'Review requires verified lesson delivery.')
         for question in d['questions']:
             s = q.qstate(a, question)
             events = [e for e in s['events'] if e['kind'] not in ('pause', 'resume')]
             if not events: continue
-            identity = 'r_' + store.fingerprint({'quiz': value['hash'], 'question': question['id']})[:24]
+            identity = q.review_id(value['hash'], question['id'])
+            parent = a['review_item'] if a.get('purpose') == 'variant' else None
             item = grouped.setdefault(identity, {'id': identity, 'key': a['key'], 'revision': a['revision'],
+                'concept_id': question.get('concept_id', parent or identity), '_variant_of': parent,
                 'question_id': question['id'], 'objective': question['objective'], 'prompt': question['prompt'],
                 'source_refs': question['source_refs'], 'sources': [x for x in lesson['sources'] if x['id'] in {r['source_id'] for r in question['source_refs']}],
                 'estimated_minutes': max(1, math.ceil(value['definition']['estimated_minutes']/len(value['definition']['questions']))),
@@ -102,6 +103,12 @@ def derived(root, now=None):
             evidence=latest.get('dispute_evidence') or {k:latest[k] for k in ('attempt_id','question_id','answer_id','grade_id')},
             annotations=notes, excluded=bool(controls and controls[-1]['kind']=='exclude'), _observations=obs)
         result.append(item)
+    parents = {x['id']: x for x in result if not x['_variant_of']}
+    for item in result:
+        if item['_variant_of']:
+            parent = parents.get(item['_variant_of'])
+            require(parent is not None, 'Missing source observation for this review variant.')
+            item['excluded'] |= parent['excluded'] or parent['judgment'] in ('clarify', 'withdrawn')
     return sorted(result, key=lambda x:(x['key'], x['revision'], x['question_id']))
 
 
@@ -132,12 +139,12 @@ def plan(root, *, mode='balanced', minutes=None, now=None):
     if minutes is None: minutes=preferences(root)['settings'].get('daily_review_minutes')
     budget(root,minutes)
     cap=minutes if minutes is not None else (total if mode=='review_only' else min(5,total//3) if mode=='balanced' else min(2,total//5))
-    candidates=[x for x in derived(root,now) if not x['retired'] and not x['excluded'] and x['lightweight'] and x['due'] and x['due']<=local.date().isoformat()]
-    candidates.sort(key=lambda x:(x['judgment']!='review',x['due'],x['id']))
+    from omni_concepts import review_candidates
+    candidates=review_candidates(derived(root, now), local)
     chosen=[]; used=0
     for item in candidates:
         if used+item['estimated_minutes']<=cap:
-            chosen.append({k:item[k] for k in ('id','key','question_id','objective','estimated_minutes','judgment','source_refs')});used+=item['estimated_minutes']
+            chosen.append(item);used+=item['estimated_minutes']
     return {'mode':mode,'daily_minutes':total,'review_cap_minutes':cap,'review_minutes':used,'new_minutes':0 if mode=='review_only' else total-used,
             'items':chosen,'deferred_items':len(candidates)-len(chosen),
             'note':'Offer only on learner return. Deferred items are not debt. Do not shorten an already approved lesson silently; disclose time conflicts and offer a choice. Heuristic intervals, not a mastery prediction.'}
@@ -171,7 +178,7 @@ def start(root,item_id,request_id,consent):
                 require(a['requests'][request_id]==payload,'Conflicting review request ID.')
                 _,a,d=q.load_attempt(root,a['id']);return q.view(a,d)
         item=next((x for x in derived(root) if x['id']==item_id),None)
-        require(item and not item['retired'] and not item['excluded'] and item['lightweight'] and item['judgment'] not in ('clarify','withdrawn'), 'Review item is unavailable, disputed, excluded or requires heavy work; inspect evidence first.')
+        require(item and not item['_variant_of'] and not item['retired'] and not item['excluded'] and item['lightweight'] and item['judgment'] not in ('clarify','withdrawn'), 'Choose the original active, undisputed lightweight item from the review plan.')
         require(item['estimated_minutes']<=budget(root,None),'Review does not fit the daily budget; agree a new course budget first.')
         for a in reversed(previous):
             if a['review_item']==item_id:
@@ -214,6 +221,7 @@ def forget(root, *, confirm=False):
         import shutil
         target=store.path(root,'review.json')
         if target.exists():target.unlink()
-        folder=store.path(root,'proposals')
-        if folder.exists():shutil.rmtree(folder)
+        for name in ('proposals', 'teaching'):
+            folder=store.path(root,name)
+            if folder.exists():shutil.rmtree(folder)
     return {'removed':'review_preferences_and_proposals','note':'Answers, course history and exported copies remain. Use quiz forget for answer deletion; derived judgments disappear with their evidence.'}

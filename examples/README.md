@@ -1,5 +1,7 @@
 # Sample library / 样例库
 
+**v5.2** · [同一堂课，为什么开头不同？ / How one answer can change the next lesson](adaptive-learning/README.md)
+
 **v5.0** · [中文学日语 · Learn German through English](languages/README.md) · [教学配图与读图问题 / Teaching diagrams](teaching-figures/README.md)
 
 The README gallery shows 25 real sample pages. The first row covers [five modern Chinese school textbook lessons](textbooks/README.md). The fifth follows language learning from a plan to an independent task. You can also open the [six multilingual university samples](university/README.md) and the [Chinese stargazing sample](../validation/release-v1.0.0/zh/astronomy-sample-v1/README.md).

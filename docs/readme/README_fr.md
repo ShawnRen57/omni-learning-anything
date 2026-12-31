@@ -26,7 +26,7 @@
 
 [English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Português](README_pt.md) · [Русский](README_ru.md) · [العربية](README_ar.md)
 
-**[Télécharger le ZIP de la compétence v5.1.0](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.1.0/omni-learning-anything-skill-v5.1.0.zip)**
+**[Télécharger le ZIP de la compétence v5.2.0](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.2.0/omni-learning-anything-skill-v5.2.0.zip)**
 
 [skills.sh](https://skills.sh/shawnren57/omni-learning-anything/omni-learning-anything) · [Canaux d’installation](../../docs/distribution-channels.md)
 
@@ -44,6 +44,7 @@ Essayez **« Je veux étudier la psychologie positive de Harvard »**. L’agent
 | --- | --- |
 | Parcours personnalisé | Transforme un intérêt ou un objectif en parcours adapté au niveau et au temps disponible. |
 | [Reprendre là où vous en étiez](#resume-learning) | Indiquez la leçon ou le passage atteint et ce qui reste à éclaircir. Vous pourrez reprendre même si vous n’avez que cinq minutes. |
+| [Des leçons adaptées à vos réponses](#adaptive-learning) | Comparez vos réponses à plusieurs questions sur une même notion. Essayez un autre cas ou reprenez la question initiale. |
 | Catalogue de sources | Il réunit 67 parcours et 68 ressources supplémentaires. Retrouvez les originaux et les conditions d’accès des cours, livres, articles et conférences. |
 | Langues pour débutants | Apprenez des expressions adaptées à une situation concrète et entraînez-vous dans les deux sens. Les fiches de révision cumulative et les corrigés sont séparés. |
 | Manuels scolaires chinois | Recherche parmi 1 949 entrées du primaire au lycée. Étudiez un volume, un chapitre, une notion ou une formule avec des explications adaptées et des illustrations d’origine. |
@@ -74,6 +75,7 @@ Essayez **« Je veux étudier la psychologie positive de Harvard »**. L’agent
 
 | Domaine | Supports à essayer |
 | --- | --- |
+| Une notion, trois situations | [Essayez les exercices sur le vol, l’hôtel et la note de frais (en chinois et en anglais).](../../examples/adaptive-learning/README.md#english) |
 | Langues | [Japonais expliqué en chinois, parcours de trois jours](../../examples/languages/zh-ja/plan.md) · [Tâche finale de conversation](../../examples/languages/zh-ja/day03-task.md) · [Première leçon d’allemand expliquée en anglais](../../examples/languages/en-de/day01.md) · [Fiche d’exercices](../../examples/languages/en-de/worksheet.md) |
 | École et université | [Cinq leçons en chinois tirées de manuels scolaires](../../examples/textbooks/README.md) · [Six cours en plusieurs langues](../../examples/university/README.md) · [Écoute musicale à Yale (PDF en français)](../../examples/university/listening-music-fr/Day01.pdf) · [Tous les exemples](../../examples/README.md) |
 | Lire un schéma · leçons en chinois | [Filtrer des tarifs aériens selon un budget](../../examples/agent-product/pdf/Agent%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1_%E6%AF%8F%E6%97%A5%E5%AD%A6%E4%B9%A0_Day01_%E4%BB%8E%E8%81%8A%E5%A4%A9%E5%9B%9E%E7%AD%94%E5%88%B0%E5%AE%8C%E6%88%90%E4%BB%BB%E5%8A%A1.pdf) · [Suivre la boucle de décision de l’agent](../../examples/agent-product/pdf/Agent%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1_%E6%AF%8F%E6%97%A5%E5%AD%A6%E4%B9%A0_Day02_%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%B8%8EAgent%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9.pdf) · [Comparer un rouleau Ming à sa notice de musée](../../examples/ming-history/pdf/%E6%98%8E%E6%9C%9D%E5%8E%86%E5%8F%B2_%E6%AF%8F%E6%97%A5%E5%AD%A6%E4%B9%A0_Day01_%E6%97%B6%E9%97%B4%E7%BA%BF%E4%B8%8E%E5%8F%B2%E6%96%99%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8.pdf) · [Suivre la requête après la lecture d’un code](../../examples/technology/pdf/%E7%A7%91%E6%8A%80%E9%80%9A%E8%AF%86_%E6%AF%8F%E6%97%A5%E5%AD%A6%E4%B9%A0_Day01_%E4%BB%8E%E6%89%8B%E6%9C%BA%E7%9C%8B%E6%8A%80%E6%9C%AF%E7%B3%BB%E7%BB%9F.pdf) · [Comparer la proportion d’élèves souhaitant revenir](../../examples/university/positive-psychology-zh/Day01.pdf) |
@@ -85,6 +87,7 @@ Essayez **« Je veux étudier la psychologie positive de Harvard »**. L’agent
 
 | Version | Ce qu’elle apporte à l’apprentissage |
 | --- | --- |
+| **[v5.2.0](#adaptive-learning)** | Revenez un autre jour sur la même notion dans un contexte différent. Vos réponses guident le choix des explications, des exemples et des exercices à venir. |
 | **[v5.1.0](#resume-learning)** | Reprenez au passage enregistré. Chaque nouvelle leçon précise ce que vous saurez faire, propose des lectures ciblées et sépare les exercices du corrigé. Vous pouvez demander un court quiz. |
 | **v5.0.0** | Cours de langues dans votre langue maternelle, schémas accompagnés de questions et de sources, et catalogue de 135 ressources. |
 | **v4.0–4.2** | Recherchez un manuel par année ou dans sa dernière édition, étudiez les figures d’origine et appliquez les notions à une situation nouvelle. |
@@ -200,13 +203,26 @@ Validez le programme, puis demandez la première leçon. Si votre agent permet d
 
 Même dans une nouvelle conversation, si l’agent a accès au même dossier de cours, il peut rouvrir la leçon et proposer une activité adaptée au temps disponible. Vous pouvez déplacer le repère ou le supprimer avec les questions en suspens. Le suivi est facultatif et le calendrier des envois reste indépendant.
 
+<a id="adaptive-learning"></a>
+## Des leçons adaptées à vos réponses
+
+L’assistant affirme avoir réservé un vol, mais la compagnie ne trouve aucune réservation. Une autre fois, vous lui demandez d’annuler un séjour. Il ne répond pas, mais la réservation apparaît comme **annulée** chez l’hôtelier. Quelle tâche a été accomplie ? Sur quelle information vous appuyez-vous ?
+
+Après une erreur, vous pouvez comparer deux cas où seul un détail décisif change. Si un indice vous a aidé, réessayez avec moins d’aide. Après plusieurs réussites en autonomie dans des contextes différents, les explications familières peuvent être raccourcies. En l’absence de réponses, le plan initial reste en vigueur.
+
+- « Pose-moi une question sur la notion d’hier dans un autre contexte. Laisse-moi essayer sans indice. »
+- « Je voudrais refaire la question initiale. »
+- « Sur quelle réponse t’es-tu appuyé pour choisir cet exemple ? Montre-la-moi et vérifie à nouveau la correction. »
+
+Vous choisissez quand réviser. Les questions restent dans les limites du document étudié. Les objectifs et le temps convenus sont respectés. Vous pouvez consulter les raisons d’une évaluation et en demander la rectification. Aucun pourcentage de maîtrise n’est attribué.
+
 ## Questions, retours et révisions
 
 À votre demande, recevez 1 à 3 questions courtes sous forme de cartes ou de texte, avec retours et indices fondés sur les sources. Une évaluation plus longue est possible sur demande. Le suivi se met à jour en arrière-plan pour préserver le fil de la lecture.
 
 Demandez « Que réviser aujourd’hui ? » pour une courte révision dans le temps prévu, ou « Que montrent mes réponses cette semaine ? » pour un bilan étayé. Corrigez une appréciation, écartez un sujet ou préférez une nouvelle leçon. Les révisions ne créent aucun quiz automatique ou minuteur supplémentaire.
 
-Validez les modifications des futures leçons avant une nouvelle version ; le plan et l’historique précédents restent disponibles. Les cartes Anki s’exportent en CSV à sens unique, sans synchronisation automatique.
+Tout changement des objectifs, du périmètre ou du calendrier du cours requiert votre accord. Le plan précédent et l’historique restent accessibles. Vous pouvez exporter des cartes vers Anki au format CSV, sans synchronisation automatique.
 
 [Démonstration des questions, retours et ajustements du plan dans WorkBuddy](../../README.md#workbuddy-demo)
 

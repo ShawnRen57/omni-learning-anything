@@ -26,7 +26,7 @@
 
 [English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Português](README_pt.md) · [Русский](README_ru.md) · [العربية](README_ar.md)
 
-**[Baixar ZIP da habilidade v5.1.0](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.1.0/omni-learning-anything-skill-v5.1.0.zip)**
+**[Baixar ZIP da habilidade v5.2.0](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.2.0/omni-learning-anything-skill-v5.2.0.zip)**
 
 [skills.sh](https://skills.sh/shawnren57/omni-learning-anything/omni-learning-anything) · [Canais de instalação](../../docs/distribution-channels.md)
 
@@ -44,6 +44,7 @@ Experimente **«Quero estudar Psicologia Positiva de Harvard»**. O agente ident
 | --- | --- |
 | Percurso personalizado | Transforma um interesse ou objetivo em um curso adaptado ao seu nível e tempo. |
 | [Retome de onde parou](#resume-learning) | Diga até que aula ou seção você chegou e qual dúvida ficou. Mesmo com apenas cinco minutos, dá para continuar. |
+| [Aulas adaptadas às suas respostas](#adaptive-learning) | Compare suas respostas a várias perguntas sobre o mesmo conceito. Tente resolver um caso novo ou refaça a questão original. |
 | Catálogo de fontes | Reúne 67 percursos e 68 fontes adicionais. Consulte a origem e as condições de acesso dos cursos, livros, artigos e palestras. |
 | Idiomas do zero | Aprenda expressões para uma situação concreta e pratique nos dois sentidos. As fichas de revisão cumulativa e o gabarito vêm em arquivos separados. |
 | Livros escolares chineses | Consulte 1.949 entradas do ensino fundamental e médio. Escolha volume, capítulo, conceito ou fórmula, com explicações para a faixa etária e imagens originais. |
@@ -74,6 +75,7 @@ Experimente **«Quero estudar Psicologia Positiva de Harvard»**. O agente ident
 
 | Tema | Material para experimentar |
 | --- | --- |
+| Um conceito em três situações | [Pratique com os casos do voo, do hotel e do reembolso de despesas (em chinês e inglês).](../../examples/adaptive-learning/README.md#english) |
 | Idiomas | [Japonês em chinês, plano de três dias](../../examples/languages/zh-ja/plan.md) · [Tarefa final de conversação](../../examples/languages/zh-ja/day03-task.md) · [Primeira aula de alemão em inglês](../../examples/languages/en-de/day01.md) · [Ficha de exercícios](../../examples/languages/en-de/worksheet.md) |
 | Escola e universidade | [Cinco aulas em chinês baseadas em livros escolares](../../examples/textbooks/README.md) · [Seis cursos em vários idiomas](../../examples/university/README.md) · [Primeira aula de Harvard CS50x (PDF em inglês)](../../examples/university/cs50x-en/Day01.pdf) · [Todos os exemplos](../../examples/README.md) |
 | Ler diagramas · aulas em chinês | [Filtrar passagens pelo orçamento](../../examples/agent-product/pdf/Agent%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1_%E6%AF%8F%E6%97%A5%E5%AD%A6%E4%B9%A0_Day01_%E4%BB%8E%E8%81%8A%E5%A4%A9%E5%9B%9E%E7%AD%94%E5%88%B0%E5%AE%8C%E6%88%90%E4%BB%BB%E5%8A%A1.pdf) · [Acompanhar o ciclo de decisão do agente](../../examples/agent-product/pdf/Agent%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1_%E6%AF%8F%E6%97%A5%E5%AD%A6%E4%B9%A0_Day02_%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%B8%8EAgent%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9.pdf) · [Comparar uma pintura Ming com a ficha do museu](../../examples/ming-history/pdf/%E6%98%8E%E6%9C%9D%E5%8E%86%E5%8F%B2_%E6%AF%8F%E6%97%A5%E5%AD%A6%E4%B9%A0_Day01_%E6%97%B6%E9%97%B4%E7%BA%BF%E4%B8%8E%E5%8F%B2%E6%96%99%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8.pdf) · [Rastrear a solicitação após a leitura de um código](../../examples/technology/pdf/%E7%A7%91%E6%8A%80%E9%80%9A%E8%AF%86_%E6%AF%8F%E6%97%A5%E5%AD%A6%E4%B9%A0_Day01_%E4%BB%8E%E6%89%8B%E6%9C%BA%E7%9C%8B%E6%8A%80%E6%9C%AF%E7%B3%BB%E7%BB%9F.pdf) · [Comparar a proporção de alunos que querem voltar](../../examples/university/positive-psychology-zh/Day01.pdf) |
@@ -85,6 +87,7 @@ Experimente **«Quero estudar Psicologia Positiva de Harvard»**. O agente ident
 
 | Versão | Benefício para o estudo |
 | --- | --- |
+| **[v5.2.0](#adaptive-learning)** | Em outro dia, aplique o que aprendeu a uma situação diferente. Suas respostas orientam a escolha das explicações, dos exemplos e dos exercícios das próximas aulas. |
 | **[v5.1.0](#resume-learning)** | Volte ao ponto salvo. As novas aulas indicam o que você vai aprender a fazer, sugerem leituras específicas e separam os exercícios das respostas. Se quiser, peça um teste rápido. |
 | **v5.0.0** | Cursos de idiomas com explicações na língua materna, diagramas com perguntas e fontes, e um catálogo de 135 recursos. |
 | **v4.0–4.2** | Busque livros escolares por ano ou pela edição mais recente, estude as figuras originais e pratique em situações novas. |
@@ -200,13 +203,26 @@ Aprove o plano e peça a primeira aula. Se o agente permitir agendamentos, combi
 
 Mesmo em outra conversa, se o agente tiver acesso à mesma pasta do curso, ele poderá reabrir a aula e sugerir uma atividade que caiba no tempo disponível. Você pode corrigir a marcação ou apagá-la junto com as dúvidas pendentes. Registrar o progresso é opcional e as entregas seguem o calendário combinado.
 
+<a id="adaptive-learning"></a>
+## Aulas adaptadas às suas respostas
+
+O assistente diz que reservou um voo, mas a companhia aérea não encontra a reserva. Em outro caso, você pede que ele cancele uma hospedagem. Ele não responde, mas a reserva aparece como **cancelada** no sistema do hotel. Qual tarefa foi concluída? Que registro comprova isso?
+
+Se você errou, pode comparar dois casos em que só muda uma condição decisiva. Se acertou com uma dica, tente resolver o próximo caso com menos ajuda. Se acertar em situações diferentes sem ajuda, as explicações já conhecidas podem ser mais breves. Sem respostas anteriores, o plano original continua valendo.
+
+- “Faça uma pergunta sobre o conceito de ontem em outra situação. Quero tentar sem dicas primeiro.”
+- “Quero refazer a questão original.”
+- “Qual resposta minha levou você a escolher esse exemplo? Mostre a resposta e confira a correção.”
+
+Você decide quando revisar. As novas questões se limitam ao conteúdo do material original. O tempo e os objetivos combinados são mantidos. Você pode consultar o motivo de uma avaliação e pedir que seja corrigida. O domínio do assunto não é expresso em porcentagem.
+
 ## Perguntas, feedback e revisão
 
 Quando quiser, peça de 1 a 3 perguntas curtas em cartões ou texto. Receba feedback e dicas com base nas fontes; avaliações longas estão disponíveis sob pedido. O registro de aprendizagem é atualizado em segundo plano para não interromper a leitura.
 
 Pergunte “o que devo revisar hoje?” para uma revisão dentro do tempo previsto, ou “o que minhas respostas mostram nesta semana?” para um resumo com evidências. Corrija uma avaliação, ignore um assunto ou priorize uma aula nova. A revisão não cria testes automáticos ou temporizadores extras.
 
-Aprove mudanças nas aulas futuras antes de iniciar uma nova versão; o plano e o histórico anteriores continuam disponíveis. Cartões Anki podem ser exportados em CSV em sentido único, sem sincronização automática.
+Mudanças nos objetivos, no escopo ou no cronograma do curso precisam da sua aprovação. O plano anterior e o histórico ficam disponíveis. Você pode exportar cartões em CSV para o Anki, sem sincronização automática.
 
 [Demonstração de perguntas, feedback e ajuste do plano no WorkBuddy](../../README.md#workbuddy-demo)
 

@@ -2,14 +2,14 @@
 name: omni-learning-anything
 slug: omni-learning-anything
 displayName: Omni Learning Anything
-summary: Learn from courses, books, talks and language lessons. Save where you stopped and reopen the right section when you return.
-version: 5.1.0
+summary: Learn from courses, books, talks and language lessons. Return to your saved place, try fresh cases and adapt later lessons to your answers.
+version: 5.2.0
 tags: [education, learning, study-plan, latex, pdf]
 homepage: https://github.com/ShawnRen57/omni-learning-anything
-description: Start or continue a personal course with illustrated lessons and optional practice. Use when a learner asks for a study plan, wants to save where they stopped, continue after a break, or revisit an open question in a lesson. Work from goals, curated courses, books, talks, articles, Chinese K–12 textbooks, personal materials or a foreign language taught through the learner's own language. Leave standalone factual questions to ordinary chat.
+description: Start or continue a personal course with illustrated lessons and optional practice. Use when a learner asks for a study plan, wants to save where they stopped, continue after a break, revisit an open question, practice a previous concept in a new situation or adapt lessons to earlier answers. Work from goals, curated courses, books, talks, articles, Chinese K–12 textbooks, personal materials or a foreign language taught through the learner's own language. Leave standalone factual questions to ordinary chat.
 license: MIT
 metadata:
-  version: "5.1.0"
+  version: "5.2.0"
   runtime: "Python 3.10+; host research, files and document viewing. PDF alone requires XeLaTeX. Cloud delivery defaults to official APIs/CLI with guided authorization; Obsidian uses a local Vault."
 ---
 
@@ -77,7 +77,9 @@ In material mode, use actual selected evidence sources instead of forcing five u
 
 Run `next` before research. Respect `paused`, `complete` and `already_delivered_today`. For `review_existing`, inspect the existing artifact; for `deliver_existing`, resume publication of that artifact and saved task/page, rather than regenerating it.
 
-For `generate`, read the approved topic and recent two lessons; check selected material evidence and research/open permitted external sources again; author one focused lesson within the reading/practice budget. Include explanatory image, in-text evidence, practice and self-check, recall and next-step bridge, plus sources under the agreed policy (>=5 expansion links with reasons for courses without material settings). Optional study is outside the core time budget. Do not promise mastery or employment.
+For `generate`, run `study teaching` before drafting. Follow [adaptive teaching](references/adaptive.md#before-generating-the-next-lesson) to apply one relevant evidence-based adjustment with `study adapt`. Use its returned draft for checks and rendering. With no applicable evidence, follow the original lesson. Keep previous attempts private and preserve the approved time and scope.
+
+Read the approved topic and recent two lessons; check selected material evidence and research/open permitted external sources again; author one focused lesson within the reading/practice budget. Include explanatory image, in-text evidence, practice and self-check, recall and next-step bridge, plus sources under the agreed policy (>=5 expansion links with reasons for courses without material settings). Optional study is outside the core time budget. Do not promise mastery or employment.
 
 For every newly authored plan and lesson, use [teaching figures](references/figures.md) and set `visual_guides: true` in the new course config. Decide which relationship, contrast, location or change the learner should see. Include a reading question, an observable answer and supporting source IDs. Use `figure-build` for labeled structures. For photographs or textbook originals, orient the learner to visible evidence in the caption and preserve the source image.
 Use the host's image model for AI illustrations; retain prompt provenance and label teaching reconstructions. Exact artworks/buildings favor traceable reusable source images with permissions and credit. Code-drawn QA figures must not be called AI-generated evidence.
@@ -95,6 +97,8 @@ If an optional PDF copy is requested, export it in the same reviewed artifact se
 At completion stop/pause and verify the recorded host job. `pause`/`resume` also require corresponding host job changes. Track learner answers separately; delivery and silence do not prove learning.
 
 ## Learner-started short checks
+
+For “换个情境再考我”, cross-day practice or an explanation of a teaching change, read [adaptive learning](references/adaptive.md). Use `study variant` for a new example of a previously assessed rule. Use `study concepts` for evidence across dates.
 
 Read [assessment](references/assessment.md) when preparing or conducting a check. Prepare 1–3 questions alongside the lesson or on the learner's request after delivery. Prefer an application in a new situation or a short error diagnosis when the lesson supports it. Use an original item or focused recall where it best tests the outcome. Bind each new question to the actual original evidence, solve it again from the stem, and verify the answer and grading before freezing it. Start only when the learner asks. Use suitable host-native choice/text cards when available, otherwise ordinary chat; never treat preselection or silence as an answer. Do not create quiz timers, reminders or later quiz conversations.
 

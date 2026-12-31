@@ -4,11 +4,13 @@
 
 ## Definition
 
+For a reviewed question, set an optional course-local `concept_id` (letter-led ASCII identifier, up to 96 characters, excluding the reserved `r_` prefix). Keep an identical objective for questions testing the same rule. Untagged items retain independent histories. See [cross-day variants](adaptive.md#a-new-situation-for-the-same-rule).
+
 ```json
 {
   "schema_version": 2, "key": "Day01", "revision": 1, "estimated_minutes": 2,
   "questions": [{
-    "id": "q1", "kind": "choice",
+    "id": "q1", "kind": "choice", "concept_id": "rectangle-perimeter",
     "prompt": "A rectangular garden is 9 m long and 4 m wide. A student says it needs 13 m of fencing all the way around. Which length is correct?",
     "objective": "Apply the rectangle perimeter rule to a new situation",
     "response_hint": "Choose one length.",

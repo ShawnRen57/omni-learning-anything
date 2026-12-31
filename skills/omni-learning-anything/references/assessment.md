@@ -8,6 +8,8 @@ During lesson authoring reserve about 2–5 minutes of the existing practice all
 
 Match the actual lesson outcome, learner level, and time. Write in the agreed course language. Before rendering, include a short invitation naming this lesson and an action the learner can ask to try. Follow the [draft checks](content.md#before-rendering-a-lesson) for the public self-check. If a worked example or printed solution reveals the response to a proposed private question, use another suitable application or diagnosis within the same evidence. Keep private answers and rubrics out of exported documents and cards.
 
+For new questions, give each recurring decision rule a stable `concept_id` across lessons. Use [a separate variant](adaptive.md#a-new-situation-for-the-same-rule) to revisit a prior question with different premises. Preserve the real response and any grading corrections.
+
 ## Choose and verify each question
 
 1. Identify one observable outcome and the precise rule, condition, relationship, or technique taught in this lesson. Inspect the actual cited original and record a short exact excerpt and its locator alongside the lesson anchor. For a textbook or personal-material lesson with bound sources, use only the selected pages or units cited in the lesson. An enrichment link, an adjacent page outside the lesson evidence, and a search snippet cannot establish the answer. For a web/course lesson, open the cited original at the relevant section. If it is inaccessible, use another eligible lesson anchor or leave the check unavailable.

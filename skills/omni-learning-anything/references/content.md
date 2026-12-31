@@ -19,11 +19,21 @@ Include the learner brief, boundaries, outcomes, schedule, workload, visual over
 ## Daily document
 Suggested structure: navigation/goal; recall and motivating question; 2–3 concepts; worked example with assumptions; short practice with self-check; recap and next step. Adapt headings to subject. Word count is a diagnostic, not the objective. For 10–15 minutes, budget approximately 7–10 minutes reading/figure study plus 2–5 minutes practice. Time real reading during QA if possible, otherwise disclose estimate.
 
+### Teach the deciding detail
+
+Start with a decision the reader can picture. Explain unfamiliar terms where they first matter. Demonstrate the reasoning aloud in a worked case, then vary only the condition that would change the result. Point to the relevant mark on a figure or a passage. Let the reader use the idea independently in a different setting. For a factual or historical topic, compare what two sources actually establish and where an inference would overreach.
+
+For instance, the same fare quote can complete a price check and leave a booking unfinished. Have the learner identify the two goals before introducing the term “completion criterion”. Then try a cancellation with a changed order status but no confirmation message. Name the decisive evidence in the solution and explain why a tempting alternative fails. Keep the model solution out of the question and avoid using that exact case in the private short check.
+
+For a handout containing a worked example, an independent task and an in-document answer, mark their **one-based** section numbers in the lesson JSON, for example `"practice_flow": {"example": 2, "task": 4, "solution": 6}`. Use the actual order. The checker verifies separate sections and flags a copied solution. For an oral exercise, separate answer key or lesson without practice time, omit this field. In single-file HTML, readers can tap the diagram to enlarge it and tap again to restore it. The marked public solution starts collapsed. Inspect the rendered order and solve the task independently in all cases.
+
+Use [earlier evidence](adaptive.md#before-generating-the-next-lesson) only when it improves today's objective. Preserve the approved topic and the reader’s time. An answer can change an example without adding a second assignment.
+
 ### Before rendering a lesson
 
 Run `OMNI lesson-check --input /absolute/course/data/Day02.json` on the new draft, using the actual day and the course's `--project` path. It applies the normal input checks and compares the last two delivered lessons. Section numbers count authored sections from 1. Source IDs refer to today's draft. Repetition is a cue for editorial judgment. The report cannot judge understanding, factual accuracy, or the quality of a paraphrase.
 
-1. **Name today's gain.** Use the approved outcome or derive a concrete action from the day's topic. Show what the learner will do differently. On review days change the context, remove a hint, or combine earlier ideas. Keep useful recall brief. For example, after identifying which fares meet a budget, the next lesson can ask who chooses the next action when all fares exceed it.
+1. **Name today's gain.** Use the approved outcome or derive a concrete action from the day's topic. Show what the learner will do differently. Inspect `similar_sections` as well as exact matches. Keep purposeful comparisons, especially when the reader has to make a different decision. Replace superficial renaming and stock explanations.
 2. **Match the explanation to the task.** Demonstrate one example, then ask the learner to decide, calculate, point or explain using the taught evidence. Check the reasoning yourself. If a section or figure repeats, identify the new detail or comparison the learner needs. Retain the original image and page when using a textbook.
 3. **Give the learner room to try.** When practice is planned, put the self-check prompt in its own section. Place any model solution later under a clearly marked heading or in a separate key. Explain why the answer follows and address one plausible error. In the rendered file check that the answer is easy to avoid while attempting the task. Keep private quiz answers out of the handout.
 4. **Make the next step easy.** Include a short invitation in the learner's language, tied to this lesson. For example, “回到对话可以说‘用新情境考我一道第 2 课的题’，也可以说‘我读到反馈回路，先记在这里’。” Use [assessment](assessment.md) for optional checks within the practice budget. Keep them learner-initiated, light, and free of added reminders.

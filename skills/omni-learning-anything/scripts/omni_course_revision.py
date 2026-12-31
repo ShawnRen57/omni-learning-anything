@@ -23,9 +23,9 @@ def validate_evidence(root, data):
         require(state['answer'] and state['grade'] and state['answer']['id']==ref['answer_id'] and state['grade']['id']==ref['grade_id'], 'Proposal evidence is missing or superseded; inspect the latest feedback and propose again.')
         require(state['grade']['feedback']['verdict'] not in ('needs_review','withdrawn'), 'Resolve disputed evidence before using it for course changes.')
         from omni_study import derived
-        item_id='r_'+store.fingerprint({'quiz':attempt['quiz_hash'],'question':ref['question_id']})[:24]
+        item_id=q.review_id(attempt['quiz_hash'], ref['question_id'])
         item=next(x for x in derived(root) if x['id']==item_id)
-        require(item['judgment'] not in ('clarify','withdrawn') and not item['retired'], 'This frozen question has unresolved or retired evidence; inspect the profile before proposing changes.')
+        require(item['judgment'] not in ('clarify','withdrawn') and not item['retired'] and not item['excluded'], 'This frozen question has unresolved, excluded or retired evidence; inspect the profile before proposing changes.')
 
 
 def validate(root,data):

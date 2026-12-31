@@ -26,7 +26,7 @@
 
 [English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Português](README_pt.md) · [Русский](README_ru.md) · [العربية](README_ar.md)
 
-**[下载 v5.1.0 技能 ZIP](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.1.0/omni-learning-anything-skill-v5.1.0.zip)**
+**[下载 v5.2.0 技能 ZIP](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.2.0/omni-learning-anything-skill-v5.2.0.zip)**
 
 [skills.sh](https://skills.sh/shawnren57/omni-learning-anything/omni-learning-anything) · [安装渠道说明](../../docs/distribution-channels.md)
 
@@ -42,6 +42,7 @@
 | --- | --- |
 | 个性化学习路径 | 从一句想学的主题或明确目标开始，按你的基础、用途和可投入时间规划。 |
 | [随时续学](#resume-learning) | 告诉 Agent 你学到哪一课、哪一节，还有什么没弄懂。下次哪怕只有 5 分钟，也能接着学。 |
+| [根据作答调整教学](#adaptive-learning) | 按知识点回看不同题目中的表现。隔几天想再练，可以换个情境，也可以重做原题。 |
 | 内置学习资源库 | 67 条已有学习路径，加上 68 个新来源。可按机构、主题和资源类型查找公开课、教材、学术书、深度文章及演讲。[浏览新增资源](../../docs/curated-learning-resources.md) |
 | 用母语从零学外语 | 按真实场景学表达，练习看外语懂意思、看母语说或写外语。练习卷与参考答案分开，可混入前几课的内容复习。听辨支持原声或本机合成语音。[查看两套样例](../../examples/languages/README.md) |
 | 中国大陆中小学教材 | 检索小学到普通高中的 1,949 条教材索引，支持「最新版」「2025 版」等说法。索引无法确认时，Agent 会查上游仓库并联网找原书。找到可核验的原书后，可按章节、概念或公式学习，引用教材原图与页码。 |
@@ -71,6 +72,7 @@
 
 | 样例 | 打开就能学 |
 | --- | --- |
+| 一个知识点，三种情境 | [从订机票、取消酒店预订到报销审批，练习判断任务是否完成。](../../examples/adaptive-learning/README.md) |
 | **外语学习** | 用中文学日语，跟着[三天计划](../../examples/languages/zh-ja/plan.md)练问候、请求重复和自我介绍。合上讲义，独立完成[读书会里的三轮对话](../../examples/languages/zh-ja/day03-task.md)，再看[参考回应](../../examples/languages/zh-ja/day03-task-key.md)。也可以试试英语学德语的[第一课](../../examples/languages/en-de/day01.md)和[双向回忆练习](../../examples/languages/en-de/worksheet.md)。 |
 | 中小学教材 | 对照[人教版三年级数学讲义中的长方形原图](../../examples/textbooks/primary-math/Day01.pdf)，解释周长公式里为什么要乘 2。[五份教材样例](../../examples/textbooks/README.md) |
 | 大学公开课 | 从哈佛[积极心理学中文讲义](../../examples/university/positive-psychology-zh/Day01.pdf)或耶鲁[音乐聆听法语讲义](../../examples/university/listening-music-fr/Day01.pdf)开始。[六组大学课程样例](../../examples/university/README.md) |
@@ -83,6 +85,7 @@
 
 | 版本 | 对学习的帮助 |
 | --- | --- |
+| **[v5.2.0](#adaptive-learning)** | 同一知识点可以跨天换题复习。后续讲义会参考你的作答，调整讲解、案例和练习。 |
 | **[v5.1.0](#resume-learning)** | 支持按上次记录的位置续学。新讲义写清本课能学会什么，给出针对性的阅读建议，将练习与参考答案分开，并邀请你按需进行短测。 |
 | **[v5.0.0](../product-scope-v5.md)** | 支持母语学外语、双向练习与独立答案；用标注图帮助理解，并增加 68 个可选学习来源。 |
 | **[v4.2.0](../../skills/omni-learning-anything/references/textbooks.md)** | 按版年或「最新版」查找教材。索引没有合适版本时，自动联网查找并核验原书。 |
@@ -200,13 +203,26 @@ npx skills@latest add ShawnRen57/omni-learning-anything --skill omni-learning-an
 
 换个对话也可以。只要 Agent 能访问同一份课程档案，就能重新打开原讲义，根据剩余时间安排下一步。你可以随时更正位置，也能将位置和待解问题一起清除。无需每天打卡，定时推送按原计划执行。
 
+<a id="adaptive-learning"></a>
+## 根据作答调整教学
+
+助手说“机票订好了”，订单系统里却查不到订单。换个场景，用户只要求取消酒店预订，助手没回话，酒店系统已经显示**已取消**。哪次任务真的完成了？你依据的是哪条记录？
+
+上次答错了，下一课可以对照两个只差一个关键条件的例子。靠提示才答对，下次就少给一点提示。如果你已经能在不同情境下独立答对，讲义就可以少讲些重复内容。没有作答记录时，按原计划学习。
+
+- 「用昨天的知识点换个场景考我，先别给提示。」
+- 「我想把上次那道原题再做一遍。」
+- 「这次为什么换了例子？给我看看依据，再核对一下上次的判分。」
+
+复习由你发起，新题只考原材料涵盖的内容。调整后的讲义仍遵守原定目标和时长。你可以查看判分依据，要求更正反馈。学习记录保留具体表现，不估算掌握率。
+
 ## 轻量自测、反馈与复习
 
 想检查理解时，可要 1–3 道卡片或纯文字小题。Agent 可以换一个情境、让你找出错误，或按学习目标选用原题和概念回忆。出题前会回查所选材料和页码，并重做一遍核对答案。可以说「用 Day01 教过的知识点给我一道新情境题，看看我能不能举一反三」。作答后可查看带出处的反馈和学习记录。
 
 问“今天该复习什么”，可在已有时间预算内安排少量复习；问“这周的回答说明了什么”，可看到有依据的回顾。你能纠正判断、跳过主题，或优先学新课。复习不会额外创建自动测验或计时任务。
 
-未来课程的调整先由你确认，再开启新版本；原计划与历史仍可查阅。还可按需单向导出 Anki CSV 卡片，不自动双向同步。
+调整课程目标、范围或日程需要你确认，原计划和历史记录会保留。你也可以把卡片单向导出为 Anki CSV。
 
 <a id="workbuddy-demo"></a>
 ### WorkBuddy 实测：短测、反馈与计划迭代

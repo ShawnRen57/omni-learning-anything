@@ -1,5 +1,11 @@
 # Changelog
 
+## v5.2.0 — 2026-12-31
+
+- Group checked answers by course concept across lessons. Keep skips, hints, regrades and independent applications distinct. Give learners an original question or a fresh, source-bound case without retiring the original quiz.
+- Choose one relevant change to an upcoming lesson, such as a contrasting case or a shorter recap. Preserve the draft, approved goal, sources and time budget. Explain which observations supported a change and whether the evidence has since changed.
+- Check for near-repeated explanations, provide an independent task after a worked example and keep the solution separate. In offline HTML, tap to enlarge a diagram and open marked solutions when you are ready. See the [worked examples](examples/adaptive-learning/README.md) and the ten localized guides.
+
 ## v5.1.0 — 2026-12-30
 
 - Save a learner-reported day, section and questions in the course archive. Reopen the reviewed lesson in a later chat and fit one point into a short session. Learners can correct their position, close individual questions or clear this record.

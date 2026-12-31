@@ -36,6 +36,9 @@ def validate_document(data,root):
         if not all(s.get(k) for k in ('title','publisher','note','checked_at','published_at')): raise ValueError('Incomplete source metadata.')
         if s['checked_at']!=c.today(root): raise ValueError('Recheck sources on the actual generation date.')
     if not data.get('sections') or not all(s.get('title') and s.get('body') for s in data['sections']): raise ValueError('Sections need title and body.')
+    if 'practice_flow' in data:
+        from omni_lesson_check import practice_flow
+        practice_flow(data)
     text='\n'.join(s['body'] for s in data['sections'])
     if not set(re.findall(r'\[(S\d+)\]',text)).issubset(ids): raise ValueError('Unknown inline source.')
     if not re.search(r'\[S\d+\]',text): raise ValueError('Include inline evidence for key claims.')
@@ -78,6 +81,8 @@ def prepare(root, input_path, key):
             raise ValueError('Plan already rendered; reuse it or create a revised project.')
     else:
         c.check_approval(root, state)
+        from omni_teaching import verify_draft
+        verify_draft(root, input_path)
         day = data.get('day'); action = c.next_action(root)
         if type(day) is not int or key != f'Day{day:02d}' or action.get('day') != day or action['action'] != 'generate':
             raise ValueError('Render only the next ungenerated lesson; reuse existing artifacts.')

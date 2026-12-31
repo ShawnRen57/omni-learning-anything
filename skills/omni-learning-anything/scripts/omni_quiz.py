@@ -12,9 +12,16 @@ from omni_quiz_schema import REVIEWED_SCHEMA, require, text, identifier, key_rev
 def stamp(): return datetime.now(timezone.utc).isoformat()
 
 
-def snapshot(root, key, *, original_units=None):
+def _checked_course(root):
+    state = c.read(root/'state.json')
+    c.check_approval(root, state)
+    c.check_deliveries(root, state)
+    return state
+
+
+def snapshot(root, key, *, original_units=None, _checked_state=None):
     key_revision(key, 1)
-    state = c.read(root/'state.json'); c.check_approval(root, state); c.check_deliveries(root, state)
+    state = _checked_course(root) if _checked_state is None else _checked_state
     manifest = c.reviewed(root, key)
     source = manifest.get('input', f'data/{key}.json'); path = (root/source).resolve()
     require(path.is_relative_to(root) and source in manifest['files'], 'Lesson input must be hash-bound inside this course.')
@@ -33,15 +40,55 @@ def snapshot(root, key, *, original_units=None):
     return lesson, binding, state
 
 
-def quiz(root, key, revision):
+def _frozen(root, key, revision, state=None):
     key_revision(key, revision)
     value = c.read(store.path(root, 'quizzes', f'{key}.v{revision}.json'))
     original_units = {}
-    lesson, binding, _ = snapshot(root, key, original_units=original_units)
+    lesson, binding, _ = snapshot(root, key, original_units=original_units, _checked_state=state)
     require(value['binding'] == binding, 'Quiz lesson/config binding changed; preserve old records and review a new course/version.')
     require(value['definition']['key'] == key and value['definition']['revision'] == revision, 'Quiz revision mismatch.')
     require(value['hash'] == store.fingerprint({'definition': value['definition'], 'binding': binding}), 'Frozen quiz changed.')
     validate_definition(value['definition'], lesson, original_units=original_units)
+    return value, lesson, original_units
+
+
+def quiz(root, key, revision):
+    return _frozen(root, key, revision)[0]
+
+
+def review_id(quiz_hash, question_id):
+    return 'r_' + store.fingerprint({'quiz': quiz_hash, 'question': question_id})[:24]
+
+
+def frozen_index(root):
+    """Validate all days once per profile read. Never persist this cache between calls."""
+    paths = store.quizzes(root)
+    if not paths:
+        return {}, {}
+    state = _checked_course(root)
+    result = {}
+    for path in paths:
+        d = c.read(path)['definition']
+        key, revision = d['key'], d['revision']
+        key_revision(key, revision)
+        require(path.name == f'{key}.v{revision}.json', 'Quiz filename does not match its definition.')
+        result[key, revision] = _frozen(root, key, revision, state)
+    return state, result
+
+
+def attempt_value(root, attempt, *, index=None):
+    """Read the exact reviewed definition, including the isolated single-item variant."""
+    key = attempt['key'], attempt['revision']
+    if index is not None:
+        require(key in index, 'Missing frozen check for this attempt.')
+    value, lesson, units = _frozen(root, *key) if index is None else index[key]
+    if attempt.get('purpose') == 'variant':
+        from omni_variant import bind
+        frozen = attempt.get('variant')
+        require(isinstance(frozen, dict), 'Missing frozen variant.')
+        value = bind(value, lesson, units, attempt.get('review_item'), frozen.get('definition'))
+        require(frozen == value, 'Frozen variant changed.')
+    require(attempt['quiz_hash'] == value['hash'], 'Attempt belongs to a different frozen quiz.')
     return value
 
 
@@ -95,8 +142,8 @@ def cursor(attempt, definition):
 def load_attempt(root, attempt_id):
     records = store.records(root)
     require(attempt_id in records['attempts'], 'Unknown attempt; inspect quiz status.')
-    attempt = records['attempts'][attempt_id]; value = quiz(root, attempt['key'], attempt['revision'])
-    require(attempt['quiz_hash'] == value['hash'], 'Attempt belongs to a different frozen quiz.')
+    attempt = records['attempts'][attempt_id]
+    value = attempt_value(root, attempt)
     return records, attempt, attempt_definition(attempt, value['definition'])
 
 
@@ -133,14 +180,14 @@ def start(root, key, request_id, consent, *, revision=None, new_attempt=False, e
     root = Path(root).resolve(); identifier(request_id); require(text(consent), 'Start requires the actual learner request, not silence or a delivery event.')
     with c.lock(root):
         records = store.records(root)
-        previous = [a for a in records['attempts'].values() if a['key'] == key and a.get('purpose') != 'review']
+        previous = [a for a in records['attempts'].values() if a['key'] == key and a.get('purpose', 'quiz') == 'quiz']
         request = {'consent': consent, 'revision': revision, 'new_attempt': new_attempt, 'extra_time': extra_time}
         for a in previous:
             if request_id in a.get('requests', {}):
                 require(a['requests'][request_id] == request, 'Conflicting start/resume request ID.')
-                return view(a, quiz(root, key, a['revision'])['definition'])
+                return view(a, attempt_value(root, a)['definition'])
         for a in reversed(previous):
-            d = quiz(root, key, a['revision'])['definition']
+            d = attempt_value(root, a)['definition']
             if cursor(a, d):
                 require(not new_attempt, 'Resume or finish the active attempt before retaking.')
                 a.setdefault('requests', {})[request_id] = request
@@ -303,8 +350,11 @@ def status(root):
     root = Path(root).resolve()
     with c.lock(root):
         records = store.records(root); attempts = []
+        _, index = frozen_index(root)
         for a in records['attempts'].values():
-            value = c.read(store.path(root, 'quizzes', f"{a['key']}.v{a['revision']}.json"))
+            value = attempt_value(root, a, index=index)
             attempts.append({'attempt_id': a['id'], 'key': a['key'], 'revision': a['revision'], 'purpose': a.get('purpose', 'quiz'), 'summary': summary(a, attempt_definition(a, value['definition'])), 'paused': paused(a)})
+            if a.get('purpose') == 'variant':
+                attempts[-1]['review_item'] = a['review_item']
         return {'attempts': attempts, 'prepared': [{'key': c.read(p)['definition']['key'], 'revision': c.read(p)['definition']['revision']} for p in store.quizzes(root)],
                 'note': 'Assessment observations only; delivery is separate, silence is unknown, no mastery percentage is inferred.'}

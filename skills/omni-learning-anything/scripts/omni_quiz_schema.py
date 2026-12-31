@@ -33,6 +33,11 @@ def prompt_text(value):
     return re.sub(r'\s+', '', unicodedata.normalize('NFC', value))
 
 
+def stem(value):
+    value = unicodedata.normalize('NFKC', value).casefold()
+    return ''.join(c for c in value if unicodedata.category(c)[0] not in 'CZP')
+
+
 def validate_review(question, sections, allowed, original_units):
     review = question['review']
     fields = {'mode', 'scope', 'solution', 'answer_check'}
@@ -82,6 +87,9 @@ def validate_definition(data, lesson, *, original_units=None):
         ids.append(identifier(q.get('id')))
         kind = q.get('kind'); require(kind in ('choice', 'short', 'open'), 'Use choice, short or open questions.')
         extra = {'options', 'answer_id'} if kind == 'choice' else {'expected_answer', 'rubric'}
+        if reviewed and 'concept_id' in q:
+            require(not identifier(q['concept_id']).startswith('r_'), 'Reserve r_ for untagged review items.')
+            extra.add('concept_id')
         require(set(q) == common | extra, 'Question needs only the documented common fields and its type-specific answer fields.')
         require(all(text(q[x]) for x in ('prompt', 'objective', 'response_hint', 'explanation')), 'Question, outcome, response guidance and explanation must be nonempty text.')
         actions = q['actions']

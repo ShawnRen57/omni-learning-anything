@@ -62,6 +62,10 @@ Optional hash-bound config `materials={policy,selections}` uses strict/supplemen
 
 Use `OMNI study continue [--minutes N] [--day N]` for a learner returning to a course. `study mark` saves a reported position or correction, `study resolve` closes an open question and `study clear-position --confirm` removes the position and questions. See [examples and field meanings](study.md#resume-learning). These actions operate independently of delivery, quiz grading and scheduling.
 
+## Adaptive learning
+
+`study concepts` groups verified attempts. `study variant` freezes one new case without retiring the original. `study teaching`, `study adapt` and `study why` select and explain a single change within the approved day. See [commands, private inputs and examples](adaptive.md).
+
 ## Review and future course revisions
 
 `study plan/profile/evidence/report/annotate/settings/start/anki/propose/proposal/apply/forget` support learner-started review, inspectable evidence, private self-reports, one-way Anki CSV and confirmed separate future courses. `study start` returns an isolated attempt ID; use existing `quiz` answer/feedback controls with it. `review --key` remains document visual-review recording. Exact semantics, budgets, proposal schema and deletion boundaries: [study](study.md). No new scheduled tasks or automatic course changes.

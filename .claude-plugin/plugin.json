@@ -1,7 +1,7 @@
 {
   "name": "omni-learning-anything",
-  "version": "5.1.0",
-  "description": "Learn from curated courses, books, articles and talks, or study a new language through your own. Resume at your saved section, revisit questions and practice with illustrated lessons and source-grounded checks.",
+  "version": "5.2.0",
+  "description": "Learn from curated courses, books, articles and talks, or study a new language through your own. Resume a lesson, apply what you learned in a new situation and adapt the next example to your answers.",
   "homepage": "https://github.com/ShawnRen57/omni-learning-anything",
   "license": "MIT",
   "author": {
