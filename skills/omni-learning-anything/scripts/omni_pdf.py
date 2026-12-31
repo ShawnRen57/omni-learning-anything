@@ -41,7 +41,7 @@ def executable(name):
     return None
 
 
-from omni_document import validate_document, markdown_figure, material_markdown
+from omni_document import validate_document, markdown_figure, material_markdown, primary_artifact
 
 
 PREAMBLE=r'''\documentclass[11pt]{article}
@@ -112,35 +112,15 @@ def render(root,input_path,key,export_formats=()):
     root=Path(root).resolve(); input_path=Path(input_path).resolve()
     if not input_path.is_relative_to(root): raise ValueError('Input must be inside project.')
     with c.lock(root):
-        state=c.read(root/'state.json'); plan=c.read(root/'plan.json'); c.validate_plan(plan)
-        data=c.read(input_path)
-        if key=='plan':
-            if input_path!=root/'plan.json': raise ValueError('Plan renderer must use canonical plan.json.')
-            if state['lessons']: raise ValueError('A started curriculum must be preserved; create a new project for revisions.')
-            if (root/'manifests/plan.json').exists(): raise ValueError('Plan already rendered. Reuse it, or archive this project and create a revised project.')
-        else:
-            c.check_approval(root,state)
-            from omni_teaching import verify_draft
-            verify_draft(root, input_path)
-            day=data.get('day'); action=c.next_action(root)
-            if not isinstance(day,int) or key!=f'Day{day:02d}' or action.get('day')!=day or action['action']!='generate': raise ValueError('Render only the next ungenerated lesson; reuse existing artifacts.')
-            if data.get('title')!=plan['days'][day-1]['topic']: raise ValueError('Lesson title differs from approved plan.')
-            config=c.read(root/'config.json')
-            reading=data.get('reading_minutes'); practice=data.get('practice_minutes')
-            if type(reading) is not int or reading<1 or type(practice) is not int or practice<0:
-                raise ValueError('Reading minutes must be a positive integer; practice minutes a nonnegative integer.')
-            mins=reading+practice
-            if not 1<=mins<=config['daily_minutes']: raise ValueError('Lesson exceeds agreed time budget.')
-        validate_document(data,root)
-        from omni_courses import validate_course_plan,with_context
-        config=c.read(root/'config.json');validate_course_plan(config,plan)
-        data=with_context(data,config,plan)
+        from omni_document import prepare
+        data, plan, config = prepare(root, input_path, key)
         compiler=executable('xelatex')
         if not compiler: raise RuntimeError('XeLaTeX missing. Follow references/setup.md; no substitute PDF engine.')
         for d in ('pdf','sources','assets','manifests','previews'): (root/d).mkdir(exist_ok=True)
         safe_topic=re.sub(r'[<>:"/\\|?*\x00-\x1f]','_',plan['topic']).strip(' .')[:70]
         title=re.sub(r'[<>:"/\\|?*\x00-\x1f]','_',data['title']).strip(' .')[:90]
         stem=safe_topic+'_学习计划' if key=='plan' else f'{safe_topic}_每日学习_{key}_{title}'
+        if 'instant' in config: stem = title or 'lesson'
         figure=(root/data['figure']['path']).resolve()
         img='figure-'+c.digest(figure)[:12]+figure.suffix.lower(); image_path=root/'assets'/img
         if figure!=image_path: shutil.copyfile(figure,image_path)
@@ -150,6 +130,9 @@ def render(root,input_path,key,export_formats=()):
         tex=[r'{\LARGE\bfseries\color{ink} '+e(data['title'])+r'}\par',e(subtitle)+r'\par\vspace{6pt}']
         md=['# '+data['title'],subtitle]
         for i,s in enumerate(data['sections']):
+            if data.get('practice_flow', {}).get('solution') == i + 1:
+                tex.append(r'\clearpage')
+                md.append('---')
             tex.extend([r'\Needspace{5\baselineskip}\section*{'+e(s['title'])+'}',e(s['body'])]); md.extend(['## '+s['title'],s['body']])
             if i==min(1,len(data['sections'])-1):
                 tex.extend([r'\begin{center}\includegraphics[width=\linewidth,height=0.26\textheight,keepaspectratio]{../assets/'+img+r'}\par',r'{\small '+e(caption(data['figure']))+r'}\par',r'{\footnotesize '+e(data['figure']['credit'])+r'}\end{center}'])
@@ -184,7 +167,7 @@ def render(root,input_path,key,export_formats=()):
         for n in range(len(doc)):
             target=root/'previews'/f'{key}-{n+1:02d}.png'; doc[n].render(scale=1.25).to_pil().save(target); preview_paths.append(str(target.relative_to(root)))
         doc.close()
-        files=[input_path,root/'plan.json',root/'config.json',pdf,texfile,mdfile,image_path,*[root/p for p in preview_paths]]
+        files=[input_path,*c.context_files(root, config),pdf,texfile,mdfile,image_path,*[root/p for p in preview_paths]]
         artifacts={'pdf':str(pdf.relative_to(root)),'markdown':str(mdfile.relative_to(root))}
         if 'docx' in export_formats:
             from omni_document import write_docx
@@ -195,7 +178,7 @@ def render(root,input_path,key,export_formats=()):
             path=root/'sources'/(stem+'.html');path.write_text(serialize(data,plan,config,image_path,c.today(root),key),encoding='utf-8')
             files.append(path);artifacts['html']=str(path.relative_to(root))
         report['figure']=str(image_path.relative_to(root))
-        manifest={'input':str(input_path.relative_to(root)),'artifact':str(pdf.relative_to(root)),'artifacts':artifacts,'key':key,'pdf':str(pdf.relative_to(root)),'created_at':c.today(root),'files':{str(p.relative_to(root)):c.digest(p) for p in files},'previews':preview_paths,'reviewed_at':None,'report':report,'layout_warnings':len(re.findall('Overfull',log))}
+        manifest={'input':str(input_path.relative_to(root)),'artifact':primary_artifact(config, artifacts, 'pdf'),'artifacts':artifacts,'key':key,'pdf':str(pdf.relative_to(root)),'created_at':c.today(root),'files':{str(p.relative_to(root)):c.digest(p) for p in files},'previews':preview_paths,'reviewed_at':None,'report':report,'layout_warnings':len(re.findall('Overfull',log))}
         c.save(root/'manifests'/(key+'.json'),manifest)
         return manifest
 

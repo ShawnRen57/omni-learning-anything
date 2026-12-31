@@ -26,20 +26,21 @@
 
 [English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Português](README_pt.md) · [Русский](README_ru.md) · [العربية](README_ar.md)
 
-**[下载 v5.2.0 技能 ZIP](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.2.0/omni-learning-anything-skill-v5.2.0.zip)**
+**[下载 v5.3.0 技能 ZIP](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.3.0/omni-learning-anything-skill-v5.3.0.zip)**
 
 [skills.sh](https://skills.sh/shawnren57/omni-learning-anything/omni-learning-anything) · [安装渠道说明](../../docs/distribution-channels.md)
 
 </div>
 
-**用中文上第一节日语课，花一小时读懂一场 TED 演讲，或用一个月精读一本书。从你想学会的那件事开始。**
+**花一节课弄懂一个公式，或用一个月读透一本书。学多深、学多久，由你决定。**
 
-把“我想学……”变成走得下去的学习计划。你可以从 135 个内置来源中挑选，也可以拿自己的书、论文或学校教材来学。先确认计划，再开始每日学习。
+你可以从 135 个内置来源中挑选，也可以带上自己的书、论文或学校教材。只学一个知识点，直接拿到讲义。想系统学习，先看计划，确认后再开课。
 
 试试 **“我日语零基础，用中文教我，目标是第一次上课时能自我介绍”**，或 **“找一场关于讲故事的 TED 演讲，带我用一小时读懂它”**。
 
 | 功能名称 | 功能简介 |
 | --- | --- |
+| [即问即学](#instant-learning) | 围绕一个概念、一个公式、一章书或一篇文章直接生成讲义。学完可以做道新题，看看自己能否举一反三。 |
 | 个性化学习路径 | 从一句想学的主题或明确目标开始，按你的基础、用途和可投入时间规划。 |
 | [随时续学](#resume-learning) | 告诉 Agent 你学到哪一课、哪一节，还有什么没弄懂。下次哪怕只有 5 分钟，也能接着学。 |
 | [根据作答调整教学](#adaptive-learning) | 按知识点回看不同题目中的表现。隔几天想再练，可以换个情境，也可以重做原题。 |
@@ -48,7 +49,7 @@
 | 中国大陆中小学教材 | 检索小学到普通高中的 1,949 条教材索引，支持「最新版」「2025 版」等说法。索引无法确认时，Agent 会查上游仓库并联网找原书。找到可核验的原书后，可按章节、概念或公式学习，引用教材原图与页码。 |
 | 用自己的材料学习 | 导入 PDF、DOCX、EPUB、PPTX、HTML、Markdown、TXT、SRT 或 VTT，选择页码、章节或时间段，以及是否补充外部资料。 |
 | 来源与扩展阅读 | 关键讲解可回溯到原书页码、章节、时间戳，或有核验日期和链接的网络来源。 |
-| 先看计划再开课 | 先审阅每天学什么、预计花多久，确认后再开始生成课程。 |
+| 系统课程先确认计划 | 先看每天学什么、预计花多久，确认安排后再开始系统课程。 |
 | 教学配图与读图练习 | 新图附读图问题、可定位的观察线索和来源。比较图看对应关系，流程图顺着箭头找变化，教材图可对照原页观察细节。 |
 | 十种学习语言 | 学习计划和材料的语言可独立于原资料选择，阿拉伯语支持从右向左排版。 |
 | 四种本地格式 | 输出 PDF、内嵌图片的离线 HTML、DOCX 或 Markdown。 |
@@ -72,6 +73,7 @@
 
 | 样例 | 打开就能学 |
 | --- | --- |
+| **即问即学** | [长方形的周长为什么要乘 2？跟着教材原图走一圈。](../../examples/instant-learning/README.md) |
 | 一个知识点，三种情境 | [从订机票、取消酒店预订到报销审批，练习判断任务是否完成。](../../examples/adaptive-learning/README.md) |
 | **外语学习** | 用中文学日语，跟着[三天计划](../../examples/languages/zh-ja/plan.md)练问候、请求重复和自我介绍。合上讲义，独立完成[读书会里的三轮对话](../../examples/languages/zh-ja/day03-task.md)，再看[参考回应](../../examples/languages/zh-ja/day03-task-key.md)。也可以试试英语学德语的[第一课](../../examples/languages/en-de/day01.md)和[双向回忆练习](../../examples/languages/en-de/worksheet.md)。 |
 | 中小学教材 | 对照[人教版三年级数学讲义中的长方形原图](../../examples/textbooks/primary-math/Day01.pdf)，解释周长公式里为什么要乘 2。[五份教材样例](../../examples/textbooks/README.md) |
@@ -85,6 +87,7 @@
 
 | 版本 | 对学习的帮助 |
 | --- | --- |
+| **[v5.3.0](#instant-learning)** | 只学一课，无需确认学习计划或设置定时任务。想继续学，可以沿用已核实的材料和学习背景。 |
 | **[v5.2.0](#adaptive-learning)** | 同一知识点可以跨天换题复习。后续讲义会参考你的作答，调整讲解、案例和练习。 |
 | **[v5.1.0](#resume-learning)** | 支持按上次记录的位置续学。新讲义写清本课能学会什么，给出针对性的阅读建议，将练习与参考答案分开，并邀请你按需进行短测。 |
 | **[v5.0.0](../product-scope-v5.md)** | 支持母语学外语、双向练习与独立答案；用标注图帮助理解，并增加 68 个可选学习来源。 |
@@ -99,7 +102,7 @@
 <a id="university-courses"></a>
 ## 选择内置课程与学习资源
 
-可以按标题、主题或机构找资料。试试 **“推荐一场关于语言的 TED 演讲”** 或 **“带我学耶鲁的《现代诗歌》”**。选好课程、章节或讲座，再告诉 Agent 学习语言和可用时间，就能先审阅计划。
+可以按标题、主题或机构找资料。试试 **“推荐一场关于语言的 TED 演讲”** 或 **“带我学耶鲁的《现代诗歌》”**。选一个章节或一场讲座就能学一课。想系统学习时，再告诉 Agent 学习语言和可用时间，确认课程计划。
 
 点击标题可打开原始来源。若出版社仅提供书目介绍，可用自己有权阅读的章节来学。 [课程版本与授课者](../course-catalog-sources.md) · [资源获取说明](../curated-learning-resources.md)
 
@@ -142,7 +145,7 @@
 
 支持 PDF、TXT、Markdown、HTML、DOCX、EPUB、PPTX、SRT 和 VTT。可指定章节、页码或时间戳，并决定是否允许外部补充。讲解与自测会追溯到选定的原文位置。旧版 DOC、RTF 需先通过可信工具转换。
 
-想法模糊也能开始，比如“我想懂一点经济学”。Agent 会提出可选方向，说明假设，只追问会影响课程的问题；目标清楚时则直接进入计划。
+想法模糊也能开始，比如“我想懂一点经济学”。Agent 会建议几个方向，只追问影响学习的关键信息。你可以先挑“机会成本”学一课。
 
 <a id="choose-your-learning-language"></a>
 ## 选择学习语言
@@ -182,7 +185,16 @@ npx skills@latest add ShawnRen57/omni-learning-anything --skill omni-learning-an
 
 没有 Node.js，也可下载上方 ZIP，通过客户端技能上传或请 Agent 协助安装。`skills.sh` 已上线；SkillHub 当前上架版本为 v2.6.0。各渠道可用版本请查看渠道说明。
 
-## 试着开始第一门课
+<a id="instant-learning"></a>
+## 即问即学
+
+> 「用人教版小学三年级数学上册的原图，给孩子讲清楚长方形周长为什么要乘 2。只学这一课。」
+
+Agent 会核对教材和原图，只追问影响讲解的关键信息。孩子能直接拿到适合这个年龄的图文讲义，跟着例题练一练。无需先确认计划，也不会创建定时任务。想知道学懂了没有，可以请 Agent 出题并反馈。只想查个事实，直接问就好。
+
+「孩子听懂了，接下来带他学完这一章。」Agent 可以沿用已核实的教材版本，结合孩子的学习基础拟定整章计划，等你确认后再开课。
+
+## 开始一门系统课程
 
 ```text
 展示内置课程。以哈佛 CS50x 2026 为来源。
@@ -193,7 +205,7 @@ npx skills@latest add ShawnRen57/omni-learning-anything --skill omni-learning-an
 
 也可以说：“用每天 15 分钟带我读这本 EPUB 的前两章”，或“用耶鲁《金融市场》2011 版帮我理解金融机构”。
 
-确认计划后，请 Agent 开始第一课。如果 Agent 支持定时任务，可以约定时间和时区。到点开始生成，完成检索与检查后交付。
+确认课程计划后，请 Agent 开始第一课。如果 Agent 支持定时任务，可以约定时间和时区。到点开始生成，完成检索与检查后交付。
 
 <a id="resume-learning"></a>
 ## 随时续学

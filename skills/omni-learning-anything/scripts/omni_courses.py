@@ -316,6 +316,8 @@ def with_context(data,config,plan):
     if not config.get('course_pathway'):return data
     result=copy.deepcopy(data);binding=config['course_pathway']
     units=binding['unit_ids'] if 'day' not in data else plan['days'][data['day']-1]['course_units']
+    if 'practice_flow' in result:
+        result['practice_flow'] = {k:v+1 for k,v in data['practice_flow'].items()}
     result['sections']=[context_section(binding,units,config.get('language','zh')),*result['sections']]
     return result
 

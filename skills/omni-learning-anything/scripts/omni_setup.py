@@ -23,7 +23,7 @@ def plan(platform,mode=None,*,material_format=None):
     try:ZoneInfo('UTC')
     except ZoneInfoNotFoundError:modules.append('tzdata')
     if 'docx' in formats:modules+=['docx','PIL']
-    if 'pdf' in formats:modules+=['pypdf','pypdfium2'];tools.append({'name':'XeLaTeX','next_action':'Check the existing official TeX distribution; compile and inspect the actual plan to verify packages/fonts.'})
+    if 'pdf' in formats:modules+=['pypdf','pypdfium2'];tools.append({'name':'XeLaTeX','next_action':'Check the existing official TeX distribution; compile and inspect the selected document to verify packages and fonts.'})
     if material_format=='pdf' and 'pypdf' not in modules:modules.append('pypdf')
     if mode in ('api','mcp'):modules.append('requests')
     if platform=='tencent' and mode=='mcp':modules.append('keyring')
@@ -43,5 +43,5 @@ def plan(platform,mode=None,*,material_format=None):
             'packages':packages,'missing_modules':missing,
             'pip_argv':[sys.executable,'-m','pip','install',*[PACKAGES[m] for m in missing]] if missing else [],
             'tools':tools,'authorization':'unknown' if cloud else 'not_required','native_discovery':'unknown',
-            'next_action':'Use/reuse the selected named connection; ask only for missing location/official authorization, then doctor and actual plan publish/readback.' if cloud else 'Confirm the external course folder, run doctor with selected settings, render and inspect the actual plan.',
+            'next_action':'Use/reuse the selected named connection; ask only for missing location/official authorization, then run doctor and verify the requested document after publishing.' if cloud else 'Use a private archive outside the skill, run doctor with selected settings, then render and inspect the lesson or course plan.',
             'note':'Agent-operated recipe only. Use a supported interpreter/isolated environment outside the Skill folder. No dependency install, authorization, discovery or successful delivery is inferred.'}

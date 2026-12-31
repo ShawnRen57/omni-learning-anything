@@ -1,5 +1,6 @@
 """Read-only editorial comparisons before rendering a new lesson."""
 from pathlib import Path
+import re
 
 import omni_core as core
 from omni_document import prepare
@@ -19,10 +20,15 @@ def practice_flow(data):
     example, task, solution = (flow[k] for k in keys)
     require(1 <= example < task < solution <= len(data['sections']),
             'Show a worked example, then a separate task, then a later solution.')
-    bodies = [stem(data['sections'][flow[k] - 1]['body']) for k in keys]
+    def words(value):
+        return stem(re.sub(r'\[S\d+\]', '', value))
+
+    parts = [data['sections'][flow[k] - 1] for k in keys]
+    bodies = [words(section['body']) for section in parts]
     require(all(bodies) and len(set(bodies)) == 3, 'Give the learner a distinct example, task and explanation.')
-    require(len(bodies[2]) < 12 or bodies[2] not in bodies[1],
-            'Keep the model solution out of the practice prompt.')
+    visible = [bodies[1], words(parts[1]['title']), words(parts[2]['title'])]
+    require(len(bodies[2]) < 12 or all(bodies[2] not in field for field in visible),
+            'Keep the model solution out of the practice prompt and visible headings.')
     return flow
 
 
@@ -99,6 +105,13 @@ def analyze(root, draft, plan):
         review.append('Give space to try before showing the solution. Offer an optional short check.')
     else:
         review.append('Keep the zero-minute practice allocation. Offer extra practice only by agreement.')
+    flow = practice_flow(draft)
+    if flow:
+        review.append('Solve the task with the key hidden. Point to the taught step that justifies the answer '
+                      'and explain why one plausible alternative fails.')
+        example, task = (draft['sections'][flow[k]-1]['body'] for k in ('example', 'task'))
+        if re.sub(r'\d+', '#', stem(example)) == re.sub(r'\d+', '#', stem(task)):
+            review.append('The task only changes numbers. Check whether the learner must make a new decision.')
     for earlier in range(max(1, day - 2), day):
         key = f'Day{earlier:02d}'
         comparison = _compare(root, key, draft, figure_hash)
@@ -117,7 +130,7 @@ def analyze(root, draft, plan):
         'topic': target['topic'],
         'planned_outcome': target.get('can_do') or target.get('objective'),
         'practice_minutes': draft['practice_minutes'],
-        'practice_flow': practice_flow(draft),
+        'practice_flow': flow,
         'comparisons': comparisons,
         'author_review': review,
     }

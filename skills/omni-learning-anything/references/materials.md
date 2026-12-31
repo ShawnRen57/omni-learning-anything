@@ -6,7 +6,7 @@ Use when the learner provides a book/paper/document, course files, a transcript 
 
 | Input | Route and truthful locator |
 | --- | --- |
-| Text PDF | Optional pypdf; original 1-based PDF page plus chunk. Scanned/empty pages are explicitly excluded; no bundled OCR. Printed page numbers may differ. |
+| Text PDF | Use pypdf with original 1-based PDF pages and chunk locators. For Fandol GB1 text without a Unicode map, install pypdfium2 (>=4,<6) if requested and repeat the import with `--retry`. Scanned/empty pages are explicitly excluded; no bundled OCR. Printed page numbers may differ. |
 | TXT / MD / Markdown | UTF-8/UTF-16 with BOM/GB18030 text; headings/line ranges and chunks. Unsupported encoding needs a readable conversion. |
 | HTML / HTM / XHTML / webpage | Passive text extraction with headings/blocks; scripts/styles/embedded active content are not executed. The agent opens the real URL through host tools, captures the actual page locally, then imports it with the public canonical URL. No unrestricted URL downloader is bundled. Verify the main article, access and completeness. |
 | DOCX | Passive package XML, headings and paragraph order; no original page claim. Tables/media/formulas/layout need original inspection. |

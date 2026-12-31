@@ -147,7 +147,7 @@ def archive_files(archive,sha256):
 def install(archive,destination,sha256,*,update=False):
     version,files=archive_files(archive,sha256);target=Path(destination).absolute();no_symlinks(target);target=target.resolve()
     require(target.name==NAME,'Destination must be the exact omni-learning-anything Skill folder, outside course archives.')
-    require(not any(all((parent/name).is_file() for name in ('config.json','plan.json','state.json')) for parent in target.parents), 'Install Skill files outside existing course archives.')
+    require(not any(all((parent/name).is_file() for name in ('config.json','state.json')) for parent in target.parents), 'Install Skill files outside existing course archives.')
     target.parent.mkdir(parents=True,exist_ok=True)
     lock=target.parent/('.'+NAME+'.install-lock')
     try:lock.mkdir()

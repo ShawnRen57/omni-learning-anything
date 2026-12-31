@@ -2,30 +2,36 @@
 name: omni-learning-anything
 slug: omni-learning-anything
 displayName: Omni Learning Anything
-summary: Learn from courses, books, talks and language lessons. Return to your saved place, try fresh cases and adapt later lessons to your answers.
-version: 5.2.0
+summary: Learn one idea now, build a course or pick up where you left off. Try new cases and get feedback grounded in your sources.
+version: 5.3.0
 tags: [education, learning, study-plan, latex, pdf]
 homepage: https://github.com/ShawnRen57/omni-learning-anything
-description: Start or continue a personal course with illustrated lessons and optional practice. Use when a learner asks for a study plan, wants to save where they stopped, continue after a break, revisit an open question, practice a previous concept in a new situation or adapt lessons to earlier answers. Work from goals, curated courses, books, talks, articles, Chinese K–12 textbooks, personal materials or a foreign language taught through the learner's own language. Leave standalone factual questions to ordinary chat.
+description: Teach one concept, formula, problem, article or chapter now (即问即学), or start and continue a personal course with illustrated lessons and optional practice. Use when a learner asks for a study plan, wants to save where they stopped, continue after a break, revisit an open question, practice a previous concept in a new situation or adapt lessons to earlier answers. Work from goals, curated courses, books, talks, articles, Chinese K–12 textbooks, personal materials or a foreign language taught through the learner's own language. Leave standalone factual questions to ordinary chat.
 license: MIT
 metadata:
-  version: "5.2.0"
+  version: "5.3.0"
   runtime: "Python 3.10+; host research, files and document viewing. PDF alone requires XeLaTeX. Cloud delivery defaults to official APIs/CLI with guided authorization; Obsidian uses a local Vault."
 ---
 
 # Omni Learning Anything
 
-Turn “I want to learn X” into a coherent course. The agent researches and teaches; bundled scripts export documents and track verified delivery; the host schedules and notifies. Installing the skill does not grant missing tools, cloud permissions or credentials.
+Match the learner’s immediate goal to one focused lesson or a course. The agent researches and teaches; bundled scripts export documents and track verified delivery; the host schedules and notifies. Installing the skill does not grant missing tools, cloud permissions or credentials.
+
+## Choose the smallest useful response
+
+- A fact, translation or calculation alone stays in chat. A request to **teach** one point, work through a problem, explain a specific reading or make a short illustrated lesson goes straight to [instant learning](references/instant.md). For “给三年级孩子讲懂长方形的周长为什么要乘二” or “Teach me this article in eight minutes”, start with the explanation. Skip course intake, the plan, approval and scheduling. Honor explicit format, time and source limits. Ask only if the missing fact would materially change the explanation.
+- For a follow-up about an existing lesson, reuse that archive. For “这节课不错，带我学完整章”, follow [expand a lesson](references/instant.md#expand-a-lesson). A new course still needs its own plan and learner approval.
+- A broad goal, ordered series, study plan or recurring lessons follow course intake below. An explicit one-day **plan** still gets a plan. Never infer permission to schedule from duration alone.
 
 ## Install or continue
 
 For installation, read [install](references/install.md), keep the self-contained bundle, run `installation inspect` and verify the selected host native inventory/enabled state. Resolve the actual discovered command name; do not assume every host exposes the same name. Keep course archives and virtual environments outside the installed bundle; use its original manager for upgrades and preserve external course/connection data. Read [setup](references/setup.md) for the selected format's dependencies.
 
-For an existing course, identify the correct archive and read `config.json`, `plan.json` and `state.json`. For “继续学习”, “pick up where I left off”, a stopping point or an unresolved question, go directly to [resume learning](references/study.md#resume-learning). Run `study continue` in that archive and reopen the indicated lesson. Save only explicit learner reports with `study mark`. The top-level `next` and `resume` commands control delivery. Never use them to infer reading progress or restart a paused schedule when a learner wants to read.
+For an existing archive read `config.json`, `state.json` and the course’s `plan.json` or the instant lesson’s `data/Day01.json`. For “继续学习”, “pick up where I left off”, a stopping point or an unresolved question, go directly to [resume learning](references/study.md#resume-learning). Run `study continue` in that archive and reopen the indicated lesson. Save only explicit learner reports with `study mark`. The top-level `next` and `resume` commands control delivery. Never use them to infer reading progress or restart a paused schedule when a learner wants to read.
 
 For delivery, check pending `receipts/` and the recent two lessons. Legacy courses without `delivery` retain PDF mode and historical hashes. Never copy another learner's identity/progress, reset archives or silently migrate an approved destination. Changing a started course's settings requires a new course version with approval.
 
-## Intake and destination
+## Course intake and destination
 
 For a talk (including TED), article, book, textbook series or lecture, also search the curated library with `courses resources`. After selecting a resource inspect the actual source and choose a scope that fits a single work or series. For a named course or open reference, a request for the built-in catalog, or installation/first use without a topic, read [course pathways](references/courses.md). Match the provider, edition and instructor when published. Inspect the actual sources, explain any access limits, and bind the ordered pathway snapshot. Preserve the correspondence to original sessions when adapting the pace. If undecided, briefly offer varied choices in the current conversation. Clarify ambiguous matches and offer to research unknown courses separately.
 

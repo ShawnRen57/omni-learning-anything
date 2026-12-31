@@ -75,7 +75,10 @@ def import_file(root,file,*,material_id=None,url=None,retry=False,max_file=None,
             if pdf_ocr is not None: options['pdf_ocr'] = pdf_ocr
             try:parsed=read(captured, **options)
             except ReaderError as error:parsed={'kind':file.suffix.lstrip('.'),'status':'failed','units':[],'warnings':[str(error)],'missing_pages':[],'total_pages':None}
-            except ModuleNotFoundError:parsed={'kind':file.suffix.lstrip('.'),'status':'needs_dependency','units':[],'warnings':['Install selected PDF reader requirements, or provide TXT/DOCX.'],'missing_pages':[],'total_pages':None}
+            except ModuleNotFoundError as error:
+                message = ('Install pypdfium2>=4,<6 for this unmapped Fandol PDF, then retry import.'
+                           if error.name == 'pypdfium2' else 'Install selected PDF reader requirements, or provide TXT/DOCX.')
+                parsed={'kind':file.suffix.lstrip('.'),'status':'needs_dependency','units':[],'warnings':[message],'missing_pages':[],'total_pages':None}
             except Exception:parsed={'kind':file.suffix.lstrip('.'),'status':'failed','units':[],'warnings':['Extraction failed or input is unsafe/unreadable; provide a simpler authorized text copy.'],'missing_pages':[],'total_pages':None}
             value=dict(parsed,id=material_id,version=version,title=title or file.name,imported_at=datetime.now(timezone.utc).isoformat())
             if url:value['url']=url

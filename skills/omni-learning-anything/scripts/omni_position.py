@@ -21,7 +21,7 @@ def _anchor(state, day, section=None):
 def _load(root):
     state = core.read(root / 'state.json')
     core.check_approval(root, state)
-    binding = {'plan': state['approved_plan'], 'config': state['approved_config']}
+    binding = state.get('instant_binding') or {'plan': state['approved_plan'], 'config': state['approved_config']}
     path = store.path(root, FILE)
     if not path.exists():
         return state, {'schema': 1, 'binding': binding, 'position': None, 'questions': []}
@@ -89,7 +89,7 @@ def resume(root, *, day=None, minutes=None):
     """Suggest one reading step. Neither a lookup nor a preview moves the bookmark."""
     root = Path(root).resolve()
     state, record = _load(root)
-    plan = core.read(root / 'plan.json')
+    plan = core.curriculum(root)
     cap = core.read(root / 'config.json').get('daily_minutes')
     require(minutes is None or (type(minutes) is int and minutes > 0), 'Use a positive minute budget.')
     if cap:

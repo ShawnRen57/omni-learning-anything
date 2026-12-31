@@ -1,6 +1,7 @@
 """Bounded passive readers with an optional caller-provided PDF text extractor."""
 import re,posixpath,shutil,subprocess
 import xml.etree.ElementTree as ET
+from contextlib import ExitStack
 from html.parser import HTMLParser
 from pathlib import Path,PurePosixPath
 from urllib.parse import unquote,urlsplit
@@ -77,6 +78,33 @@ def html_blocks(value):
     parser=HTML();parser.feed(value);parser.flush();return parser.blocks
 
 
+def _needs_gb1_map(page):
+    """Some XeLaTeX Fandol subsets omit ToUnicode. Raw glyph IDs are not text."""
+    resources = page.get('/Resources')
+    fonts = resources.get_object().get('/Font') if resources else None
+    if fonts:
+        for raw in fonts.get_object().values():
+            font = raw.get_object()
+            if '/ToUnicode' in font or 'Fandol' not in str(font.get('/BaseFont', '')):
+                continue
+            for child in font.get('/DescendantFonts', []):
+                meta = child.get_object().get('/CIDSystemInfo')
+                if meta:
+                    info = meta.get_object()
+                    if info.get('/Registry') == 'Adobe' and info.get('/Ordering') == 'GB1':
+                        return True
+    return False
+
+
+def _mapped_text(document, index):
+    with ExitStack() as stack:
+        page = document[index]
+        stack.callback(page.close)
+        text = page.get_textpage()
+        stack.callback(text.close)
+        return text.get_text_bounded()
+
+
 def read(path, *, max_file=MAX_FILE, pdf_ocr=None):
     path=Path(path);kind=path.suffix.lower().lstrip('.');units=[];warnings=[];missing=[];total_pages=None
     if path.stat().st_size>max_file:raise ReaderError(f'File exceeds the {max_file//(1024*1024)} MiB import budget; split it first.')
@@ -114,7 +142,8 @@ def read(path, *, max_file=MAX_FILE, pdf_ocr=None):
         warnings.append('Transcript evidence only; audio/video was not inspected or transcribed.')
     elif kind=='pdf':
         from pypdf import PdfReader
-        with path.open('rb') as stream:
+        with path.open('rb') as stream, ExitStack() as stack:
+            mapped = None
             reader=PdfReader(stream)
             if reader.is_encrypted:raise ReaderError('Encrypted PDF needs an accessible user-provided copy; no password/DRM bypass.')
             total_pages=len(reader.pages)
@@ -122,6 +151,12 @@ def read(path, *, max_file=MAX_FILE, pdf_ocr=None):
             for i,p in enumerate(reader.pages,1):
                 if pdf_ocr and i in pdf_ocr:
                     value = pdf_ocr[i](path, i)
+                elif _needs_gb1_map(p):
+                    if mapped is None:
+                        import pypdfium2 as pdfium
+                        mapped = stack.enter_context(pdfium.PdfDocument(path))
+                        warnings.append('PDFium mapped Fandol GB1 text without ToUnicode. Check the original pages.')
+                    value = _mapped_text(mapped, i - 1)
                 else:
                     try:value=p.extract_text() or ''
                     except Exception:value=''

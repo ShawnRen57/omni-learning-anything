@@ -121,7 +121,12 @@ def validate_definition(data, lesson, *, original_units=None):
             options = q['options']; require(isinstance(options, list) and 2 <= len(options) <= 6, 'A single-choice question needs 2–6 options.')
             option_ids = []; option_texts = []
             for option in options:
-                require(isinstance(option, dict) and set(option) == {'id', 'text', 'feedback'} and text(option['text']) and text(option['feedback']), 'Options need stable id, displayed text and private feedback.')
+                fields = {'id', 'text', 'feedback'}
+                if reviewed and isinstance(option, dict) and 'next_step' in option:
+                    fields.add('next_step')
+                    require(text(option['next_step']), 'An option next_step must be nonempty text.')
+                    cited_text(option['next_step'], allowed)
+                require(isinstance(option, dict) and set(option) == fields and text(option['text']) and text(option['feedback']), 'Options need stable id, displayed text and private feedback.')
                 option_ids.append(identifier(option['id'])); option_texts.append(unicodedata.normalize('NFKC', option['text']).strip().casefold())
                 cited_text(option['feedback'], allowed)
             require(len(set(option_ids)) == len(options) and len(set(option_texts)) == len(options), 'Option IDs and normalized option texts must be unique.')

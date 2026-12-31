@@ -11,6 +11,7 @@ from omni_quiz_schema import require, text, identifier
 
 def binding(root):
     state=c.read(root/'state.json');c.check_approval(root,state);c.check_deliveries(root,state)
+    c.require_course(state)
     return {'config':c.digest(root/'config.json'),'plan':c.digest(root/'plan.json'),'delivered':store.fingerprint(state['lessons'])}
 
 
@@ -35,6 +36,10 @@ def validate(root,data):
     old=c.read(root/'config.json')
     require(data['config'].get('delivery')==old.get('delivery'), 'Destination changes use the separate connection/approval flow, not a pace revision.')
     validate_evidence(root,data)
+    return plan_asset(root, data)
+
+
+def plan_asset(root, data):
     figure=data['plan'].get('figure',{})
     asset=Path(figure.get('path',''))
     require(not asset.is_absolute() and asset.parts and '..' not in asset.parts, 'Future plan figure must be a local path.')
@@ -68,51 +73,59 @@ def inspect(root,proposal_id):
 
 
 def apply(root,proposal_id,destination,consent):
-    root=Path(root).resolve();destination=Path(destination).absolute()
+    root = Path(root).resolve()
     require(text(consent), 'Acceptance needs the actual learner confirmation after reviewing the full proposal.')
-    require(not destination.is_symlink(), 'New course destination cannot be a symlink.')
-    destination=destination.resolve()
-    require(not destination.is_relative_to(root) and not root.is_relative_to(destination), 'Use a separate course archive, not the old archive, its parent or a child.')
     with c.lock(root):
         value=inspect(root,proposal_id);data=value['proposal'];asset=validate(root,data)
         require(value['binding']==binding(root) and value['asset_hash']==c.digest(asset), 'Course progress, settings or assets changed; prepare a fresh proposal.')
         continuation={'schema':1,'proposal_hash':value['hash'],'source_course':str(root),'source_binding':value['binding'],'consent':consent}
-        if destination.exists():
-            p=destination/'continuation.json'
-            expected_config = c.config_for_plan(data['config'], data['plan'])
-            require(p.is_file() and c.read(p)['proposal_hash']==value['hash'] and c.read(destination/'config.json')==expected_config and c.read(destination/'plan.json')==data['plan'], 'Destination exists; no existing course or files were changed.')
-            return {'project':str(destination),'status':c.read(destination/'state.json')['status'],'proposal_hash':value['hash']}
-        destination.parent.mkdir(parents=True,exist_ok=True)
-        # Build privately on the same filesystem. Failures leave no partial learner course.
-        with tempfile.TemporaryDirectory(prefix='.omni-course-',dir=destination.parent) as temporary:
-            staged=Path(temporary)/'course';staged.mkdir(mode=0o700)
-            target=staged/data['plan']['figure']['path'];target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(asset,target);target.chmod(0o600)
-            if data['config'].get('materials'):
-                import omni_materials as m
-                for selection in data['config']['materials']['selections']:
-                    snapshot=m.load(root,selection['id'],selection['version'])
-                    m.save(staged,('items',selection['id'],selection['version']+'.json'),snapshot)
-            textbook=data['config'].get('textbook')
-            if textbook:
-                from omni_textbook_fetch import found_book, source_pdf
-                original=source_pdf(root,textbook['book_id'],textbook['version'])
-                archived=staged/original.relative_to(root)
-                archived.parent.mkdir(parents=True,mode=0o700,exist_ok=True)
-                shutil.copyfile(original,archived)
-                archived.chmod(0o600)
-                source_pdf(staged,textbook['book_id'],textbook['version'])
-                if textbook['book_id'].startswith('found-'):
-                    found_book(root, textbook['book_id'], textbook['version'])
-                    provenance = archived.with_name('provenance.json')
-                    shutil.copyfile(original.with_name(provenance.name), provenance)
-                    provenance.chmod(0o600)
-                    found_book(staged, textbook['book_id'], textbook['version'])
-            c.initialize(staged,data['config'],data['plan']);c.save(staged/'continuation.json',continuation)
-            # Reserve the final directory exclusively; never replace a concurrently created archive.
-            destination.mkdir(mode=0o700)
-            try:
-                for child in staged.iterdir():shutil.move(str(child),destination/child.name)
-            except OSError:
-                # A partial course is retained for diagnosis, never force-deleted or approved.
-                raise RuntimeError('Course creation interrupted; inspect the private destination before retrying.')
-    return {'project':str(destination),'status':'awaiting_approval','proposal_hash':value['hash']}
+        return create_pending(root, destination, data, asset, continuation)
+
+
+def create_pending(root, destination, data, asset, continuation):
+    # Caller holds the source lock and has validated the plan asset and selections.
+    proposal_hash = continuation['proposal_hash']
+    destination=Path(destination).absolute()
+    require(not destination.is_symlink(), 'New course destination cannot be a symlink.')
+    destination=destination.resolve()
+    require(not destination.is_relative_to(root) and not root.is_relative_to(destination), 'Use a separate course archive, not the old archive, its parent or a child.')
+    c.ensure_outside_skill(destination)
+    if destination.exists():
+        p=destination/'continuation.json'
+        expected_config = c.config_for_plan(data['config'], data['plan'])
+        require(p.is_file() and c.read(p)['proposal_hash']==proposal_hash and c.read(destination/'config.json')==expected_config and c.read(destination/'plan.json')==data['plan'], 'Destination exists; no existing course or files were changed.')
+        return {'project':str(destination),'status':c.read(destination/'state.json')['status'],'proposal_hash':proposal_hash}
+    destination.parent.mkdir(parents=True,exist_ok=True)
+    # Build privately on the same filesystem. Failures leave no partial learner course.
+    with tempfile.TemporaryDirectory(prefix='.omni-course-',dir=destination.parent) as temporary:
+        staged=Path(temporary)/'course';staged.mkdir(mode=0o700)
+        target=staged/data['plan']['figure']['path'];target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(asset,target);target.chmod(0o600)
+        if data['config'].get('materials'):
+            import omni_materials as m
+            for selection in data['config']['materials']['selections']:
+                snapshot=m.load(root,selection['id'],selection['version'])
+                m.save(staged,('items',selection['id'],selection['version']+'.json'),snapshot)
+        textbook=data['config'].get('textbook')
+        if textbook:
+            from omni_textbook_fetch import found_book, source_pdf
+            original=source_pdf(root,textbook['book_id'],textbook['version'])
+            archived=staged/original.relative_to(root)
+            archived.parent.mkdir(parents=True,mode=0o700,exist_ok=True)
+            shutil.copyfile(original,archived)
+            archived.chmod(0o600)
+            source_pdf(staged,textbook['book_id'],textbook['version'])
+            if textbook['book_id'].startswith('found-'):
+                found_book(root, textbook['book_id'], textbook['version'])
+                provenance = archived.with_name('provenance.json')
+                shutil.copyfile(original.with_name(provenance.name), provenance)
+                provenance.chmod(0o600)
+                found_book(staged, textbook['book_id'], textbook['version'])
+        c.initialize(staged,data['config'],data['plan']);c.save(staged/'continuation.json',continuation)
+        # Reserve the final directory exclusively; never replace a concurrently created archive.
+        destination.mkdir(mode=0o700)
+        try:
+            for child in staged.iterdir():shutil.move(str(child),destination/child.name)
+        except OSError:
+            # A partial course is retained for diagnosis, never force-deleted or approved.
+            raise RuntimeError('Course creation interrupted; inspect the private destination before retrying.')
+    return {'project':str(destination),'status':'awaiting_approval','proposal_hash':proposal_hash}

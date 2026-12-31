@@ -1,5 +1,12 @@
 # Changelog
 
+## v5.3.0 — 2026-12-31
+
+- Teach a single idea, problem or reading on request. Skip the course plan and scheduler. Keep the original sources, annotated figures, review and optional short checks. Try the [Chinese textbook and English article lessons](examples/instant-learning/README.md#english).
+- Turn a finished handout into a separate proposed course on request. Reuse the verified edition and learning context. Keep the original archive intact, start with no inferred progress and wait for plan approval.
+- Give learners space to try. Separate worked solutions in PDF, DOCX and Markdown, fix the position of the collapsed HTML answer for built-in courses, and check practice drafts for copied explanations and prompts.
+- Give feedback tailored to the selected answer. A correct choice can lead to an explanation from memory. A wrong choice points back to the relevant passage.
+
 ## v5.2.0 — 2026-12-31
 
 - Group checked answers by course concept across lessons. Keep skips, hints, regrades and independent applications distinct. Give learners an original question or a fresh, source-bound case without retiring the original quiz.

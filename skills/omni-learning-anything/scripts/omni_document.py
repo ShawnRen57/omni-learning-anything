@@ -12,11 +12,16 @@ import omni_core as c
 from omni_locale import language, subtitle, CJK_FONTS, ARABIC_FONTS
 
 
-def validate_document(data,root):
+def validate_document(data,root, *, config=None, plan=None):
     sources=data.get('sources',[])
-    config=c.read(root/'config.json'); material_config=config.get('materials')
+    if config is None:
+        config = c.read(root/'config.json')
+        date = c.today(root)
+    else:
+        date = c.date_for(config)
+    material_config=config.get('materials')
     from omni_courses import validate_sources
-    validate_sources(data,config,c.read(root/'plan.json'))
+    validate_sources(data, config, plan if plan is not None else c.curriculum(root, config))
     if material_config:
         from omni_materials import validate_config as validate_material_config,validate_source
         validate_material_config(material_config)
@@ -34,7 +39,7 @@ def validate_document(data,root):
         if material_config and not s.get('url') and s.get('material_ref'):pass
         elif u.scheme not in ('http','https') or not u.netloc or any(ch in s['url'] for ch in '\\{}\n\r'): raise ValueError('Invalid source URL.')
         if not all(s.get(k) for k in ('title','publisher','note','checked_at','published_at')): raise ValueError('Incomplete source metadata.')
-        if s['checked_at']!=c.today(root): raise ValueError('Recheck sources on the actual generation date.')
+        if s['checked_at']!=date: raise ValueError('Recheck sources on the actual generation date.')
     if not data.get('sections') or not all(s.get('title') and s.get('body') for s in data['sections']): raise ValueError('Sections need title and body.')
     if 'practice_flow' in data:
         from omni_lesson_check import practice_flow
@@ -67,8 +72,10 @@ def prepare(root, input_path, key):
     validate_key(key)
     if not input_path.is_relative_to(root):
         raise ValueError('Input must be inside project.')
-    state = c.read(root / 'state.json'); plan = c.read(root / 'plan.json')
+    state = c.read(root / 'state.json'); plan = c.curriculum(root)
     c.validate_plan(plan)
+    if state.get('mode') == 'instant' and (key != 'Day01' or input_path != root / 'data/Day01.json'):
+        raise ValueError('Render only the original single lesson.')
     config = c.read(root / 'config.json'); data = c.read(input_path)
     from omni_courses import validate_course_plan,with_context
     validate_course_plan(config,plan)
@@ -114,6 +121,8 @@ def markdown_text(data, plan, config, date, key, image_ref):
     labels=source_labels(config)
     lines = ['# ' + data['title'], subtitle(data, plan, config, date, key)]
     for i, section in enumerate(data['sections']):
+        if data.get('practice_flow', {}).get('solution') == i + 1:
+            lines.append('---')
         lines.extend(['## ' + section['title'], section['body']])
         if i == min(1, len(data['sections']) - 1):
             lines.extend(markdown_figure(data['figure'], image_ref))
@@ -179,7 +188,9 @@ def write_docx(path, data, plan, config, image, date, key):
     document.add_heading(data['title'], 0)
     document.add_paragraph(subtitle(data, plan, config, date, key))
     for i, item in enumerate(data['sections']):
-        document.add_heading(item['title'], 1)
+        heading = document.add_heading(item['title'], 1)
+        if data.get('practice_flow', {}).get('solution') == i + 1:
+            heading.paragraph_format.page_break_before = True
         for paragraph in item['body'].split('\n\n'):
             document.add_paragraph(paragraph)
         if i == min(1, len(data['sections']) - 1):
@@ -227,6 +238,13 @@ def write_docx(path, data, plan, config, image, date, key):
     document.save(path)
 
 
+def primary_artifact(config, artifacts, fallback):
+    if 'instant' in config:
+        from omni_delivery import default_formats
+        return artifacts[default_formats(config)[0]]
+    return artifacts[fallback]
+
+
 def render(root, input_path, key, formats=None):
     root = Path(root).resolve(); input_path = Path(input_path).resolve()
     formats = list(dict.fromkeys(formats or ['markdown']))
@@ -250,11 +268,12 @@ def render(root, input_path, key, formats=None):
         if image != figure:
             shutil.copyfile(figure, image)
         artifacts = {}; outputs = [image]
-        md = root / 'sources' / (key + '.md')
+        stem = 'lesson' if 'instant' in config else key
+        md = root / 'sources' / (stem + '.md')
         text = markdown_text(data, plan, config, c.today(root), key, '../assets/' + quote(image.name))
         md.write_text(text, encoding='utf-8'); artifacts['markdown'] = str(md.relative_to(root)); outputs.append(md)
         if 'docx' in formats:
-            path = root / 'sources' / (key + '.docx')
+            path = root / 'sources' / (stem + '.docx')
             write_docx(path, data, plan, config, image, c.today(root), key)
             artifacts['docx'] = str(path.relative_to(root)); outputs.append(path)
         preview = root / 'previews' / (key + '.html')
@@ -262,14 +281,15 @@ def render(root, input_path, key, formats=None):
         html_text=serialize(data,plan,config,image,c.today(root),key)
         preview.write_text(html_text,encoding='utf-8')
         if 'html' in formats:
-            path=root/'sources'/(key+'.html');path.write_text(html_text,encoding='utf-8')
+            path=root/'sources'/(stem+'.html');path.write_text(html_text,encoding='utf-8')
             artifacts['html']=str(path.relative_to(root));outputs.append(path)
-        outputs.extend([preview, input_path, root / 'plan.json', root / 'config.json'])
-        manifest = {'key': key, 'artifact': artifacts[formats[0]],
+        outputs.extend([preview, input_path, *c.context_files(root, config)])
+        manifest = {'key': key, 'artifact': primary_artifact(config, artifacts, formats[0]),
                     'artifacts': artifacts, 'input': str(input_path.relative_to(root)),
                     'created_at': c.today(root), 'files': {str(p.relative_to(root)): c.digest(p) for p in outputs},
                     'previews': [str(preview.relative_to(root))], 'reviewed_at': None,
-                    'report': {'links': len(data['sources']), 'figure': str(image.relative_to(root))}}
+                    'report': {'links': len({s['url'] for s in data['sources'] if s.get('url')}),
+                               'figure': str(image.relative_to(root))}}
         c.save(root / 'manifests' / (key + '.json'), manifest)
         return manifest
 

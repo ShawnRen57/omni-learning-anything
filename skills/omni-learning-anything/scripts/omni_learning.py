@@ -56,9 +56,13 @@ def main():
     configure_audio(sub)
     from omni_textbooks_cli import configure as configure_textbooks
     configure_textbooks(sub)
+    import omni_instant
+    omni_instant.configure(sub)
     args=parser.parse_args(); root=args.project.resolve(); result={'ok':True}
     try:
-        if args.command=='textbooks':
+        if args.command == 'instant':
+            result = omni_instant.execute(root, args)
+        elif args.command=='textbooks':
             from omni_textbooks_cli import execute as execute_textbooks
             result=execute_textbooks(root,args)
         elif args.command=='language':

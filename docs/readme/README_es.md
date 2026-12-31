@@ -26,7 +26,7 @@
 
 [English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Português](README_pt.md) · [Русский](README_ru.md) · [العربية](README_ar.md)
 
-**[Descargar ZIP de la habilidad v5.2.0](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.2.0/omni-learning-anything-skill-v5.2.0.zip)**
+**[Descargar ZIP de la habilidad v5.3.0](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.3.0/omni-learning-anything-skill-v5.3.0.zip)**
 
 [skills.sh](https://skills.sh/shawnren57/omni-learning-anything/omni-learning-anything) · [Canales de instalación](../../docs/distribution-channels.md)
 
@@ -34,14 +34,15 @@
 
 Elige entre 135 recursos. Aprende un idioma extranjero en tu lengua materna con ejercicios y un solucionario aparte. Cada nueva ilustración incluye una pregunta que orienta su lectura. [Catálogo](../curated-learning-resources.md) · [Ejemplos de idiomas](../../examples/languages/README.md)
 
-**Elige un curso universitario o trae tus libros y artículos. Aprende a tu ritmo, con preguntas breves, comentarios útiles y repaso, en archivos locales o documentos en la nube.**
+**Resuelve una duda concreta en una sola lección o sigue un curso completo a tu ritmo.**
 
-Elige una clase abierta, un libro, un artículo o una charla, o empieza con tus propios materiales. Indica tu objetivo y el tiempo disponible y revisa el plan antes de la primera lección.
+Empieza con un concepto, una fórmula, un capítulo o un artículo. Puedes usar tus propios materiales. Si eliges un curso completo, revisa el plan antes de empezar.
 
 Prueba **«Quiero estudiar Psicología Positiva de Harvard»**. El agente identifica el curso, reutiliza lo que ya le has contado y solo pregunta lo necesario para preparar el plan.
 
 | Función | Qué hace |
 | --- | --- |
+| [Una lección a pedido](#instant-learning) | Pide una lección ilustrada sobre el punto que te cuesta. Practica con un ejercicio y pide comentarios cuando quieras. |
 | Ruta personalizada | Convierte un interés o un objetivo en un curso ajustado a tu nivel y tiempo. |
 | [Retoma donde lo dejaste](#resume-learning) | Indica la lección o el apartado al que llegaste y qué duda te quedó. Puedes retomar el curso aunque solo tengas cinco minutos. |
 | [Lecciones que se adaptan a tus respuestas](#adaptive-learning) | Compara tus respuestas a distintas preguntas sobre un mismo concepto. Prueba con otro caso o repite la pregunta original. |
@@ -50,7 +51,7 @@ Prueba **«Quiero estudiar Psicología Positiva de Harvard»**. El agente identi
 | Libros escolares chinos | Busca 1.949 entradas de primaria y secundaria. Estudia un tomo, capítulo, concepto o fórmula con explicaciones adecuadas a la edad e ilustraciones del original. |
 | Materiales propios | Elige páginas, capítulos o tramos en PDF, DOCX, EPUB, PPTX, HTML, Markdown, TXT, SRT o VTT. |
 | Fuentes y lecturas | Remite a las páginas, capítulos, marcas de tiempo o fuentes web verificadas. |
-| Aprobación del plan | Revisa la secuencia diaria y el tiempo estimado antes de empezar. |
+| Aprobación del curso | Revisa los temas de cada día y el tiempo previsto antes de aprobar el plan del curso. |
 | Lectura de diagramas | Responde una pregunta observando una escala, siguiendo una flecha o comparando ejemplos alineados. Cada figura remite a su fuente. |
 | Diez idiomas | Elige el idioma de aprendizaje. El árabe se compone de derecha a izquierda. |
 | Formatos locales | PDF, HTML sin conexión, DOCX y Markdown. |
@@ -75,6 +76,7 @@ Prueba **«Quiero estudiar Psicología Positiva de Harvard»**. El agente identi
 
 | Qué estudiar | Material para probar |
 | --- | --- |
+| **Una lección a pedido** | [¿Por qué multiplicamos por dos para hallar el perímetro de un rectángulo?](../../examples/instant-learning/README.md#english) |
 | Un concepto en tres situaciones | [Prueba los casos del vuelo, el hotel y el reembolso de gastos (en chino e inglés).](../../examples/adaptive-learning/README.md#english) |
 | Idiomas | [Japonés en chino, plan de tres días](../../examples/languages/zh-ja/plan.md) · [Tarea final de conversación](../../examples/languages/zh-ja/day03-task.md) · [Primera lección de alemán en inglés](../../examples/languages/en-de/day01.md) · [Ficha de ejercicios](../../examples/languages/en-de/worksheet.md) |
 | Escuela y universidad | [Cinco lecciones en chino basadas en libros escolares](../../examples/textbooks/README.md) · [Seis cursos en varios idiomas](../../examples/university/README.md) · [Mercados financieros de Yale (PDF en español)](../../examples/university/financial-markets-es/Day01.pdf) · [Todos los ejemplos](../../examples/README.md) |
@@ -87,6 +89,7 @@ Prueba **«Quiero estudiar Psicología Positiva de Harvard»**. El agente identi
 
 | Versión | Qué aporta al aprendizaje |
 | --- | --- |
+| **[v5.3.0](#instant-learning)** | Una lección suelta no requiere aprobar un plan ni programar entregas. Si quieres continuar, puedes aprovechar el mismo material. |
 | **[v5.2.0](#adaptive-learning)** | Otro día puedes aplicar lo aprendido a una situación distinta. Tus respuestas ayudan a elegir las explicaciones, los ejemplos y los ejercicios de las próximas lecciones. |
 | **[v5.1.0](#resume-learning)** | Vuelve al punto que guardaste. Las nuevas lecciones indican qué aprenderás a hacer, recomiendan lecturas concretas y separan los ejercicios de las soluciones. Puedes pedir una prueba breve. |
 | **v5.0.0** | Cursos de idiomas con explicaciones en tu lengua, diagramas con preguntas y fuentes, y un catálogo de 135 recursos. |
@@ -99,7 +102,7 @@ Prueba **«Quiero estudiar Psicología Positiva de Harvard»**. El agente identi
 <a id="university-courses"></a>
 ## Explora los cursos y recursos del catálogo
 
-Busca por título, tema o institución. Prueba **«Encuentra una charla TED sobre el lenguaje»** o **«Prepara un plan con Modern Poetry de Yale»**. Elige un capítulo, una clase o una charla, el idioma de estudio y el tiempo disponible. Revisa el plan antes de empezar.
+Busca por título, tema o institución. Prueba **«Encuentra una charla TED sobre el lenguaje»** o **«Prepara un plan con Modern Poetry de Yale»**. Elige un capítulo o una charla para una sola lección. Para un curso, indica el idioma y el tiempo disponible y revisa el plan.
 
 Cada título enlaza con la fuente original. Si la editorial solo ofrece la ficha del libro, puedes trabajar con los capítulos a los que tengas acceso. [Ediciones y docentes](../course-catalog-sources.md) · [Acceso a los recursos](../curated-learning-resources.md)
 
@@ -142,7 +145,7 @@ Una sesión de 10 minutos cubre un pequeño paso, no una clase original completa
 
 Usa PDF, TXT, Markdown, HTML, DOCX, EPUB, PPTX, SRT o VTT. Selecciona capítulos, páginas o marcas de tiempo y decide si permites fuentes complementarias. Las explicaciones y preguntas remiten a los pasajes originales. Los archivos DOC y RTF antiguos requieren una conversión previa con herramientas de confianza.
 
-También puedes empezar con «quiero entender algo de economía». El agente propone direcciones, explica sus supuestos y pregunta solo lo que afecta al plan. Si tu objetivo es concreto, pasa directamente a planificar.
+También puedes decir «Quiero aprender un poco de economía». El agente propone varios caminos y solo pregunta lo necesario. Puedes empezar con una lección sobre el coste de oportunidad.
 
 <a id="choose-your-learning-language"></a>
 ## Elige el idioma de aprendizaje
@@ -182,7 +185,16 @@ En Claude Code, usa el instalador de plugins:
 
 Sin Node.js, descarga el ZIP de arriba y súbelo mediante tu cliente o pide ayuda al agente. `skills.sh` está disponible; la versión publicada en SkillHub es actualmente v2.6.0. Consulta la guía de canales para conocer sus versiones.
 
-## Prueba tu primer curso
+<a id="instant-learning"></a>
+## Una lección a pedido
+
+> «Usa el dibujo del primer tomo del libro chino de matemáticas de tercero de primaria de la editorial PEP. Explícale a mi hija por qué multiplicamos por dos para hallar el perímetro de un rectángulo. Solo queremos esta lección».
+
+El agente verifica la fuente y la ilustración y solo pregunta por detalles que cambian la explicación. Recibes una lección adaptada a la edad de tu hija, con el dibujo, un ejemplo resuelto y un ejercicio. No hace falta aprobar un plan ni fijar un horario. Puedes pedir una prueba breve y comentarios. Si solo buscas un dato, recibes una respuesta directa.
+
+«Ahora queremos estudiar todo el capítulo». El agente puede aprovechar la fuente verificada y lo que sabe del nivel de tu hija. El curso empieza cuando apruebes el plan.
+
+## Empezar un curso completo
 
 ```text
 Muéstrame los cursos disponibles. Usa Yale Financial Markets 2011.
@@ -193,7 +205,7 @@ Guarda HTML sin conexión y muéstrame primero el plan.
 
 O prueba: «Enséñame los dos primeros capítulos de mi EPUB en sesiones de 15 minutos», o «Quiero empezar Harvard CS50x 2026 desde cero».
 
-Aprueba el plan y pide la primera lección. Si tu agente permite programar envíos, acuerda la hora y la zona horaria. A esa hora empieza la preparación y recibes la lección después de la investigación y la revisión.
+Aprueba el plan del curso y pide la primera lección. Si tu agente permite programar envíos, acuerda la hora y la zona horaria. A esa hora empieza la preparación y recibes la lección después de la investigación y la revisión.
 
 <a id="resume-learning"></a>
 ## Retoma donde lo dejaste

@@ -1,6 +1,6 @@
 # 中国大陆中小学教材学习
 
-Use this route when the learner wants material aligned to a specific mainland China primary, junior secondary, or general high school textbook. Keep the current intake, plan approval, and output workflows. Reuse known preferences and ask only questions that change the result.
+Use this route when the learner wants material aligned to a specific mainland China primary, junior secondary, or general high school textbook. Use [instant learning](instant.md) for one focused lesson. Apply plan approval only to courses. Reuse known preferences and ask only questions that change the result.
 
 ## Identify the book and learning scope
 
@@ -47,7 +47,7 @@ The private source JSON requires `title`, `publisher`, `stage` (`小学`, `初�
 | 初中 | Explain relations and why a method works. Compare common errors, connect text to diagrams or symbols, and ask for a brief reason in the check. |
 | 高中 | Preserve definitions, conditions, derivations and units. Compare methods where relevant and include transfer practice appropriate to the learner's baseline. |
 
-Adapt for each subject and learner. A narrow concept guide can use one worked example and one short check. Keep new examples and exercises visibly distinct from textbook text. If the request concerns a textbook passage, use short attributed evidence and original explanations. The reviewable plan and materials must label the actual book and chapter/page scope.
+Adapt for each subject and learner. A narrow concept guide can use one worked example and one short check. Keep new examples and exercises visibly distinct from textbook text. If the request concerns a textbook passage, use short attributed evidence and original explanations. The lesson and any course plan must label the actual book and chapter/page scope.
 
 ## Use original textbook pictures
 

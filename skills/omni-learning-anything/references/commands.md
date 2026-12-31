@@ -2,6 +2,8 @@
 
 Resolve the script from the installed skill's directory. In examples `OMNI` means `python /installed/omni-learning-anything/scripts/omni_learning.py --project /absolute/course`, not a shell alias. Never copy this repository author's absolute paths into another installation.
 
+For one requested lesson use [instant learning](instant.md) instead of the course lifecycle. It keeps the same source, figure, time, review and receipt checks.
+
 ## Files
 
 Keep learner data in a dedicated writable course archive, not in the installed bundle.

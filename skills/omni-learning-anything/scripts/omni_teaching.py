@@ -51,7 +51,7 @@ def guidance(root):
     action = core.next_action(root)
     if action['action'] != 'generate':
         return {'action': action['action'], 'options': []}
-    target = core.read(root / 'plan.json')['days'][action['day'] - 1]
+    target = core.curriculum(root)['days'][action['day'] - 1]
     allowed = target.get('concept_ids')
     result = dict(action, objective=target.get('can_do') or target.get('objective') or target['topic'],
                   options=[], daily_minutes=core.read(root / 'config.json').get('daily_minutes'))

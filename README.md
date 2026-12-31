@@ -27,20 +27,21 @@
 
 [English](README.md) · [简体中文](docs/readme/README_zh.md) · [日本語](docs/readme/README_ja.md) · [한국어](docs/readme/README_ko.md) · [Español](docs/readme/README_es.md) · [Français](docs/readme/README_fr.md) · [Deutsch](docs/readme/README_de.md) · [Português](docs/readme/README_pt.md) · [Русский](docs/readme/README_ru.md) · [العربية](docs/readme/README_ar.md)
 
-**[Download v5.2.0 Skill ZIP](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.2.0/omni-learning-anything-skill-v5.2.0.zip)**
+**[Download v5.3.0 Skill ZIP](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.3.0/omni-learning-anything-skill-v5.3.0.zip)**
 
 [skills.sh](https://skills.sh/shawnren57/omni-learning-anything/omni-learning-anything) · [Installation channels](docs/distribution-channels.md)
 
 </div>
 
-**Pick a lecture worth an hour, a book worth a month, or a language you want to speak. Turn it into a course you can study one lesson at a time.**
+**Spend a lesson on one tricky formula or a month reading a book in depth. Choose how far you want to go.**
 
-Turn “I want to learn…” into a plan you can follow. Start with a personal goal, a built-in course, a textbook or your own materials. Review the plan before lessons begin.
+Start with a formula, a chapter, an article or a talk. Bring your own materials or choose from 135 sources. For a full course, you review the plan before lessons begin.
 
 Try **“Teach me Japanese from zero in Chinese. I want to introduce myself on my first day in class.”** Or ask **“Find me a TED talk on storytelling and build a one-hour lesson around it.”**
 
 | Feature | What it does |
 | --- | --- |
+| [One lesson on demand](#instant-learning) | Ask for one illustrated lesson on a specific point. Try an exercise and ask for feedback when you’re ready. |
 | Personal learning path | Turn a broad interest or specific goal into a course matched to your background, purpose and time. |
 | [Pick up where you left off](#resume-learning) | Tell the agent which lesson or section you reached and what still puzzles you. Come back for as little as five minutes. |
 | [Lessons that adapt to your answers](#adaptive-learning) | See how you did on the same idea across different questions. Ask for a fresh example or try the original again. |
@@ -49,7 +50,7 @@ Try **“Teach me Japanese from zero in Chinese. I want to introduce myself on m
 | Chinese school textbooks | Search 1,949 entries from primary through senior secondary. Ask for the latest edition or a specific year. When the index cannot verify the book, the agent checks the upstream repository and searches online. Study a chapter, concept or formula with original figures and page references when the textbook is available. |
 | Your own materials | Study selected pages, chapters or timestamps in PDF, DOCX, EPUB, PPTX, HTML, Markdown, TXT, SRT or VTT. Choose whether to include outside sources. |
 | Sources and further reading | Trace key claims to an original page, chapter or timestamp, or to cited web research with dates and links. |
-| Plan before lessons | Review a day-by-day curriculum and estimated workload before approving lessons. |
+| Course approval | For a full course, review the topics and estimated time for each day before you approve the plan. |
 | Reading a diagram | Each new illustration comes with a question, details to locate and a source. Compare aligned examples, follow arrows in a process, or examine a detail on an original textbook page. |
 | Ten learning languages | Set the language of plans and lessons independently of your sources. Arabic uses right-to-left layout. |
 | Four local formats | Save PDF, offline HTML with embedded images, DOCX or Markdown. |
@@ -73,6 +74,7 @@ Try **“Teach me Japanese from zero in Chinese. I want to introduce myself on m
 
 | Sample | Open the material and try it |
 | --- | --- |
+| **One lesson on demand** | [Why do we multiply by two when finding the perimeter of a rectangle?](examples/instant-learning/README.md#english) |
 | One idea, three cases | [Try the flight, hotel and expense claim questions in Chinese or English.](examples/adaptive-learning/README.md#english) |
 | **Language learning** | Learn Japanese through Chinese over [three days](examples/languages/zh-ja/plan.md), then try the [three-turn conversation](examples/languages/zh-ja/day03-task.md) before checking the [model responses](examples/languages/zh-ja/day03-task-key.md). For German through English, try the [first lesson](examples/languages/en-de/day01.md) and [two-way recall](examples/languages/en-de/worksheet.md). |
 | Chinese school textbooks | Use the textbook’s own [rectangle diagram](examples/textbooks/primary-math/Day01.pdf) to explain why the perimeter formula doubles a sum. [Five textbook lessons](examples/textbooks/README.md) |
@@ -86,6 +88,7 @@ Try **“Teach me Japanese from zero in Chinese. I want to introduce myself on m
 
 | Version | What it brings to your learning |
 | --- | --- |
+| **[v5.3.0](#instant-learning)** | A single lesson needs no plan approval or schedule. If you want to keep going, build a course from the same material. |
 | **[v5.2.0](#adaptive-learning)** | Review a concept in a different situation on a later day. Your answers help shape the examples and practice in upcoming lessons. |
 | **[v5.1.0](#resume-learning)** | Resume at your saved place. Each new lesson sets out what you’ll be able to do, points to relevant reading and separates the self-check from its answers. Ask for a short quiz if you like. |
 | **[v5.0.0](docs/product-scope-v5.md)** | Start a foreign language through your own language, learn to read explanatory diagrams, and choose from 68 new sources. |
@@ -100,7 +103,7 @@ Try **“Teach me Japanese from zero in Chinese. I want to introduce myself on m
 <a id="university-courses"></a>
 ## Browse the built-in courses and resources
 
-Search by title, subject or provider. Try **“Find a TED talk about language”** or **“Build me a plan for Yale’s Modern Poetry.”** Choose a chapter, lecture or talk, a study language and the time you have. Review the proposed plan before starting.
+Search by title, subject or provider. Try **“Find a TED talk about language”** or **“Build me a plan for Yale’s Modern Poetry.”** Pick one chapter or talk for a single lesson. For a course, choose your language and time budget, then review the plan.
 
 Each title opens the original source. For books with only a publisher listing, use chapters you have access to. [Course editions and instructors](docs/course-catalog-sources.md) · [Resource access notes](docs/curated-learning-resources.md)
 
@@ -143,7 +146,7 @@ A 10-minute session covers a small learning step, not an entire original lecture
 
 Use PDF, TXT, Markdown, HTML, DOCX, EPUB, PPTX, SRT or VTT. Choose chapters, pages or timestamps and whether outside supplements are allowed. Explanations and checks trace back to the selected source locations. Legacy DOC and RTF need trusted conversion first.
 
-A rough goal works too: “I want to learn a little economics.” The agent suggests useful directions, explains its assumptions and asks only questions that affect the plan. A specific goal goes straight to planning.
+A broad goal like “I want to learn a little economics” works too. The agent suggests directions and asks what matters. You could start with one lesson on opportunity cost.
 
 <a id="choose-your-learning-language"></a>
 ## Choose your learning language
@@ -183,7 +186,16 @@ In Claude Code, use the plugin installer:
 
 Without Node.js, download the ZIP above and use your client’s skill upload or agent-assisted installation. `skills.sh` is live; the SkillHub listing is currently v2.6.0. Check the channel guide for version availability.
 
-## Try your first course
+<a id="instant-learning"></a>
+## One lesson on demand
+
+> “Use the diagram in the Grade 3 math textbook from China’s People’s Education Press (volume 1) to teach my child why we multiply by two to find a rectangle’s perimeter. Make it one lesson.”
+
+The agent checks the source and asks only for details that affect the explanation. You get a lesson suited to the learner’s age, with a diagram, a worked example and practice. No plan or schedule is needed. Ask for a short check and feedback whenever you like. A simple factual question gets a direct answer.
+
+“Now let’s study the whole chapter.” The agent can reuse the verified source and take your child’s current understanding into account. You approve the course plan before it begins.
+
+## Start a full course
 
 ```text
 Show me built-in courses. Use Harvard CS50x 2026 as the source.
@@ -194,7 +206,7 @@ Save offline HTML in my course folder. Show me the plan first.
 
 Or try: “Teach me the first two chapters of my EPUB in 15-minute sessions,” or “Use Yale Financial Markets 2011 to help me understand financial institutions.”
 
-Approve the plan, then ask for your first lesson. If your agent supports scheduling, agree on a time and time zone. Preparation starts then, and you receive the lesson after research and review.
+Once you approve the course plan, ask for the first lesson. If your agent supports scheduling, agree on a time and time zone. Preparation starts then, and you receive the lesson after research and review.
 
 <a id="resume-learning"></a>
 ## Pick up where you left off

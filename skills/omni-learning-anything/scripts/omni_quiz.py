@@ -35,8 +35,9 @@ def snapshot(root, key, *, original_units=None, _checked_state=None):
                 if original_units is not None:
                     original_units[source['id']] = unit
     require(lesson.get('day') == int(key[3:]), 'Lesson day does not match this check.')
-    binding = {k: c.digest(p) for k, p in {'config': root/'config.json', 'plan': root/'plan.json',
-               'manifest': root/'manifests'/f'{key}.json', 'lesson': path}.items()}
+    files = {file.stem: file for file in c.context_files(root, config)}
+    files.update(manifest=root/'manifests'/f'{key}.json', lesson=path)
+    binding = {k: c.digest(p) for k, p in files.items()}
     return lesson, binding, state
 
 
@@ -76,7 +77,7 @@ def frozen_index(root):
     return state, result
 
 
-def attempt_value(root, attempt, *, index=None):
+def _attempt_context(root, attempt, *, index=None):
     """Read the exact reviewed definition, including the isolated single-item variant."""
     key = attempt['key'], attempt['revision']
     if index is not None:
@@ -89,7 +90,11 @@ def attempt_value(root, attempt, *, index=None):
         value = bind(value, lesson, units, attempt.get('review_item'), frozen.get('definition'))
         require(frozen == value, 'Frozen variant changed.')
     require(attempt['quiz_hash'] == value['hash'], 'Attempt belongs to a different frozen quiz.')
-    return value
+    return value, lesson
+
+
+def attempt_value(root, attempt, *, index=None):
+    return _attempt_context(root, attempt, index=index)[0]
 
 
 def prepare(root, definition):
@@ -139,12 +144,16 @@ def cursor(attempt, definition):
     return next((q for q in definition['questions'] if qstate(attempt, q)['status'] in ('pending', 'awaiting_feedback')), None)
 
 
-def load_attempt(root, attempt_id):
+def _load_attempt(root, attempt_id):
     records = store.records(root)
     require(attempt_id in records['attempts'], 'Unknown attempt; inspect quiz status.')
     attempt = records['attempts'][attempt_id]
-    value = attempt_value(root, attempt)
-    return records, attempt, attempt_definition(attempt, value['definition'])
+    value, lesson = _attempt_context(root, attempt)
+    return records, attempt, attempt_definition(attempt, value['definition']), lesson
+
+
+def load_attempt(root, attempt_id):
+    return _load_attempt(root, attempt_id)[:3]
 
 
 def attempt_definition(attempt, definition):
@@ -265,10 +274,37 @@ def normalize_answer(question, answer):
     return next(iter(matches))
 
 
+def choice_step(language, heading, correct):
+    """Offer a small independent explanation or a targeted reread of the cited section."""
+    prompts = {
+        'zh': ('先不看讲义，用自己的话说说「{}」里的哪一点支持这个答案。',
+               '回看「{}」，找出能帮你排除这个选项的关键线索。'),
+        'en': ('From memory, explain which point in “{}” supports this answer.',
+               'Revisit “{}” and find the detail that rules out this option.'),
+        'ja': ('教材を見ずに、「{}」のどの点が答えの根拠になるか、自分の言葉で説明してみましょう。',
+               '「{}」を読み返し、この選択肢を除外する手がかりを探しましょう。'),
+        'ko': ('교재를 보지 않고 ‘{}’의 어떤 내용이 답을 뒷받침하는지 자신의 말로 설명해 보세요.',
+               '‘{}’ 부분을 다시 읽고 이 선택지를 제외할 근거를 찾아보세요.'),
+        'es': ('Sin mirar la lección, explica qué idea de «{}» respalda la respuesta.',
+               'Vuelve a leer «{}» y busca el detalle que permite descartar esta opción.'),
+        'fr': ('De mémoire, explique quelle idée de « {} » justifie cette réponse.',
+               'Relis « {} » et repère le détail qui permet d’écarter cette option.'),
+        'de': ('Erkläre aus dem Gedächtnis, welche Aussage aus „{}“ die Antwort stützt.',
+               'Lies „{}“ noch einmal. Welches Detail hilft dir, diese Option auszuschließen?'),
+        'pt': ('Sem consultar a lição, explique qual ideia de “{}” sustenta a resposta.',
+               'Releia “{}” e procure o detalhe que permite descartar essa opção.'),
+        'ru': ('Объясните по памяти, какая мысль из раздела «{}» подтверждает ответ.',
+               'Перечитайте раздел «{}» и найдите деталь, которая помогает исключить этот вариант.'),
+        'ar': ('اشرح من الذاكرة أيّ فكرة من «{}» تدعم هذه الإجابة.',
+               'راجع «{}» وابحث عن الدليل الذي يساعدك على استبعاد هذا الخيار.'),
+    }
+    return prompts[language][0 if correct else 1].format(heading)
+
+
 def submit(root, attempt_id, question_id, event_id, answer, *, revise=False):
     root = Path(root).resolve()
     with c.lock(root):
-        records, attempt, definition = load_attempt(root, attempt_id)
+        records, attempt, definition, lesson = _load_attempt(root, attempt_id)
         payload = {'kind': 'answer', 'question': question_id, 'raw_answer': answer, 'revise': revise}
         old = existing(attempt, event_id, payload)
         if old: return answer_result(attempt, old)
@@ -281,10 +317,15 @@ def submit(root, attempt_id, question_id, event_id, answer, *, revise=False):
         payload.update(normalized_answer=normalized, assisted=bool(assisted))
         if question['kind'] == 'choice':
             option = next(o for o in question['options'] if o['id'] == normalized)
-            payload['feedback'] = {'verdict': 'correct' if normalized == question['answer_id'] else 'incorrect',
+            correct = normalized == question['answer_id']
+            step = option.get('next_step')
+            if step is None:
+                section = lesson['sections'][question['source_refs'][0]['section_index']]
+                step = choice_step(c.read(root/'config.json').get('language', 'zh'), section['title'], correct)
+            payload['feedback'] = {'verdict': 'correct' if correct else 'incorrect',
                                   'explanation': option['feedback']+' '+question['explanation'],
                                   'source_ids': list(dict.fromkeys(r['source_id'] for r in question['source_refs'])),
-                                  'next_step': question['response_hint']}
+                                  'next_step': step}
         event = append(root, records, attempt, event_id, payload)
         result = answer_result(attempt, event)
         if question['kind'] != 'choice': result['grading_context'] = {'question': question, 'raw_answer': answer}

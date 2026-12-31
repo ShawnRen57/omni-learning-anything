@@ -30,8 +30,8 @@ For a reviewed question, set an optional course-local `concept_id` (letter-led A
     "hints": ["Trace the four sides before adding."],
     "explanation": "Add both lengths and both widths to get 26 m [S1].",
     "options": [
-      {"id":"half","text":"13 m","feedback":"That adds one length and one width."},
-      {"id":"full","text":"26 m","feedback":"That includes all four sides."}
+      {"id":"half","text":"13 m","feedback":"That adds one length and one width.","next_step":"Imagine walking those 13 m. Which two sides remain before you reach the start?"},
+      {"id":"full","text":"26 m","feedback":"That includes all four sides.","next_step":"If the garden were one metre longer, which two sides would need extra fencing?"}
     ], "answer_id":"full"
   }]
 }
@@ -45,7 +45,9 @@ Each source anchor names a reviewed lesson source, a zero-based section index an
 
 `review.mode` is `application`, `error_analysis`, `original` or `recall`. For `original`, quote enough original text to contain the exact prompt. For application and error analysis, use a genuinely new stem. `scope`, `solution` and `answer_check` summarize the checks performed before freezing. They are private. The tool validates bindings and the structure of the review. Correctness, fit, ambiguity, answer cues and the reasoning in the review require host judgment.
 
-The frozen definition binds config, plan, reviewed manifest and lesson input hashes. `prepare` may precede publication. `start` requires verified lesson delivery. Identical preparation is idempotent and changes require a higher revision. Previously frozen legacy definitions still open and resume. Newly prepared revisions require `schema_version: 2`. Source/config changes block assessment actions, preserving old records for export/recovery.
+Use `response_hint` to tell the learner how to answer. For each schema 2 choice option, you can add a private `next_step` with a short action suited to that choice. Help the learner revisit a specific missed detail or explain why the correct answer holds when one condition changes. Stay within the lesson and cite only this question’s anchors. Use nonempty text or omit the field. Only the selected option’s guidance appears after submission. When omitted, the tool suggests a recall or repair step in the teaching language, pointing to the first anchored section. An event retry returns the original stored feedback.
+
+The frozen definition binds config, the course plan when present, reviewed manifest and lesson input hashes. `prepare` may precede publication. `start` requires verified lesson delivery. Identical preparation is idempotent and changes require a higher revision. Previously frozen legacy definitions still open and resume. Newly prepared revisions require `schema_version: 2`. Source/config changes block assessment actions, preserving old records for export/recovery.
 
 ## Commands
 

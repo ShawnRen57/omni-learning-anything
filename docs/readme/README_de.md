@@ -26,7 +26,7 @@
 
 [English](../../README.md) · [简体中文](README_zh.md) · [日本語](README_ja.md) · [한국어](README_ko.md) · [Español](README_es.md) · [Français](README_fr.md) · [Deutsch](README_de.md) · [Português](README_pt.md) · [Русский](README_ru.md) · [العربية](README_ar.md)
 
-**[Skill-ZIP v5.2.0 herunterladen](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.2.0/omni-learning-anything-skill-v5.2.0.zip)**
+**[Skill-ZIP v5.3.0 herunterladen](https://github.com/ShawnRen57/omni-learning-anything/releases/download/v5.3.0/omni-learning-anything-skill-v5.3.0.zip)**
 
 [skills.sh](https://skills.sh/shawnren57/omni-learning-anything/omni-learning-anything) · [Installationswege](../../docs/distribution-channels.md)
 
@@ -34,14 +34,15 @@
 
 Wähle aus 135 Lernquellen. Lerne eine Fremdsprache mit Erklärungen in deiner Muttersprache, Übungen und getrennten Lösungen. Zu jeder neuen Abbildung gibt es eine Frage, die den Blick auf wichtige Details lenkt. [Quellenverzeichnis](../curated-learning-resources.md) · [Sprachlernbeispiele](../../examples/languages/README.md)
 
-**Wähle einen Universitätskurs oder bring eigene Bücher und Fachartikel mit. Lerne in deinem Tempo, mit kurzen Verständnisfragen, hilfreichen Rückmeldungen und Wiederholungen – in lokalen Dateien oder Cloud-Dokumenten.**
+**Kläre eine einzelne Frage in einer Lektion oder arbeite dich in deinem Tempo durch einen Kurs.**
 
-Wähle einen offenen Kurs, ein Buch, einen Fachartikel oder einen Vortrag. Du kannst auch mit eigenen Unterlagen beginnen. Gib dein Ziel und deine verfügbare Zeit an und prüfe den Plan vor der ersten Lektion.
+Beginne mit einem Begriff, einer Formel, einem Kapitel oder einem Artikel. Du kannst eigene Unterlagen verwenden. Bei einem ganzen Kurs prüfst du zuerst den Lernplan.
 
 Beginne mit **„Ich möchte Harvards Positive Psychologie lernen.“** Der Agent findet den ursprünglichen Kurs, nutzt bereits genannte Angaben und fragt nur nach Details, die für den Lernplan wichtig sind.
 
 | Funktion | Beschreibung |
 | --- | --- |
+| [Eine Lektion auf Abruf](#instant-learning) | Lass dir eine Schwierigkeit anhand einer Abbildung erklären. Probiere eine Aufgabe aus und bitte um Rückmeldung. |
 | Persönlicher Lernweg | Erstellt aus einem Interesse oder Ziel einen Kurs für deinen Kenntnisstand und Zeitrahmen. |
 | [An der letzten Stelle weiterlernen](#resume-learning) | Nenne die Lektion oder den Abschnitt, bis zu dem du gekommen bist, und deine offene Frage. Auch fünf Minuten reichen zum Weiterlernen. |
 | [Lektionen, die sich an deinen Antworten orientieren](#adaptive-learning) | Vergleiche deine Antworten auf verschiedene Fragen zum selben Thema. Probiere ein neues Beispiel aus oder löse die ursprüngliche Aufgabe noch einmal. |
@@ -50,7 +51,7 @@ Beginne mit **„Ich möchte Harvards Positive Psychologie lernen.“** Der Agen
 | Chinesische Schulbücher | Durchsuche 1.949 Einträge von der Grundschule bis zur Oberstufe. Wähle Band, Kapitel, Begriff oder Formel, mit altersgerechter Erklärung und Originalabbildung. |
 | Eigene Unterlagen | Wähle Seiten, Kapitel oder Zeitabschnitte in PDF, DOCX, EPUB, PPTX, HTML, Markdown, TXT, SRT oder VTT. |
 | Quellen und Vertiefung | Gehe zur Originalseite, zum Kapitel, zur Zeitmarke oder zur geprüften Webquelle. |
-| Planfreigabe | Prüfe Tagesplan und Zeitbedarf, bevor Lektionen beginnen. |
+| Kursplan bestätigen | Prüfe vor dem Kursstart die Themen und den Zeitaufwand pro Tag und bestätige den Plan. |
 | Schaubilder lesen | Beantworte eine Frage anhand einer Skala, folge einem Pfeil oder vergleiche zwei ausgerichtete Beispiele. Jede Abbildung nennt ihre Quelle. |
 | Zehn Lernsprachen | Wähle die Lernsprache unabhängig von der Quelle. Arabisch wird von rechts nach links gesetzt. |
 | Lokale Formate | PDF, Offline-HTML, DOCX und Markdown. |
@@ -75,6 +76,7 @@ Beginne mit **„Ich möchte Harvards Positive Psychologie lernen.“** Der Agen
 
 | Lernbereich | Materialien zum Ausprobieren |
 | --- | --- |
+| **Eine Lektion auf Abruf** | [Warum multiplizieren wir beim Umfang eines Rechtecks mit zwei?](../../examples/instant-learning/README.md#english) |
 | Ein Prinzip in drei Situationen | [Probiere die Aufgaben zu Flug, Hotel und Reisekosten aus (auf Chinesisch und Englisch).](../../examples/adaptive-learning/README.md#english) |
 | Fremdsprachen | [Japanisch mit chinesischen Erklärungen, Dreitagesplan](../../examples/languages/zh-ja/plan.md) · [Abschließende Gesprächsaufgabe](../../examples/languages/zh-ja/day03-task.md) · [Erste Deutschlektion mit englischen Erklärungen](../../examples/languages/en-de/day01.md) · [Arbeitsblatt](../../examples/languages/en-de/worksheet.md) |
 | Schule und Hochschule | [Fünf Schulbuchlektionen auf Chinesisch](../../examples/textbooks/README.md) · [Sechs Hochschulkursbeispiele in mehreren Sprachen](../../examples/university/README.md) · [Erste Lektion aus Harvards CS50x (englisches PDF)](../../examples/university/cs50x-en/Day01.pdf) · [Alle Beispiele](../../examples/README.md) |
@@ -87,6 +89,7 @@ Beginne mit **„Ich möchte Harvards Positive Psychologie lernen.“** Der Agen
 
 | Version | Nutzen beim Lernen |
 | --- | --- |
+| **[v5.3.0](#instant-learning)** | Für eine einzelne Lektion brauchst du weder einen Plan zu bestätigen noch einen Termin festzulegen. Später kannst du mit demselben Material weiterlernen. |
 | **[v5.2.0](#adaptive-learning)** | An einem anderen Tag kannst du das Gelernte auf eine neue Situation übertragen. Deine Antworten helfen bei der Auswahl der nächsten Erklärungen, Beispiele und Übungen. |
 | **[v5.1.0](#resume-learning)** | Lerne an der gespeicherten Stelle weiter. Neue Lektionen nennen ein konkretes Lernziel, empfehlen passende Textstellen und trennen Aufgaben von Lösungen. Auf Wunsch kannst du dich kurz testen lassen. |
 | **v5.0.0** | Sprachkurse mit Erklärungen in deiner Muttersprache, Schaubilder mit Leitfragen und Quellen sowie ein Katalog mit 135 Einträgen. |
@@ -99,7 +102,7 @@ Beginne mit **„Ich möchte Harvards Positive Psychologie lernen.“** Der Agen
 <a id="university-courses"></a>
 ## Kurse und Lernmaterial im Katalog finden
 
-Suche nach Titel, Thema oder Anbieter. Probiere **„Finde einen TED-Vortrag zum Thema Sprache“** oder **„Erstelle mir einen Lernplan für den Yale-Kurs Modern Poetry“**. Wähle ein Kapitel, eine Vorlesung oder einen Vortrag und gib deine Lernsprache sowie dein Zeitbudget an. Prüfe den Plan, bevor du beginnst.
+Suche nach Titel, Thema oder Anbieter. Probiere **„Finde einen TED-Vortrag zum Thema Sprache“** oder **„Erstelle mir einen Lernplan für den Yale-Kurs Modern Poetry“**. Wähle ein Kapitel oder einen Vortrag für eine einzelne Lektion. Gib für einen Kurs die Lernsprache und dein Zeitbudget an und prüfe dann den Plan.
 
 Jeder Titel führt zur Originalquelle. Zeigt der Verlag nur den Katalogeintrag, kannst du mit den Kapiteln lernen, auf die du Zugriff hast. [Kursausgaben und Lehrende](../course-catalog-sources.md) · [Zugang zu den Materialien](../curated-learning-resources.md)
 
@@ -142,7 +145,7 @@ Zehn Minuten reichen für einen kleinen Lernschritt, nicht für eine ganze Origi
 
 Nutze PDF, TXT, Markdown, HTML, DOCX, EPUB, PPTX, SRT oder VTT. Wähle Kapitel, Seiten oder Zeitmarken und entscheide, ob externe Ergänzungen erlaubt sind. Erklärungen und Fragen verweisen auf die ausgewählten Originalstellen. Ältere DOC- und RTF-Dateien müssen zuerst mit vertrauenswürdigen Werkzeugen konvertiert werden.
 
-Auch „Ich möchte etwas über Wirtschaft lernen“ genügt. Der Agent schlägt Richtungen vor, nennt Annahmen und fragt nur nach Dingen, die den Plan beeinflussen. Bei einem konkreten Ziel geht es direkt zur Planung.
+Auch mit „Ich möchte etwas über Wirtschaft lernen“ kannst du anfangen. Der Agent schlägt dir Richtungen vor und fragt nur nach dem Nötigen. Beginne zum Beispiel mit einer Lektion über Opportunitätskosten.
 
 <a id="choose-your-learning-language"></a>
 ## Lernsprache wählen
@@ -182,7 +185,16 @@ Verwende in Claude Code den Plugin-Installer:
 
 Ohne Node.js kannst du die ZIP oben im Client hochladen oder den Agenten um Hilfe bitten. `skills.sh` ist verfügbar; der SkillHub-Eintrag steht derzeit auf v2.6.0. Verfügbare Versionen stehen in der Kanalübersicht.
 
-## Den ersten Kurs ausprobieren
+<a id="instant-learning"></a>
+## Eine Lektion auf Abruf
+
+> „Erkläre meinem Kind mit der Abbildung aus dem chinesischen Mathebuch der dritten Klasse (PEP, Band 1), warum man beim Umfang eines Rechtecks mit zwei multipliziert. Wir möchten nur diese Lektion.“
+
+Der Agent prüft die Quelle und die Abbildung und fragt nur nach, wenn es für die Erklärung wichtig ist. Die altersgerechte Lektion enthält die Abbildung, ein vorgerechnetes Beispiel und eine Übung. Du brauchst weder einen Plan zu bestätigen noch einen Termin festzulegen. Auf Wunsch gibt es einen kurzen Test mit Rückmeldung. Auf eine reine Faktenfrage erhältst du direkt eine Antwort.
+
+„Jetzt möchten wir das ganze Kapitel durcharbeiten.“ Der Agent kann die geprüfte Quelle und den Lernstand deines Kindes übernehmen. Der Kurs beginnt, sobald du den Plan bestätigst.
+
+## Einen ganzen Kurs beginnen
 
 ```text
 Zeig mir die integrierten Kurse. Nutze Harvard CS50x 2026 als Quelle.
@@ -193,7 +205,7 @@ Speichere als Offline-HTML und zeige mir zuerst den Plan.
 
 Oder: „Bearbeite mit mir die ersten zwei Kapitel meines EPUB in 15-Minuten-Einheiten“ oder „Erkläre mir Finanzinstitutionen anhand von Yale Financial Markets 2011“.
 
-Bestätige den Plan und fordere die erste Lektion an. Wenn dein Agent Zeitpläne unterstützt, vereinbare Uhrzeit und Zeitzone. Zur vereinbarten Zeit beginnt die Vorbereitung. Nach Recherche und Prüfung erhältst du die Lektion.
+Bestätige den Kursplan und fordere die erste Lektion an. Wenn dein Agent Zeitpläne unterstützt, vereinbare Uhrzeit und Zeitzone. Zur vereinbarten Zeit beginnt die Vorbereitung. Nach Recherche und Prüfung erhältst du die Lektion.
 
 <a id="resume-learning"></a>
 ## An der letzten Stelle weiterlernen

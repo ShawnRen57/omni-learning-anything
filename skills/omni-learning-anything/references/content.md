@@ -1,5 +1,7 @@
 # Teaching and evidence contract
 
+For a focused request, follow [instant learning](instant.md) and use the teaching checks below. Curriculum and plan sections apply to courses.
+
 ## Curriculum
 For vague/broad requests first use [intent.md](intent.md). Preserve explicit user intent, label assumptions, distinguish necessary prerequisites from enrichment, and map the ordered modules/days to observable outcomes. A plan should make its interpretation and boundaries visible. Concise but specific goals do not require expanding into an entire field. Check relevance, prerequisite order, examples and coherence rather than rewarding length or a large topic count.
 
@@ -25,9 +27,15 @@ Start with a decision the reader can picture. Explain unfamiliar terms where the
 
 For instance, the same fare quote can complete a price check and leave a booking unfinished. Have the learner identify the two goals before introducing the term “completion criterion”. Then try a cancellation with a changed order status but no confirmation message. Name the decisive evidence in the solution and explain why a tempting alternative fails. Keep the model solution out of the question and avoid using that exact case in the private short check.
 
-For a handout containing a worked example, an independent task and an in-document answer, mark their **one-based** section numbers in the lesson JSON, for example `"practice_flow": {"example": 2, "task": 4, "solution": 6}`. Use the actual order. The checker verifies separate sections and flags a copied solution. For an oral exercise, separate answer key or lesson without practice time, omit this field. In single-file HTML, readers can tap the diagram to enlarge it and tap again to restore it. The marked public solution starts collapsed. Inspect the rendered order and solve the task independently in all cases.
+For a handout containing a worked example, an independent task and an in-document answer, mark their **one-based** section numbers in the lesson JSON, for example `"practice_flow": {"example": 2, "task": 4, "solution": 6}`. Use the actual order. The checker verifies separate sections and flags a copied solution. For an oral exercise, separate answer key or lesson without practice time, omit this field. In single-file HTML, readers can tap the diagram to enlarge it and tap again to restore it. The marked public solution starts collapsed. It begins on a new page in PDF and DOCX, and follows a divider in Markdown. Keep the heading neutral so it cannot give away the answer. Inspect the rendered order and solve the task independently in all cases.
 
 Use [earlier evidence](adaptive.md#before-generating-the-next-lesson) only when it improves today's objective. Preserve the approved topic and the reader’s time. An answer can change an example without adding a second assignment.
+
+### Check what the learner can now do
+
+Answer the question in the first paragraph. Then show **why**. Give one case where a plausible shortcut would change the answer. Ask the reader to name the decisive observation before calculating or choosing. Use an example they can solve from the page alone. In feedback, point to the exact step to reconsider, then let them retry. Skip the trap if it distracts from a simpler objective.
+
+For example, after tracing the four sides of a rectangle, ask which edges change when a bookmark gets one centimetre longer. A learner who says “one centimetre” can trace the two long edges. Someone who says “two” can explain why neither short edge changed. A fresh quiz can compare two different shapes with equal perimeter. Keep the new problem within the evidence on the page.
 
 ### Before rendering a lesson
 

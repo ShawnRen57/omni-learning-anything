@@ -23,8 +23,12 @@ def save(path, value):
 def digest(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def date_for(config):
+    return datetime.now(ZoneInfo(config['timezone'])).date().isoformat()
+
+
 def today(root):
-    return datetime.now(ZoneInfo(read(root/'config.json')['timezone'])).date().isoformat()
+    return date_for(read(root/'config.json'))
 
 
 @contextmanager
@@ -88,12 +92,41 @@ def config_for_plan(config, plan):
     return dict(config, visual_guides=True) if 'reading' in plan.get('figure', {}) else config
 
 
-def initialize(root,config,plan):
+def ensure_outside_skill(root):
     root=Path(root)
     for parent in [root.resolve(), *root.resolve().parents]:
         skill=parent/'SKILL.md'
         if skill.is_file() and re.search(r'^name: omni-learning-anything\s*$',skill.read_text(encoding='utf-8'),re.M):
             raise ValueError('Keep course archives outside the installed Skill folder so updates preserve learner data.')
+
+
+def curriculum(root, config=None):
+    """Provide one lesson to shared renderers without creating a plan."""
+    if config is None:
+        config = read(root/'config.json')
+    if 'instant' not in config:
+        return read(root/'plan.json')
+    scope = config['instant']
+    day = {'day': 1, 'topic': scope['title'], 'objective': scope['objective']}
+    if 'course_pathway' in config:
+        day['course_units'] = config['course_pathway']['unit_ids']
+    return {'topic': scope['title'], 'days': [day]}
+
+
+def context_files(root, config):
+    return [root/'config.json'] + ([] if 'instant' in config else [root/'plan.json'])
+
+
+def require_course(state):
+    if state.get('mode') == 'instant':
+        raise ValueError('A single lesson has no plan or schedule. Use instant extend for a separate course.')
+
+
+def initialize(root,config,plan):
+    root = Path(root)
+    ensure_outside_skill(root)
+    if 'instant' in config:
+        raise ValueError('Use instant start for a single lesson.')
     root.mkdir(parents=True,exist_ok=True)
     config = config_for_plan(config, plan)
     validate_plan(plan); validate_config(config)
@@ -117,10 +150,15 @@ def initialize(root,config,plan):
 def check_approval(root,state):
     config=read(root/'config.json')
     from omni_courses import validate_course_plan
-    validate_course_plan(config,read(root/'plan.json'))
+    instant = 'instant' in config or state.get('mode') == 'instant'
+    if instant:
+        from omni_instant import check
+        check(root, state, config)
+    validate_course_plan(config, curriculum(root, config))
     if config.get('materials'):
         from omni_materials import verify_selection
         for selection in config['materials']['selections']:verify_selection(root,selection)
+    if instant: return
     if state.get('approved_plan')!=digest(root/'plan.json'): raise ValueError('Current plan has not been approved. Render, inspect, then obtain user approval.')
     if state.get('approved_config')!=digest(root/'config.json'): raise ValueError('Course settings changed; review and approve the updated course settings.')
 
@@ -152,7 +190,7 @@ def check_deliveries(root,state):
 
 def approve(root):
     with lock(root):
-        reviewed(root,'plan'); state=read(root/'state.json')
+        state=read(root/'state.json'); require_course(state); reviewed(root,'plan')
         from omni_courses import validate_course_plan
         validate_course_plan(read(root/'config.json'),read(root/'plan.json'))
         if state.get('approved_plan')==digest(root/'plan.json') and state.get('approved_config')==digest(root/'config.json'):
@@ -166,7 +204,7 @@ def next_action(root):
     state=read(root/'state.json'); check_approval(root,state)
     check_deliveries(root,state)
     if state['status'] in ('paused','complete'): return {'action':state['status']}
-    plan=read(root/'plan.json'); validate_plan(plan)
+    plan=curriculum(root); validate_plan(plan)
     day=next((d for d in plan['days'] if str(d['day']) not in state['lessons']),None)
     if day is None: return {'action':'complete','stop_host_schedule':True}
     if not read(root/'config.json').get('sample_mode') and any(s['delivered_at']==today(root) for s in state['lessons'].values()):
@@ -175,7 +213,7 @@ def next_action(root):
     if (root/'manifests'/f'{key}.json').exists():
         m=read(root/'manifests'/f'{key}.json'); manifest_ok(root,m)
         result={'action':'deliver_existing' if m.get('reviewed_at') else 'review_existing','day':day['day'],'topic':day['topic']}
-        if m.get('pdf'): result['pdf']=m['pdf']
+        if m.get('pdf') and state.get('mode') != 'instant': result['pdf']=m['pdf']
         else: result.update(artifact=m['artifact'],artifacts=m.get('artifacts',{}))
         return result
     return {'action':'generate','day':day['day'],'topic':day['topic']}
@@ -186,26 +224,27 @@ def deliver(root,day):
         state=read(root/'state.json'); check_approval(root,state)
         check_deliveries(root,state)
         if str(day) in state['lessons']:
-            m=reviewed(root,f'Day{day:02d}'); return dict(action='already_recorded',**({'pdf':m['pdf']} if m.get('pdf') else {'artifact':m['artifact']}))
+            m=reviewed(root,f'Day{day:02d}'); return dict(action='already_recorded',**({'pdf':m['pdf']} if m.get('pdf') and state.get('mode') != 'instant' else {'artifact':m['artifact']}))
         action=next_action(root)
         if action.get('day')!=day or action['action']!='deliver_existing': raise ValueError('Only the next reviewed lesson may be marked delivered.')
         m=reviewed(root,f'Day{day:02d}')
         record={'delivered_at':today(root),'manifest_hash':digest(root/'manifests'/f'Day{day:02d}.json')}
-        if m.get('pdf'): record['pdf']=m['pdf']
+        if m.get('pdf') and state.get('mode') != 'instant': record['pdf']=m['pdf']
         else: record['artifact']=m['artifact']
         if read(root/'config.json').get('delivery'):
             from omni_delivery import require_verified
             receipt=require_verified(root,f'Day{day:02d}')
             record.update(receipt_hash=digest(root/'receipts'/f'Day{day:02d}.json'),delivery_id=receipt['delivery_id'])
         state['lessons'][str(day)]=record
-        if len(state['lessons'])==len(read(root/'plan.json')['days']): state['status']='complete'
+        if len(state['lessons'])==len(curriculum(root)['days']): state['status']='complete'
         save(root/'state.json',state)
-        return {'status':state['status'],'stop_host_schedule':state['status']=='complete'}
+        return {'status':state['status'],'stop_host_schedule':state['status']=='complete' and state.get('mode') != 'instant'}
 
 
 def set_status(root,status):
     with lock(root):
         state=read(root/'state.json'); check_approval(root,state)
+        require_course(state)
         if state['status']=='complete': raise ValueError('Completed course cannot be resumed.')
         state['status']=status; save(root/'state.json',state)
 
@@ -213,6 +252,7 @@ def set_status(root,status):
 def record_schedule(root,host,job_id):
     with lock(root):
         state=read(root/'state.json'); check_approval(root,state)
+        require_course(state)
         if read(root/'config.json').get('sample_mode'): raise ValueError('Sample projects cannot register live schedules.')
         if state['status']!='active': raise ValueError('Course is not active.')
         if state.get('schedule'): raise ValueError('Schedule already registered; update it in the host instead of creating a duplicate.')
